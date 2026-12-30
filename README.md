@@ -52,4 +52,4 @@ The additional graphical tools were checked for successful builds and embedded r
 
 ## Third-party materials
 
-This working copy includes third-party SDK headers, sources, libraries, and resources. Review their provenance and redistribution terms before publishing the tree. The original project notes flag `PJNSMTP.cpp` and `PJNSMTP.h` for exclusion from publication. `AssertWin32DLL` currently references both files. See the [Havok provenance notes](source_retail_v1_08/libs/havok/_notes/PROVENANCE.md) and the [Scintilla license](source_retail_v1_08/libs/scintilla/License.txt) for component-specific details.
+This working copy includes third-party SDK headers, sources, libraries, and resources. Review their provenance and redistribution terms before publishing the tree. See the [Havok provenance notes](source_retail_v1_08/libs/havok/_notes/PROVENANCE.md) and the [Scintilla license](source_retail_v1_08/libs/scintilla/License.txt) for component-specific details.
