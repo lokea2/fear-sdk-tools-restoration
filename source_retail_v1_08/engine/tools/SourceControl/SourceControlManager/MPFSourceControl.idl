@@ -1,0 +1,52 @@
+// MPFSourceControl.idl
+// The type library of Monolith.SourceControlManager.dll
+// The names, values, GUIDs and help strings are the authors' own (from the type library in the resources of the DLL);
+// the names of this file and of the headers made of it are ours.
+
+import "oaidl.idl";
+import "ocidl.idl";
+
+[
+	uuid(E73E2315-8DD8-4F2E-B4EE-AD9B7FDBAF4A),
+	version(1.0),
+	helpstring("Monolith Productions Source Control Library")
+]
+library MPFSourceControl
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	#include "..\SourceControlProvider.idl"
+
+	[
+		uuid(C8A5FE21-7FD2-471B-AD8F-F21C957E8A34),
+		helpstring("Version")
+	]
+	enum eVersionManagerInfo
+	{
+		MPSourceControlManager_Version = 0x00010000
+	};
+
+	[
+		object,
+		uuid(1E0403AD-4ADB-44C4-BAA0-1E28BA708C78),
+		oleautomation,
+		dual,
+		helpstring("Monolith Productions ISourceControlManager Interface")
+	]
+	interface ISourceControlManager : IDispatch
+	{
+		HRESULT EnumerateProviders([out] SAFEARRAY(BSTR) *pszDescription, [out] SAFEARRAY(GUID) *ppGUID);
+		HRESULT CreateProvider([in] GUID guidProvider, [out] ISourceControlProvider **ppProvider);
+		HRESULT GetDefaultProvider([out] GUID *pguidProvider);
+	};
+
+	[
+		uuid(7309236B-FF62-49D1-A7D6-BF7BB7AC9EED),
+		helpstring("SourceControlManager coclass")
+	]
+	coclass SourceControlManager
+	{
+		[default] interface ISourceControlManager;
+	};
+};

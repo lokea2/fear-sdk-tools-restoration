@@ -1,0 +1,733 @@
+// Resource script of FXEdit, written from the resources of the exe of the FEAR SDK 1.08 (tools/resgen.py).
+//
+#include "resource.h"
+#include "afxres.h"
+
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+IDR_MAINFRAME ACCELERATORS
+BEGIN
+    "C", ID_EDIT_COPY, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_EDIT_COPY, VIRTKEY, CONTROL, NOINVERT
+    VK_DELETE, ID_EDIT_CUT, VIRTKEY, SHIFT, NOINVERT
+    "X", ID_EDIT_CUT, VIRTKEY, CONTROL, NOINVERT
+    "V", ID_EDIT_PASTE, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_EDIT_PASTE, VIRTKEY, SHIFT, NOINVERT
+    VK_BACK, ID_EDIT_UNDO, VIRTKEY, ALT, NOINVERT
+    "Z", ID_EDIT_UNDO, VIRTKEY, CONTROL, NOINVERT
+    VK_F5, ID_FILE_LAUNCH, VIRTKEY, CONTROL, NOINVERT
+    "O", ID_FILE_OPEN, VIRTKEY, CONTROL, NOINVERT
+    "S", ID_FILE_SAVESPELLS, VIRTKEY, CONTROL, NOINVERT
+    VK_F6, ID_NEXT_PANE, VIRTKEY, NOINVERT
+    VK_F6, ID_PREV_PANE, VIRTKEY, SHIFT, NOINVERT
+END
+
+IDR_EFFECTPOPUP ACCELERATORS
+BEGIN
+    VK_F6, 32844, VIRTKEY, NOINVERT
+    VK_DELETE, ID_TREE_DELETE, VIRTKEY, NOINVERT
+    VK_INSERT, ID_TREE_DUPLICATE, VIRTKEY, NOINVERT
+    "F", ID_EDIT_FIND, VIRTKEY, CONTROL, NOINVERT
+    VK_F3, ID_TREE_FINDNEXT, VIRTKEY, NOINVERT
+    VK_F7, 32845, VIRTKEY, NOINVERT
+    VK_F2, ID_TREE_RENAME, VIRTKEY, NOINVERT
+    VK_F8, 32843, VIRTKEY, NOINVERT
+END
+
+IDR_PREFABPOPUP ACCELERATORS
+BEGIN
+    "C", ID_TRACK_COPYKEY, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_TRACK_COPYKEY, VIRTKEY, CONTROL, NOINVERT
+    VK_DELETE, ID_TRACK_CUTKEY, VIRTKEY, SHIFT, NOINVERT
+    "X", ID_TRACK_CUTKEY, VIRTKEY, CONTROL, NOINVERT
+    VK_DELETE, ID_TRACK_DELETEKEY, VIRTKEY, NOINVERT
+    VK_F2, ID_TRACK_NAMEKEY, VIRTKEY, NOINVERT
+    "V", ID_TRACK_PASTEKEYATMOUSE, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_TRACK_PASTEKEYATMOUSE, VIRTKEY, SHIFT, NOINVERT
+    "F", ID_EDIT_FIND, VIRTKEY, CONTROL, NOINVERT
+    VK_F3, ID_TREE_FINDNEXT, VIRTKEY, NOINVERT
+END
+
+IDR_FUNCTIONCURVE ACCELERATORS
+BEGIN
+    "F", ID_CURVE_BEST_FIT, VIRTKEY, CONTROL, NOINVERT
+    VK_DELETE, ID_CURVE_DELETE_KEYS, VIRTKEY, CONTROL, NOINVERT
+    "A", ID_CURVE_SELECT_ALL, VIRTKEY, CONTROL, NOINVERT
+    "U", ID_CURVE_DESELECT_ALL, VIRTKEY, CONTROL, NOINVERT
+END
+
+IDR_PREFABS ACCELERATORS
+BEGIN
+    VK_F6, 32844, VIRTKEY, NOINVERT
+    VK_DELETE, 32842, VIRTKEY, NOINVERT
+    VK_F7, 32845, VIRTKEY, NOINVERT
+    VK_F2, ID_PREFAB_RENAME, VIRTKEY, NOINVERT
+    VK_F8, 32843, VIRTKEY, NOINVERT
+    VK_F3, ID_PREFAB_SETACTIVE, VIRTKEY, NOINVERT
+END
+
+IDB_SPLASH               BITMAP                  "Splsh16.bmp"
+
+IDR_MAINFRAME            BITMAP                  "res\\idr_mainframe.bmp"
+
+IDB_SPELLWRAP           BITMAP  DISCARDABLE     "res\\wrap.bmp"
+
+IDB_SPLITTER_BAND        BITMAP                  "res\\idb_splitter_band.bmp"
+
+IDB_SPLITTER_GRIP        BITMAP                  "res\\idb_splitter_grip.bmp"
+
+IDB_SPLITTER_FILL        BITMAP                  "res\\idb_splitter_fill.bmp"
+
+IDB_TOOLBAR              BITMAP                  "res\\idb_toolbar.bmp"
+
+IDR_SOURCECONTROL        BITMAP                  "res\\idr_sourcecontrol.bmp"
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 285, 179
+STYLE 0x80c800c8
+CAPTION "About FxEdit"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    CONTROL         "[Title]",IDC_ABOUT_PRODUCTNAME,"Static",0x50020080,53,10,225,8
+    CONTROL         "[Copyright]",IDC_ABOUT_COPYRIGHT,"Static",0x50020000,53,77,225,8
+    CONTROL         "OK",1,"Button",0x50030001,228,155,50,16
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,148,271,1
+    CONTROL         "[Version]",IDC_ABOUT_VERSION,"Static",0x50020000,53,22,225,8
+    CONTROL         "[Info]",IDC_ABOUT_EDITION,"Static",0x50020000,53,34,225,8
+    CONTROL         IDR_MAINFRAME,IDC_STATIC,"Static",0x50000003,18,13,20,20, 0x20
+    CONTROL         "[Warning]",IDC_ABOUTWARN,"Static",0x50020000,53,95,225,50
+END
+
+IDD_DLGBAR DIALOGEX 0, 0, 190, 275
+STYLE 0x40000040
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_EFFECTTAB,"SysTabControl32",0x50000000,5,5,177,265
+    CONTROL         "",IDC_EFFECTSPLITTER,"Static",0x50000004,184,50,6,175
+END
+
+IDD_STRINGDLG DIALOGEX 0, 0, 186, 47
+STYLE 0x80c800c0
+EXSTYLE 0x80
+CAPTION "Dialog"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_EDIT1,"Edit",0x50810080,7,7,172,14
+    CONTROL         "OK",1,"Button",0x50010001,35,27,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,101,27,50,14
+END
+
+IDD_PHASEINFO DIALOGEX 0, 0, 290, 54
+STYLE 0x500000c0
+EXSTYLE 0x4
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL         "Phase Information",IDC_STATIC,"Button",0x50000007,6,3,145,46
+    CONTROL         "Phase Length :",IDC_STATIC,"Static",0x50020000,19,14,49,8
+    CONTROL         "Button1",IDC_PHASELENGTH,"Button",0x50010000,72,12,69,14
+    CONTROL         "Total Keys :",IDC_STATIC,"Static",0x50020000,30,28,38,8
+    CONTROL         "TOTAL KEYS",IDC_TOTALKEYS,"Static",0x50020000,72,28,45,8
+    CONTROL         "Total Tracks :",IDC_STATIC,"Static",0x50020000,24,36,45,8
+    CONTROL         "TOTAL TRACKS",IDC_TOTALTRACKS,"Static",0x50020000,72,37,55,8
+    CONTROL         "Key Info",IDC_KEYINFO,"Button",0x50000007,155,3,128,46
+    CONTROL         "Start Time :",IDC_KEYINFO1,"Static",0x50020000,171,13,37,8
+    CONTROL         "START TIME",IDC_STARTTIME,"Static",0x50020000,215,13,44,8
+    CONTROL         "End Time :",IDC_KEYINFO2,"Static",0x50020000,173,24,35,8
+    CONTROL         "END TIME",IDC_ENDTIME,"Static",0x50020000,215,24,36,8
+    CONTROL         "Total Length :",IDC_KEYINFO3,"Static",0x50020000,163,35,45,8
+    CONTROL         "TOTAL TIME",IDC_TOTALTIME,"Static",0x50020000,215,35,44,8
+END
+
+IDD_TIMEBAR DIALOGEX 0, 0, 412, 71
+STYLE 0x50800040
+EXSTYLE 0x4
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_TIMEBAR,"Button",0x40000007 | NOT WS_VISIBLE,0,0,412,16
+    CONTROL         "Nothin",IDC_TIMEPROP,"Button",0x40000007 | NOT WS_VISIBLE,0,10,411,40
+    CONTROL         "Slider1",IDC_TIMESCALE,"msctls_trackbar32",0x50010005,20,21,211,21
+    CONTROL         "Scale",IDC_STATIC,"Static",0x50020000,2,27,19,8
+    CONTROL         "Slider2",IDC_TIMESCROLL,"msctls_trackbar32",0x50010009,0,44,412,26, 0x20000
+END
+
+IDD_FXPROP DIALOGEX 0, 0, 433, 393
+STYLE 0x80c800c0
+EXSTYLE 0x280
+CAPTION "FX Properties"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL         "Properties",IDC_STATIC,"Button",0x50020007,7,1,409,366
+    CONTROL         "Properties",IDC_PROPERTIESRECT,"Button",0x40000007 | NOT WS_VISIBLE,14,13,396,352
+    CONTROL         "",IDC_PROPSCROLL,"ScrollBar",0x58000003,419,5,14,362
+    CONTROL         "OK",1,"Button",0x50010001,359,372,67,14
+    CONTROL         "Open Parent",IDC_OPENPARENT,"Button",0x50010000,7,372,65,14
+    CONTROL         "Disconnect",IDC_DISCONNECT,"Button",0x50010000,77,372,65,14
+END
+
+IDD_FX DIALOGEX 0, 0, 158, 246
+STYLE 0x80c800c0
+EXSTYLE 0x80
+CAPTION "Choose FX"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_FXLIST,"ListBox",0x50a11103,7,7,144,212
+    CONTROL         "OK",1,"Button",0x50010001,21,225,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,87,225,50,14
+END
+
+IDD_REZ DIALOGEX 2, 0, 298, 219
+STYLE 0x80c820cc
+CAPTION "Color"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    CONTROL         "&Basic colors:",IDC_STATIC,"Static",0x50020000,4,4,140,9
+    CONTROL         "",720,"Static",0x5003000b,4,14,140,86
+    CONTROL         "&Custom colors:",IDC_STATIC,"Static",0x50020000,4,106,140,9
+    CONTROL         "",721,"Static",0x5003000b,319,15,140,28
+    CONTROL         "OK",1,"Button",0x50030001,4,200,44,14
+    CONTROL         "Cancel",2,"Button",0x50030000,52,200,44,14
+    CONTROL         "",710,"Static",0x5000100b,152,4,118,116
+    CONTROL         "",702,"Static",0x5000100b,280,4,8,116
+    CONTROL         "",709,"Static",0x5000100b,152,124,40,26
+    CONTROL         "&o",713,"Button",0x50030000,412,65,6,14
+    CONTROL         "Color",730,"Static",0x50020002,152,151,20,9
+    CONTROL         "|S&olid",731,"Static",0x50020000,172,151,20,9
+    CONTROL         "Hu&e:",723,"Static",0x50020002,194,126,20,9
+    CONTROL         "",703,"Edit",0x50830000,216,124,20,12
+    CONTROL         "&Sat:",724,"Static",0x50020002,194,140,20,9
+    CONTROL         "",704,"Edit",0x50830000,216,138,20,12
+    CONTROL         "&Lum:",725,"Static",0x50020002,194,153,20,9
+    CONTROL         "",705,"Edit",0x50830000,216,151,20,12
+    CONTROL         "&Red:",726,"Static",0x50020002,242,126,24,9
+    CONTROL         "",706,"Edit",0x50830000,268,124,20,12
+    CONTROL         "&Green:",727,"Static",0x50020002,242,140,24,9
+    CONTROL         "",707,"Edit",0x50830000,268,138,20,12
+    CONTROL         "Bl&ue:",728,"Static",0x50020002,242,153,24,9
+    CONTROL         "",708,"Edit",0x50830000,268,151,20,12
+    CONTROL         "&Alpha:",729,"Static",0x50020002,242,167,24,9
+    CONTROL         "",IDC_BROWSEDLL,"Edit",0x50832080,268,164,20,12
+    CONTROL         "&Add to Custom Colors",712,"Button",0x50030000,152,200,141,14
+    CONTROL         "&Help",1038,"Button",0x40030000 | NOT WS_VISIBLE,323,64,44,14
+    CONTROL         "Load",9003,"Button",0x50010040,120,200,16,14
+    CONTROL         "Save",9005,"Button",0x50010040,103,200,16,14
+    CONTROL         "",9040,"Edit",0x50810004,5,165,129,30
+    CONTROL         "",9039,"Static",0x5003010b,4,119,135,42
+END
+
+IDD_KEYCONTROL DIALOG DISCARDABLE  0, 0, 186, 94
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+END
+
+IDD_INTEGERDLG DIALOGEX 0, 0, 186, 47
+STYLE 0x80c800c0
+EXSTYLE 0x80
+CAPTION "Dialog"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_INTEGER,"Edit",0x50810080,7,7,172,14
+    CONTROL         "OK",1,"Button",0x50010001,35,27,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,101,27,50,14
+END
+
+IDD_FLOATDLG DIALOGEX 0, 0, 186, 47
+STYLE 0x80c800c0
+EXSTYLE 0x80
+CAPTION "Dialog"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_EDIT1,"Edit",0x50810080,7,7,172,14
+    CONTROL         "OK",1,"Button",0x50010001,35,27,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,101,27,50,14
+END
+
+IDD_IMPORTSPELLS DIALOGEX 0, 0, 170, 226
+STYLE 0x80c800c0
+EXSTYLE 0x80
+CAPTION "Select FX To Import"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_SPELLS,"ListBox",0x50a11903,7,7,156,191
+    CONTROL         "OK",1,"Button",0x50010001,27,205,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,93,205,50,14
+END
+
+IDD_EDITVECTOR DIALOGEX 0, 0, 304, 134
+STYLE 0x80c800c0
+EXSTYLE 0x80
+CAPTION "Edit Vector"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "Side [Z / Y]",IDC_STATIC,"Button",0x50000007,8,4,100,100
+    CONTROL         "",IDC_PITCH,"Static",0x50000007,13,14,88,84
+    CONTROL         "Top [X / Z]",IDC_STATIC,"Button",0x50000007,117,4,100,100
+    CONTROL         "",IDC_YAW,"Static",0x50000007,123,14,88,84
+    CONTROL         "Magnitude :",IDC_STATIC,"Static",0x50020000,225,5,38,8
+    CONTROL         "",IDC_MAGNITUDE,"Edit",0x50810080,225,15,40,14
+    CONTROL         "Presets :",IDC_STATIC,"Static",0x50020000,225,35,28,8
+    CONTROL         "",IDC_PRESETS,"ComboBox",0x50210003,225,44,48,70
+    CONTROL         "OK",1,"Button",0x50010001,94,113,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,160,113,50,14
+END
+
+180 DIALOGEX 0, 0, 216, 68
+STYLE 0x80c800c0
+EXSTYLE 0x80
+CAPTION "Game Information"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "Command Line",IDC_STATIC,"Button",0x50000007,7,6,202,33
+    CONTROL         "",IDC_COMMANDLINE,"Edit",0x50810080,13,19,189,12
+    CONTROL         "OK",1,"Button",0x50010001,106,47,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,159,47,50,14
+END
+
+IDD_EFFECTLIST DIALOGEX 0, 0, 138, 94
+STYLE 0x500000c0
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "Tree1",IDC_EFFECTTREE,"SysTreeView32",0x5081102f,0,0,138,94
+END
+
+IDD_FUNCTIONCURVE DIALOGEX 0, 0, 466, 207
+STYLE 0x80c800c0
+EXSTYLE 0x80
+CAPTION "Edit Function Curve"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,358,186,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,409,186,50,14
+    CONTROL         "Time",IDC_CURVE_TIME,"Button",0x50010000,26,141,51,13
+    CONTROL         "",IDC_CURVE_AXIS,"ComboBox",0x50210003,104,141,56,93
+    CONTROL         "YMin",IDC_CURVE_YMIN,"Button",0x50010000,323,140,41,12
+    CONTROL         "YMax",IDC_CURVE_YMAX,"Button",0x50010000,323,154,41,12
+    CONTROL         "Start",IDC_CURVE_START,"Button",0x50010000,418,140,41,12
+    CONTROL         "End",IDC_CURVE_END,"Button",0x50010000,418,154,41,12
+    CONTROL         "Copy",IDC_CURVE_COPY,"Button",0x50010040,7,185,18,15
+    CONTROL         "Paste",IDC_CURVE_PASTE,"Button",0x50010040,25,185,18,15
+    CONTROL         "Best &Fit",IDC_CURVE_BESTFIT,"Button",0x50010000,47,185,43,15
+    CONTROL         "",IDC_CURVE,"Static",0x40010107 | NOT WS_VISIBLE,7,7,452,131
+    CONTROL         "Time",IDC_STATIC,"Static",0x50020000,7,143,17,8
+    CONTROL         "Axis",IDC_CURVE_AXIS_LABEL,"Static",0x50020000,87,143,14,10
+    CONTROL         "Y Min",IDC_CURVE_YMIN_LABEL,"Static",0x50020000,297,142,24,9
+    CONTROL         "Y Max",IDC_CURVE_YMAX_LABEL,"Static",0x50020000,297,155,24,9
+    CONTROL         "Start Time",IDC_STATIC,"Static",0x50020000,379,142,37,8
+    CONTROL         "End Time",IDC_STATIC,"Static",0x50020000,380,155,37,8
+    CONTROL         "",IDC_CURVE_CURRENTCOLOR,"Static",0x40010107 | NOT WS_VISIBLE,7,168,67,13
+    CONTROL         "",IDC_CURVE_COLOR,"Static",0x40010107 | NOT WS_VISIBLE,80,168,379,13
+END
+
+IDD_PREFABLIST DIALOGEX 0, 0, 138, 94
+STYLE 0x500000c0
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "Tree1",IDC_PREFABTREE,"SysTreeView32",0x5081102f,0,0,138,94
+END
+
+1 24 "res\\FXEdit.manifest"
+
+IDR_MAINFRAME MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Open...\tCtrl+O", ID_FILE_OPEN
+        MENUITEM "&Save\tCtrl+S", ID_FILE_SAVESPELLS
+        MENUITEM "Save &As...", ID_FILE_SAVESPELLS_AS
+        MENUITEM "New", ID_FILE_NEW
+        MENUITEM SEPARATOR
+        MENUITEM "&Pack Effects", ID_FILE_PACK
+        MENUITEM "Pack &Effects As...", ID_FILE_PACK_AS
+        MENUITEM SEPARATOR
+        POPUP "Source &Control"
+        BEGIN
+            MENUITEM "Co&nnect", ID_SOURCECONTROL_CONNECT
+            MENUITEM "&Disconnect", ID_SOURCECONTROL_DISCONNECT
+            MENUITEM SEPARATOR
+            MENUITEM "&Add to Source Control...", ID_SOURCECONTROL_ADD
+            MENUITEM SEPARATOR
+            MENUITEM "&Check Out", ID_SOURCECONTROL_CHECKOUT
+            MENUITEM SEPARATOR
+            MENUITEM "&Submit Pending Changes", ID_SOURCECONTROL_SUBMIT
+            MENUITEM "&Undo Pending Changes", ID_SOURCECONTROL_UNDO
+            MENUITEM SEPARATOR
+            MENUITEM "&Get Latest Version", ID_SOURCECONTROL_GETLATEST
+            MENUITEM "&History", ID_SOURCECONTROL_HISTORY
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Launch\tCtrl+F5", ID_FILE_LAUNCH
+        MENUITEM "Edit Game Info...", ID_FILE_EDITGAMEINFO
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", ID_APP_EXIT
+    END
+    POPUP "&View"
+    BEGIN
+        POPUP "Toolbars"
+        BEGIN
+            MENUITEM "Source &Control", ID_VIEW_SOURCECONTROL
+            MENUITEM "&Standard", ID_VIEW_STANDARD
+        END
+        MENUITEM "&Status Bar", ID_VIEW_STATUS_BAR
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About FXEdit...", ID_APP_ABOUT
+    END
+END
+
+IDR_TRACKWINDOW MENU
+BEGIN
+    POPUP "TRACK"
+    BEGIN
+        MENUITEM "INSERTTRACK", ID_TRACK_INSERTTRACK
+        MENUITEM "ADDKEY", ID_TRACK_ADDKEY
+        MENUITEM "NAMEKEY", ID_TRACK_NAMEKEY
+        MENUITEM "EDITKEY", ID_TRACK_EDITKEY
+        MENUITEM "DELETEKEY", ID_TRACK_DELETEKEY
+        MENUITEM "EXPANDKEY", ID_TRACK_EXPANDKEY
+        MENUITEM "EDITKEY", ID_TRACK_EDITKEY
+        MENUITEM "EDITCOLOURKEYS", ID_TRACK_EDITCOLOURKEYS
+        MENUITEM "EDITSCALEKEYS", ID_TRACK_EDITSCALEKEYS
+        MENUITEM "DELETETRACK", ID_TRACK_DELETETRACK
+        MENUITEM "LINKKEY", ID_TRACK_LINKKEY
+        MENUITEM "UNLINKKEY", ID_TRACK_UNLINKKEY
+        MENUITEM "SETKEYLENGTH", ID_TRACK_SETKEYLENGTH
+        MENUITEM "COPYKEY", ID_TRACK_COPYKEY
+        MENUITEM "CUTKEY", ID_TRACK_CUTKEY
+        MENUITEM "PASTEKEY", ID_TRACK_PASTEKEY
+        MENUITEM "PASTEKEYATMOUSE", ID_TRACK_PASTEKEYATMOUSE
+        MENUITEM "ADDCHILDKEY", ID_TRACK_ADDPREFABKEY
+        MENUITEM "CREATEPREFABFROMKEY", ID_TRACK_CREATEPREFABFROMKEY
+        MENUITEM "ASSIGNPREFABTOKEY", ID_TRACK_ASSIGNPREFABTOKEY
+    END
+END
+
+IDR_EFFECTPOPUP MENU
+BEGIN
+    POPUP "POPUP"
+    BEGIN
+        MENUITEM "Open Effects\tEnter", ID_TREE_OPEN
+        MENUITEM SEPARATOR
+        MENUITEM "New Group", ID_TREE_NEWGROUP
+        MENUITEM "New Effect", ID_TREE_NEWEFFECT
+        MENUITEM "Import Effects...", ID_TREE_IMPORT
+        MENUITEM "Duplicate\tInsert", ID_TREE_DUPLICATE
+        MENUITEM SEPARATOR
+        MENUITEM "Delete Selection\tDelete", ID_TREE_DELETE
+        MENUITEM "Rename Item\tF2", ID_TREE_RENAME
+        MENUITEM SEPARATOR
+        MENUITEM "&Find...\tCtrl+F", ID_EDIT_FIND
+        MENUITEM "Find &Next\tF3", ID_TREE_FINDNEXT
+    END
+END
+
+IDR_PREFABPOPUP MENU
+BEGIN
+    POPUP "POPUP"
+    BEGIN
+        MENUITEM "Open Prefabs\tEnter", ID_TREE_OPEN
+        MENUITEM SEPARATOR
+        MENUITEM "New Group", ID_TREE_NEWGROUP
+        MENUITEM "New Prefab", ID_TREE_NEWPREFAB
+        MENUITEM "Duplicate\tInsert", ID_TREE_DUPLICATE
+        MENUITEM SEPARATOR
+        MENUITEM "Delete Selection\tDelete", ID_TREE_DELETE
+        MENUITEM "Rename Item\tF2", ID_TREE_RENAME
+        MENUITEM SEPARATOR
+        MENUITEM "Set Active Prefab", ID_PREFAB_SETACTIVE
+        MENUITEM SEPARATOR
+        MENUITEM "&Find...\tCtrl+F", ID_EDIT_FIND
+        MENUITEM "Find &Next\tF3", ID_TREE_FINDNEXT
+    END
+END
+
+IDR_MAINFRAME TOOLBAR  16, 16
+BEGIN
+    BUTTON      ID_EFFECT_NEW
+    BUTTON      ID_FILE_OPEN
+    SEPARATOR
+    BUTTON      ID_FILE_SAVESPELLS
+    BUTTON      ID_FILE_PACK
+    BUTTON      ID_FILE_LAUNCH
+    SEPARATOR
+    BUTTON      ID_FILE_SAVEANDPACK
+    BUTTON      ID_FILE_SAVEPACKLAUNCH
+END
+
+IDR_SOURCECONTROL TOOLBAR  16, 16
+BEGIN
+    BUTTON      ID_SOURCECONTROL_CONNECT
+    BUTTON      ID_SOURCECONTROL_DISCONNECT
+    SEPARATOR
+    BUTTON      ID_SOURCECONTROL_ADD
+    BUTTON      ID_SOURCECONTROL_CHECKOUT
+    SEPARATOR
+    BUTTON      ID_SOURCECONTROL_SUBMIT
+    BUTTON      ID_SOURCECONTROL_UNDO
+    SEPARATOR
+    BUTTON      ID_SOURCECONTROL_GETLATEST
+    BUTTON      ID_SOURCECONTROL_HISTORY
+END
+
+1 VERSIONINFO
+ FILEVERSION 1,8,282,0
+ PRODUCTVERSION 1,8,282,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+        BLOCK "StringFileInfo"
+        BEGIN
+            BLOCK "040904e4"
+            BEGIN
+                VALUE "CompanyName", "Monolith Productions, Inc."
+                VALUE "FileDescription", "FXEdit"
+                VALUE "FileVersion", "1.08.282.0"
+                VALUE "LegalCopyright", "Copyright © 2005 Monolith Productions, Inc."
+                VALUE "ProductName", "FXEdit"
+                VALUE "ProductVersion", "1.08.282.0"
+                VALUE "Monolith Build Version", "0.0.282.0"
+                VALUE "Monolith Build String", "Build 282"
+            END
+        END
+        BLOCK "VarFileInfo"
+        BEGIN
+            VALUE "Translation", 0x409, 0x4e4
+        END
+END
+
+IDD_EDITVECTOR DLGINIT
+BEGIN
+    IDC_PRESETS, 0x403, 3, 0
+0x7055, "\000" 
+    IDC_PRESETS, 0x403, 5, 0
+0x6f44, 0x6e77, "\000" 
+    IDC_PRESETS, 0x403, 5, 0
+0x654c, 0x7466, "\000" 
+    IDC_PRESETS, 0x403, 6, 0
+0x6952, 0x6867, 0x0074, 
+    IDC_PRESETS, 0x403, 8, 0
+0x6f46, 0x7772, 0x7261, 0x0064, 
+    IDC_PRESETS, 0x403, 5, 0
+0x6142, 0x6b63, "\000" 
+    0
+END
+
+IDR_MAINFRAME            ICON                    "res\\SpellEd.ico"
+
+IDR_SPELLETYPE           ICON                    "res\\SpellEdDoc.ico"
+
+IDI_CLOSED               ICON                    "res\\icon1.ico"
+
+IDI_OPEN                 ICON                    "res\\closed1.ico"
+
+IDI_SPELL                ICON                    "res\\open1.ico"
+
+IDI_RESOURCE             ICON                    "res\\spell1.ico"
+
+IDI_CURVE_COPY           ICON                    "res\\idi_curve_copy.ico"
+
+IDI_CURVE_PASTE          ICON                    "res\\idi_curve_paste.ico"
+
+IDI_LOAD_COLORS          ICON                    "res\\idi_load_colors.ico"
+
+IDI_SAVE_COLORS          ICON                    "res\\idi_save_colors.ico"
+
+IDC_RIGHT                CURSOR                  "res\\cursor1.cur"
+
+IDC_LEFT                 CURSOR                  "res\\left.cur"
+
+IDC_LEFTRIGHT            CURSOR                  "res\\right1.cur"
+
+IDC_DRAGSINGLE           CURSOR                  "res\\idc_dragsingle.cur"
+
+IDC_DRAGMULTI            CURSOR                  "res\\idc_dragmulti.cur"
+
+STRINGTABLE 
+BEGIN
+    IDR_MAINFRAME                   "FXEdit"
+    129                             "\nSpellE\nSpellE\n\n\nSpellEd.Document\nSpellE Document"
+    IDS_CHECKOUT_TITLE              "Checkout For Edit?"
+    IDS_CHECKOUT                    "Would you like to checkout the following file for edit?  You must check the file out before you start to modify it because changes may accidentally get overwritten.\n\n%1!s!"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_FIND_NOTFOUND               "Cannot find '%1!s!'"
+    IDS_FIND_NOTFOUND_TITLE         "String Not Found"
+    IDS_FIND_END_TITLE              "Reached End"
+    IDS_FIND_END                    "Finished parsing through to the end of the tree.  Would you like to start from the beginning?"
+    IDS_ABOUT_VERSION               "Version: %s - %s"
+    IDS_ABOUTWARN                   "Warning: This computer program is protected by copyright law and international treaties. Unauthorized reproduction or distribution of this program, or any portion of it, may result in severe civil and criminal penalties, and will be prosecuted to the maximum extent possible under the law."
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_SAVE_REQUIRED_TITLE         "Save Resource Required"
+    IDS_SAVE_REQUIRED               "The resource must be saved before a connection to source control can be established.  Would you like to save the current resource and continue with the connection to source control?"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_SAVESPELLS              "Saves the currently open effect file to disk\nSave"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_LAUNCH                  "Launches the application specified in the settings dialog\nLaunch"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_TRACK_CHANGEKEY              "Changes the current key to a different type."
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_PACK                    "Packs the current effects into a format readible by effect systems\nPack Effects"
+    ID_FILE_PACK_AS                 "Packs the current effects for an effect system under the specified name\nPack Effects As"
+    ID_FILE_SAVEANDPACK             "Saves and packs the currently open effect file\nSave And Pack"
+    32861                           "Saves and packs the currently open effects and then launches the application\nSave, Pack, Launch"
+    ID_FILE_SAVEPACKLAUNCH          "Saves and packs the currently open effects and then launches the application\nSave, Pack, Launch"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_PREFAB_SETACTIVE             "Sets the currently selected prefab to be the prefab that all operations involve\nSet Active Prefab"
+    ID_EFFECT_NEW                   "Creates a new effect\nNew Effect"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_TREE_FINDNEXT                "Repeats the last find.\nFind Next"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_SOURCECONTROL_CONNECT        "Connects to source control.\nConnect"
+    ID_SOURCECONTROL_DISCONNECT     "Disconnects from source control.\nDisconnect"
+    ID_SOURCECONTROL_ADD            "Add this file to source control\nAdd to Source Control"
+    ID_SOURCECONTROL_CHECKOUT       "Check out this file for edit\nCheck Out"
+    ID_SOURCECONTROL_SUBMIT         "Submit changes made to this file\nSubmit Pending Changes"
+    ID_SOURCECONTROL_UNDO           "Undo changes made to this file\nUndo Pending Changes"
+    ID_SOURCECONTROL_GETLATEST      "Get the latest version of this file.\nGet Latest Version"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_SOURCECONTROL_HISTORY        "Displays the history dialog for this file\nHistory"
+    32915                           "Show or hide the source control toolbar\nToggle Source Control ToolBar"
+    ID_VIEW_SOURCECONTROL           "Show or hide the source control toolbar\nToggle Source Control ToolBar"
+    ID_VIEW_STANDARD                "Show or hide the standard toolbar\nToggle Standard ToolBar"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_APP_TITLE               "FXEdit"
+    AFX_IDS_IDLEMESSAGE             "Ready"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_NEW                     "Create a new document\nNew"
+    ID_FILE_OPEN                    "Open an existing document\nOpen"
+    ID_FILE_CLOSE                   "Close the active document\nClose"
+    ID_FILE_SAVE                    "Save the active document\nSave"
+    ID_FILE_SAVE_AS                 "Save the active document with a new name\nSave As"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_MRU_FILE1               "Open this document"
+    ID_FILE_MRU_FILE2               "Open this document"
+    ID_FILE_MRU_FILE3               "Open this document"
+    ID_FILE_MRU_FILE4               "Open this document"
+    ID_FILE_MRU_FILE5               "Open this document"
+    ID_FILE_MRU_FILE6               "Open this document"
+    ID_FILE_MRU_FILE7               "Open this document"
+    ID_FILE_MRU_FILE8               "Open this document"
+    ID_FILE_MRU_FILE9               "Open this document"
+    ID_FILE_MRU_FILE10              "Open this document"
+    ID_FILE_MRU_FILE11              "Open this document"
+    ID_FILE_MRU_FILE12              "Open this document"
+    ID_FILE_MRU_FILE13              "Open this document"
+    ID_FILE_MRU_FILE14              "Open this document"
+    ID_FILE_MRU_FILE15              "Open this document"
+    ID_FILE_MRU_FILE16              "Open this document"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_EDIT_CLEAR                   "Erase the selection\nErase"
+    ID_EDIT_CLEAR_ALL               "Erase everything\nErase All"
+    ID_EDIT_COPY                    "Copy the selection and put it on the Clipboard\nCopy"
+    ID_EDIT_CUT                     "Cut the selection and put it on the Clipboard\nCut"
+    ID_EDIT_FIND                    "Find the specified text\nFind"
+    ID_EDIT_PASTE                   "Insert Clipboard contents\nPaste"
+    ID_EDIT_REPEAT                  "Repeat the last action\nRepeat"
+    ID_EDIT_REPLACE                 "Replace specific text with different text\nReplace"
+    ID_EDIT_SELECT_ALL              "Select the entire document\nSelect All"
+    ID_EDIT_UNDO                    "Undo the last action\nUndo"
+    ID_EDIT_REDO                    "Redo the previously undone action\nRedo"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_WINDOW_NEW                   "Open another window for the active document\nNew Window"
+    ID_WINDOW_ARRANGE               "Arrange icons at the bottom of the window\nArrange Icons"
+    ID_WINDOW_CASCADE               "Arrange windows so they overlap\nCascade Windows"
+    ID_WINDOW_TILE_HORZ             "Arrange windows as non-overlapping tiles\nTile Windows"
+    ID_WINDOW_TILE_VERT             "Arrange windows as non-overlapping tiles\nTile Windows"
+    ID_WINDOW_SPLIT                 "Split the active window into panes\nSplit"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_APP_ABOUT                    "Display program information, version number and copyright\nAbout"
+    ID_APP_EXIT                     "Quit the application; prompts to save documents\nExit"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_NEXT_PANE                    "Switch to the next window pane\nNext Pane"
+    ID_PREV_PANE                    "Switch back to the previous window pane\nPrevious Pane"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_INDICATOR_EXT                "EXT"
+    ID_INDICATOR_CAPS               "CAP"
+    ID_INDICATOR_NUM                "NUM"
+    ID_INDICATOR_SCRL               "SCRL"
+    ID_INDICATOR_OVR                "OVR"
+    ID_INDICATOR_REC                "REC"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_VIEW_TOOLBAR                 "Show or hide the standard toolbar\nToggle Standard ToolBar"
+    ID_VIEW_STATUS_BAR              "Show or hide the status bar\nToggle StatusBar"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCSIZE                  "Change the window size"
+    AFX_IDS_SCMOVE                  "Change the window position"
+    AFX_IDS_SCMINIMIZE              "Reduce the window to an icon"
+    AFX_IDS_SCMAXIMIZE              "Enlarge the window to full size"
+    AFX_IDS_SCNEXTWINDOW            "Switch to the next document window"
+    AFX_IDS_SCPREVWINDOW            "Switch to the previous document window"
+    AFX_IDS_SCCLOSE                 "Close the active window and prompts to save the documents"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCRESTORE               "Restore the window to normal size"
+    AFX_IDS_SCTASKLIST              "Activate Task List"
+    AFX_IDS_MDICHILD                "Activate this window"
+END
+

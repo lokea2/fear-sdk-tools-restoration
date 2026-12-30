@@ -1,0 +1,37 @@
+HKCR
+{
+	ForceRemove Monolith.FirstPersonGameDivision.Libraries.SourceControlManager.1 = s 'Monolith Productions Source Control Manager Class'
+	{
+		CLSID = s '{7309236B-FF62-49d1-A7D6-BF7BB7AC9EED}'
+	}
+	
+	ForceRemove Monolith.FirstPersonGameDivision.Libraries.SourceControlManager = s 'Monolith Productions Source Control Manager Class'
+	{
+		CLSID = s '{7309236B-FF62-49d1-A7D6-BF7BB7AC9EED}'
+		CurVer = s 'Monolith.FirstPersonGameDivision.Libraries.SourceControlManager.1'
+	}
+	
+	NoRemove CLSID
+	{
+		ForceRemove {7309236B-FF62-49d1-A7D6-BF7BB7AC9EED} = s 'Monolith Productions Source Control Manager Class'
+		{
+			val AppID = s '{9000BCB9-407E-43b9-86E0-F95CE38A1F03}'
+			
+			ProgID = s 'Monolith.FirstPersonGameDivision.Libraries.SourceControlManager.1'
+			VersionIndependentProgID = s 'Monolith.FirstPersonGameDivision.Libraries.SourceControlManager'
+			InprocServer32 = s '%Module%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			TypeLib = s '{E73E2315-8DD8-4f2e-B4EE-AD9B7FDBAF4A}'
+		}
+	}
+	
+	NoRemove AppID
+	{
+		ForceRemove {9000BCB9-407E-43b9-86E0-F95CE38A1F03} = s 'Monolith Productions Source Control Manager'
+		{
+			val DllSurrogate = s ''
+		}
+	}
+}

@@ -1,0 +1,107 @@
+// Resource script of AssetBuilder, written from the resources of the exe of the FEAR SDK 1.08 (tools/resgen.py).
+//
+#include "resource.h"
+#include "afxres.h"
+
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+IDD_ASSETBUILDER_DIALOG DIALOGEX 0, 0, 405, 235
+STYLE 0x90cf0048
+EXSTYLE 0x40000
+CAPTION "AssetBuilder"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_TREE_ASSETS,"SysTreeView32",0x50010027,7,7,127,151, 0x20000
+    CONTROL         "",IDC_EDIT_MESSAGES,"RichEdit20A",0x503100c4,137,7,248,149, 0x20000
+    CONTROL         "Errors:",IDC_STATIC_ERRORS,"Static",0x50020000,7,159,23,8
+    CONTROL         "XXXXXX",IDC_NUM_ERRORS,"Static",0x50020000,33,159,25,8
+    CONTROL         "Warnings:",IDC_STATIC_WARNINGS,"Static",0x50020000,61,159,34,8
+    CONTROL         "XXXXXX",IDC_NUM_WARNINGS,"Static",0x50020000,97,159,26,8
+    CONTROL         "Current Asset",IDC_GROUP_CURRENT_ASSET,"Button",0x50000007,7,170,378,35
+    CONTROL         "File:",IDC_STATIC_FILE,"Static",0x50020002,14,180,29,8
+    CONTROL         "Platform:",IDC_STATIC_PLATFORM,"Static",0x50020000,14,189,30,9
+    CONTROL         "Progress",IDC_STATIC_PROGRESS,"Static",0x50020000,7,204,70,8
+    CONTROL         "",IDC_PROGRESS,"msctls_progress32",0x50800000,7,214,293,9
+    CONTROL         "&Close",IDOK,"Button",0x50010001,306,207,79,16
+    CONTROL         "Files:",IDC_STATIC_FILES,"Static",0x50020000,255,205,18,8
+    CONTROL         "XXXXXX",IDC_NUM_FILES,"Static",0x50020002,274,205,25,8
+    CONTROL         "",IDC_SIZE_GRIP,"ScrollBar",0x50000014,394,224,11,11
+    CONTROL         "",IDC_CURRENT_FILE,"Edit",0x50000880,48,176,331,12
+    CONTROL         "",IDC_CURRENT_PLATFORM,"Edit",0x50000880,48,189,331,12
+END
+
+IDD_ASSETBUILDER_OPTIONS DIALOGEX 0, 0, 438, 146
+STYLE 0x90c800c8
+EXSTYLE 0x40000
+CAPTION "Asset Building Options"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    CONTROL         "Asset Types",IDC_STATIC,"Button",0x50000007,7,7,196,132
+    CONTROL         "Project",IDC_STATIC,"Button",0x50000007,209,7,222,29
+    CONTROL         "...",IDC_BROWSE_PROJECT,"Button",0x50010000,411,17,15,12
+    CONTROL         "Log File",IDC_STATIC,"Button",0x50000007,209,37,222,29
+    CONTROL         "...",IDC_BROWSE_LOG,"Button",0x50010000,411,47,15,12
+    CONTROL         "Platforms",IDC_STATIC,"Button",0x50000007,209,68,111,70
+    CONTROL         "Options",IDC_STATIC,"Button",0x50000007,328,68,103,48
+    CONTROL         "Full &Rebuild",IDC_CHECK_FULL_REBUILD,"Button",0x50010003,336,80,88,10
+    CONTROL         "&Source Control",IDC_CHECK_SOURCE_CONTROL,"Button",0x50010003,336,91,87,10
+    CONTROL         "&Pause When Done",IDC_CHECK_PAUSE_WHEN_DONE,"Button",0x50010003,336,102,80,10
+    CONTROL         "&Build",IDOK,"Button",0x50010000,328,123,103,15
+    CONTROL         "",IDC_LIST_ASSET_TYPES,"SysListView32",0x50814811,14,18,182,115
+    CONTROL         "",IDC_LIST_PLATFORMS,"SysListView32",0x50814811,216,80,97,52
+    CONTROL         "",IDC_COMBO_PROJECT,"ComboBox",0x50210042,216,17,194,68
+    CONTROL         "",IDC_COMBO_LOG,"ComboBox",0x50210042,216,47,194,68
+END
+
+IDD_PLEASE_WAIT DIALOGEX 0, 0, 291, 30
+STYLE 0x90c00048
+EXSTYLE 0x40080
+CAPTION "Assest Builder - Please Wait..."
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    CONTROL         "Please wait while Asset Builder determines which files need to be built.",IDC_STATIC,"Static",0x50020201,7,7,277,17
+END
+
+1                        24                      "res\\AssetBuilder.manifest"
+
+1 VERSIONINFO
+ FILEVERSION 1,5,263,0
+ PRODUCTVERSION 1,5,263,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+        BLOCK "StringFileInfo"
+        BEGIN
+            BLOCK "040904e4"
+            BEGIN
+                VALUE "CompanyName", "Monolith Productions, Inc."
+                VALUE "FileDescription", "Asset Builder"
+                VALUE "FileVersion", "1.05.263.0"
+                VALUE "LegalCopyright", "Copyright © 2005 Monolith Productions, Inc."
+                VALUE "ProductName", "Asset Builder"
+                VALUE "ProductVersion", "1.05.263.0"
+                VALUE "Monolith Build Version", "0.0.263.0"
+                VALUE "Monolith Build String", "Build 263"
+            END
+        END
+        BLOCK "VarFileInfo"
+        BEGIN
+            VALUE "Translation", 0x409, 0x4e4
+        END
+END
+
+7001                     CURSOR                  "res\\cursor7001.cur"
+
+IDR_MAINFRAME            ICON                    "res\\idr_mainframe.ico"
+
+STRINGTABLE 
+BEGIN
+    IDS_ABOUTBOX                    "&About AssetBuilder..."
+END
+

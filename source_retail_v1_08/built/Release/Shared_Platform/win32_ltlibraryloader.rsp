@@ -1,0 +1,16 @@
+/nologo
+/c
+/O2
+/Ob2
+/GF
+/Gy
+/EHsc
+/MD
+/W3
+/DWIN32
+/DNDEBUG
+/D_WINDOWS
+/I.
+/I..\..\engine\sdk\inc
+/FoZ:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\Shared_Platform\win32_ltlibraryloader.obj
+sys\win32\win32_ltlibraryloader.cpp

@@ -1,0 +1,147 @@
+//
+//   (c) 1998-1999 Monolith Productions, Inc.  All Rights Reserved
+//
+// ---------------------------------------------------------------
+//
+// RotateSelection.cpp : implementation file
+//
+
+#include "bdefs.h"
+#include "dedit.h"
+#include "rotateselection.h"
+
+#ifdef _DEBUG
+#define new DEBUG_NEW
+#undef THIS_FILE
+static char THIS_FILE[] = __FILE__;
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+// CRotateSelection dialog
+
+
+CRotateSelection::CRotateSelection(CWnd* pParent /*=NULL*/)
+	: CDialog(CRotateSelection::IDD, pParent)
+{
+	//{{AFX_DATA_INIT(CRotateSelection)
+	m_rRotation = 0.0f;
+	//}}AFX_DATA_INIT
+	m_rLastRotation = 0.0f;
+	m_pCallback = NULL;
+	m_pUserData = NULL;
+}
+
+
+void CRotateSelection::DoDataExchange(CDataExchange* pDX)
+{
+	CDialog::DoDataExchange(pDX);
+	//{{AFX_DATA_MAP(CRotateSelection)
+	DDX_Text(pDX, IDC_EC_ROTATION, m_rRotation);
+	//}}AFX_DATA_MAP
+}
+
+
+BEGIN_MESSAGE_MAP(CRotateSelection, CDialog)
+	//{{AFX_MSG_MAP(CRotateSelection)
+	ON_BN_CLICKED(IDC_BUTTON_ROTATE_45, OnButtonRotate45)
+	ON_BN_CLICKED(IDC_BUTTON_ROTATE_90, OnButtonRotate90)
+	ON_BN_CLICKED(IDC_BUTTON_ROTATE_180, OnButtonRotate180)
+	ON_BN_CLICKED(IDC_BUTTON_ROTATE_NEG_45, OnButtonRotateNeg45)
+	ON_BN_CLICKED(IDC_BUTTON_ROTATE_NEG_90, OnButtonRotateNeg90)
+	ON_BN_CLICKED(IDC_BUTTON_APPLY_ROTATION, OnApply)
+	//}}AFX_MSG_MAP
+END_MESSAGE_MAP()
+
+/////////////////////////////////////////////////////////////////////////////
+// CRotateSelection message handlers
+
+void CRotateSelection::OnButtonRotate45() 
+{
+	m_rRotation=45.0f;
+	UpdateData(FALSE);
+
+	if(m_pCallback)
+		m_pCallback(this, IDOK, m_pUserData);
+
+	EndDialog(IDOK);
+}
+
+void CRotateSelection::OnButtonRotate90() 
+{
+	m_rRotation=90.0f;
+	UpdateData(FALSE);
+
+	if(m_pCallback)
+		m_pCallback(this, IDOK, m_pUserData);
+
+	EndDialog(IDOK);
+}
+
+void CRotateSelection::OnButtonRotate180() 
+{
+	m_rRotation=180.0f;
+	UpdateData(FALSE);
+
+	if(m_pCallback)
+		m_pCallback(this, IDOK, m_pUserData);
+
+	EndDialog(IDOK);
+}
+
+void CRotateSelection::OnButtonRotateNeg45() 
+{
+	m_rRotation=-45.0f;
+	UpdateData(FALSE);
+
+	if(m_pCallback)
+		m_pCallback(this, IDOK, m_pUserData);
+
+	EndDialog(IDOK);
+}
+
+void CRotateSelection::OnButtonRotateNeg90() 
+{
+	m_rRotation=-90.0f;
+	UpdateData(FALSE);
+
+	if(m_pCallback)
+		m_pCallback(this, IDOK, m_pUserData);
+
+	EndDialog(IDOK);
+}
+
+// Applies the rotation without closing the dialog
+void CRotateSelection::OnApply()
+{
+	UpdateData();
+
+	if(m_pCallback)
+		m_pCallback(this, CALLBACK_APPLY, m_pUserData);
+
+	m_rLastRotation = m_rRotation;
+}
+
+void CRotateSelection::OnOK()
+{
+	UpdateData();
+
+	if(m_pCallback)
+		m_pCallback(this, IDOK, m_pUserData);
+
+	m_rLastRotation = m_rRotation;
+
+	CDialog::OnOK();
+}
+
+void CRotateSelection::OnCancel()
+{
+	UpdateData();
+
+	// Undo the rotations that were applied
+	if(m_pCallback)
+		m_pCallback(this, IDCANCEL, m_pUserData);
+
+	m_rLastRotation = m_rRotation;
+
+	CDialog::OnCancel();
+}

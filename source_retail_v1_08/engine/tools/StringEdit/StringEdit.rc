@@ -1,0 +1,555 @@
+// Resource script of StringEdit, written from the resources of the exe of the FEAR SDK 1.08 (tools/resgen.py).
+//
+#include "resource.h"
+#include "afxres.h"
+
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+IDR_MAINFRAME ACCELERATORS
+BEGIN
+    VK_F5, ID_FILE_COMPILE, VIRTKEY, NOINVERT
+    VK_F8, ID_STRING_NEXT_CHANGE, VIRTKEY, NOINVERT
+    VK_F7, ID_STRING_PREVIOUS_CHANGE, VIRTKEY, NOINVERT
+    "C", ID_EDIT_COPY, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_EDIT_COPY, VIRTKEY, CONTROL, NOINVERT
+    "X", ID_EDIT_CUT, VIRTKEY, CONTROL, NOINVERT
+    VK_DELETE, ID_EDIT_CUT, VIRTKEY, SHIFT, NOINVERT
+    VK_DELETE, ID_STRING_DELETE_CELL, VIRTKEY, NOINVERT
+    "V", ID_EDIT_PASTE, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_EDIT_PASTE, VIRTKEY, SHIFT, NOINVERT
+    "Z", ID_EDIT_UNDO, VIRTKEY, CONTROL, NOINVERT
+    "Z", ID_EDIT_UNDO, VIRTKEY, CONTROL, NOINVERT
+    VK_BACK, ID_EDIT_UNDO, VIRTKEY, ALT, NOINVERT
+    "N", ID_FILE_NEW, VIRTKEY, CONTROL, NOINVERT
+    "O", ID_FILE_OPEN, VIRTKEY, CONTROL, NOINVERT
+    "S", ID_DATABASE_SAVE, VIRTKEY, CONTROL, NOINVERT
+    VK_F12, ID_DATABASE_SAVE_AS_KEY, VIRTKEY, NOINVERT
+    VK_F6, ID_NEXT_PANE, VIRTKEY, NOINVERT
+    VK_F6, ID_PREV_PANE, VIRTKEY, SHIFT, NOINVERT
+    "F", ID_EDIT_FIND, VIRTKEY, CONTROL, NOINVERT
+    VK_F3, ID_STRING_FIND_NEXT, VIRTKEY, NOINVERT
+    "H", ID_EDIT_REPLACE, VIRTKEY, CONTROL, NOINVERT
+    VK_DELETE, ID_STRING_DELETE_ROW, VIRTKEY, CONTROL, NOINVERT
+END
+
+IDR_MAINFRAME            BITMAP                  "res\\idr_mainframe.bmp"
+
+130                      BITMAP                  "res\\bitmap130.bmp"
+
+154                      BITMAP                  "res\\bitmap154.bmp"
+
+156                      BITMAP                  "res\\bitmap156.bmp"
+
+157                      BITMAP                  "res\\bitmap157.bmp"
+
+159                      BITMAP                  "res\\bitmap159.bmp"
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 285, 179
+STYLE 0x80c800c8
+CAPTION "About StringEdit"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    CONTROL         "[Title]",IDC_ABOUT_PRODUCTNAME,"Static",0x50020080,53,10,225,8
+    CONTROL         "[Copyright]",IDC_ABOUT_COPYRIGHT,"Static",0x50020000,53,77,225,8
+    CONTROL         "OK",1,"Button",0x50030001,228,155,50,16
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,148,271,1
+    CONTROL         "[Version]",IDC_ABOUT_VERSION,"Static",0x50020000,53,22,225,8
+    CONTROL         "[Info]",IDC_ABOUT_EDITION,"Static",0x50020000,53,34,225,8
+    CONTROL         IDR_MAINFRAME,IDC_STATIC,"Static",0x50000003,18,13,21,20, 0x20
+    CONTROL         "[Warning]",IDC_ABOUTWARN,"Static",0x50020000,53,95,225,50
+END
+
+IDD_IMPORT_STRINGEDIT_PAGE1 DIALOGEX 0, 0, 298, 171
+STYLE 0x80080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_LIST_COLUMNS,"SysListView32",0x50814811,0,12,297,127
+    CONTROL         "Save selected columns as default for database",IDC_CHECK_SAVE_DEFAULTS,"Button",0x50010003,0,146,198,12
+    CONTROL         "Select the column headers to import",IDC_STATIC,"Static",0x50020000,0,0,298,9
+    CONTROL         "Open as read-only",IDC_CHECK_READ_ONLY,"Button",0x50010003,0,158,198,12
+END
+
+IDD_VIEWEDIT_MULTI DIALOGEX 0, 0, 182, 129
+STYLE 0x80040048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_EDIT_TEXT,"RichEdit20A",0x50312084,-2,1,177,71
+    CONTROL         "",IDC_SPIN_TEXT,"ScrollBar",0x50000014,168,122,15,12
+END
+
+IDD_VIEWEDIT_FILE DIALOGEX 0, 0, 140, 28
+STYLE 0x40000048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_EDIT_TEXT,"RichEdit20A",0x50010080,0,0,110,10
+    CONTROL         "...",IDC_BROWSE_FILE,"Button",0x50010000,109,0,12,10
+END
+
+IDD_VIEWEDIT_TEXT DIALOGEX 0, 0, 186, 90
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_EDIT_TEXT,"RichEdit20A",0x50010180,7,7,172,13
+END
+
+IDD_VIEWEDIT_ENUM DIALOGEX 0, 0, 186, 90
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_COMBO_VALUES,"ComboBox",0x50210103,49,30,108,119
+END
+
+IDD_IMPORT_TEXTFILE_PAGE2 DIALOGEX 0, 0, 298, 136
+STYLE 0x80080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_LIST_COLUMNS,"SysListView32",0x50814811,8,14,279,112
+    CONTROL         "Columns to Import",IDC_STATIC,"Button",0x50000007,0,0,297,135
+END
+
+IDD_IMPORT_TEXTFILE_PAGE1 DIALOGEX 0, 0, 298, 108
+STYLE 0x80080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_COMBO_DELIMITER,"ComboBox",0x50210103,60,42,80,69
+    CONTROL         "",IDC_COMBO_ENCODING,"ComboBox",0x50210102,60,60,60,135
+    CONTROL         "Delimiter:",IDC_STATIC,"Static",0x50020000,12,62,34,8
+    CONTROL         "Encoding:",IDC_STATIC,"Static",0x50020000,12,44,40,8
+    CONTROL         "Original Data Type",IDC_STATIC,"Button",0x50000007,0,0,297,93
+    CONTROL         "The wizard has determined that the file uses the following encoding.  You may change the encoding and delimiter if this is not correct.",IDC_STATIC,"Static",0x50020000,12,14,276,20
+END
+
+IDD_EXPORT_STRINGEDIT_PAGE1 DIALOGEX 0, 0, 298, 152
+STYLE 0x80080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_LIST_COLUMNS,"SysListView32",0x50814811,0,12,297,127
+    CONTROL         "Select the column headers to export",IDC_STATIC,"Static",0x50020000,0,0,298,9
+END
+
+IDD_EXPORT_TEXTFILE_PAGE1 DIALOGEX 0, 0, 298, 139
+STYLE 0x80080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_LIST_COLUMNS,"SysListView32",0x50814811,0,12,297,127
+    CONTROL         "Select the column headers to export",IDC_STATIC,"Static",0x50020000,0,0,255,9
+END
+
+IDD_DATABASE_SETTINGS_VOICE DIALOGEX 0, 0, 302, 105
+STYLE 0x80c800c8
+CAPTION "General"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_COMBO_LANGUAGE,"ComboBox",0x50210103,18,32,266,76
+    CONTROL         "",IDC_EDIT_VOICE_PATH,"Edit",0x50810880,18,69,250,12
+    CONTROL         "...",IDC_BROWSE_VOICE_PATH,"Button",0x50010000,269,68,16,13
+    CONTROL         "Select a language for the follow options:",IDC_STATIC,"Static",0x50020000,18,22,239,8
+    CONTROL         "Set the working voice folder for the specified langage:",IDC_STATIC,"Static",0x50020000,18,57,215,8
+    CONTROL         "Game Paths",IDC_STATIC,"Button",0x50000007,8,7,287,88
+END
+
+1 24 "res\\StringEdit.manifest"
+
+IDR_MAINFRAME MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New\tCtrl+N", ID_FILE_NEW
+        MENUITEM "&Open...\tCtrl+O", ID_FILE_OPEN
+        MENUITEM "&Save\tCtrl+S", ID_DATABASE_SAVE
+        MENUITEM "Save &As...", ID_DATABASE_SAVE_AS
+        MENUITEM SEPARATOR
+        MENUITEM "&Import...", ID_FILE_IMPORT
+        MENUITEM "&Export...", ID_FILE_EXPORT
+        MENUITEM SEPARATOR
+        MENUITEM "Save &Dependencies...", ID_FILE_SAVE_DEPENDENCIES
+        MENUITEM SEPARATOR
+        MENUITEM "&Difference...", ID_FILE_DIFFERENCE
+        MENUITEM SEPARATOR
+        MENUITEM "Recent File", ID_FILE_MRU_FILE1, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", ID_APP_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Undo\tCtrl+Z", ID_EDIT_UNDO
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "&Find...\tCtrl+F", ID_EDIT_FIND
+        MENUITEM "Find &Next\tF3", ID_STRING_FIND_NEXT
+        MENUITEM "&Replace...\tCtrl+H", ID_EDIT_REPLACE
+    END
+    POPUP "&View"
+    BEGIN
+        POPUP "&Toolbars"
+        BEGIN
+            MENUITEM "&Filter", ID_VIEW_FILTER_TOOLBAR
+            MENUITEM "S&ound", ID_VIEW_SOUND_TOOLBAR
+            MENUITEM "&Standard", ID_VIEW_TOOLBAR
+        END
+        MENUITEM "Status &Bar", ID_VIEW_STATUS_BAR
+        MENUITEM SEPARATOR
+        MENUITEM "&Reset Changes", ID_STRING_RESET_CHANGES
+        MENUITEM SEPARATOR
+        MENUITEM "Pre&vious Change", ID_STRING_PREVIOUS_CHANGE
+        MENUITEM "Ne&xt Change", ID_STRING_NEXT_CHANGE
+        MENUITEM SEPARATOR
+        MENUITEM "&Settings...", ID_DATABASE_SETTINGS
+    END
+    POPUP "&Build"
+    BEGIN
+        MENUITEM "&Compile...", ID_FILE_COMPILE
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&Register File Associations", ID_REGISTER_FILE_TYPES
+        MENUITEM SEPARATOR
+        MENUITEM "&About StringEdit...", ID_APP_ABOUT
+    END
+END
+
+IDR_CONTEXT_MENU MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "Cu&t", ID_EDIT_CUT
+        MENUITEM "&Copy", ID_EDIT_COPY
+        MENUITEM "&Paste", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "&Delete", ID_STRING_DELETE_CELL
+        MENUITEM SEPARATOR
+        POPUP "Di&fference"
+        BEGIN
+            MENUITEM "Mark All as Normal", ID_STRING_MARK_ROW_ALL_NORMAL
+            MENUITEM SEPARATOR
+            MENUITEM "Mark Row as Normal", ID_STRING_MARK_ROW_NORMAL
+            MENUITEM "Mark Row as New", ID_STRING_MARK_ROW_NEW
+            MENUITEM "Mark Row as Deleted", ID_STRING_MARK_ROW_DELETED
+            MENUITEM SEPARATOR
+            MENUITEM "Mark Subitem As &Normal", ID_STRING_MARK_CELL_NORMAL
+            MENUITEM "Mark Subitem As &Deleted", ID_STRING_MARK_CELL_DELETED
+            MENUITEM "Mark Subitem As &Changed", ID_STRING_MARK_CELL_CHANGED
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "&Insert Row", ID_STRING_INSERT_ROW
+        MENUITEM "Delete &Row", ID_STRING_DELETE_ROW
+    END
+END
+
+IDR_MAINFRAME TOOLBAR  16, 16
+BEGIN
+    BUTTON      ID_FILE_NEW
+    BUTTON      ID_FILE_OPEN
+    BUTTON      ID_DATABASE_SAVE
+    SEPARATOR
+    BUTTON      ID_FILE_IMPORT
+    BUTTON      ID_FILE_EXPORT
+    SEPARATOR
+    BUTTON      ID_FILE_COMPILE
+    BUTTON      ID_FILE_COMPILE_SERVER
+    SEPARATOR
+    BUTTON      ID_EDIT_CUT
+    BUTTON      ID_EDIT_COPY
+    BUTTON      ID_EDIT_PASTE
+    SEPARATOR
+    BUTTON      ID_EDIT_UNDO
+    BUTTON      ID_EDIT_REDO
+END
+
+154 TOOLBAR  16, 16
+BEGIN
+    BUTTON      ID_STRING_PLAY_VOICE
+END
+
+157 TOOLBAR  16, 16
+BEGIN
+    BUTTON      ID_MODIFY_FILTERS
+END
+
+1 VERSIONINFO
+ FILEVERSION 1,8,282,0
+ PRODUCTVERSION 1,8,282,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+        BLOCK "StringFileInfo"
+        BEGIN
+            BLOCK "040904e4"
+            BEGIN
+                VALUE "CompanyName", "Monolith Productions, Inc."
+                VALUE "FileDescription", "StringEdit - String Localization Tool"
+                VALUE "FileVersion", "1.08.282.0"
+                VALUE "LegalCopyright", "Copyright © 2005 Monolith Productions, Inc."
+                VALUE "ProductName", "StringEdit - String Localization Tool"
+                VALUE "ProductVersion", "1.08.282.0"
+                VALUE "Monolith Build Version", "0.0.282.0"
+                VALUE "Monolith Build String", "Build 282"
+            END
+        END
+        BLOCK "VarFileInfo"
+        BEGIN
+            VALUE "Translation", 0x409, 0x4e4
+        END
+END
+
+IDD_IMPORT_TEXTFILE_PAGE1 DLGINIT
+BEGIN
+    IDC_COMBO_DELIMITER, 0x403, 5, 0
+0x4e41, 0x4953, "\000", 
+    IDC_COMBO_DELIMITER, 0x403, 8, 0
+0x6e55, 0x6369, 0x646f, 0x0065, 
+    IDC_COMBO_DELIMITER, 0x403, 19, 0
+0x6e55, 0x6369, 0x646f, 0x2065, 0x6962, 0x2067, 0x6e65, 0x6964, 0x6e61, "\000", 
+    IDC_COMBO_ENCODING, 0x403, 4, 0
+0x6154, 0x0062, 
+    IDC_COMBO_ENCODING, 0x403, 10, 0
+0x6553, 0x696d, 0x6f63, 0x6f6c, 0x006e, 
+    IDC_COMBO_ENCODING, 0x403, 6, 0
+0x6f43, 0x6d6d, 0x0061, 
+    IDC_COMBO_ENCODING, 0x403, 6, 0
+0x7053, 0x6361, 0x0065, 
+    0
+END
+
+IDR_MAINFRAME            ICON                    "res\\idr_mainframe.ico"
+
+IDR_STRINGEDITTYPE       ICON                    "res\\idr_stringedittype.ico"
+
+STRINGTABLE 
+BEGIN
+    IDR_MAINFRAME                   "StringEdit\n\nStringEdit\n\n\nStringEdit.Document\nStringEdit.Document"
+    129                             "The following file failed to open:\n\n%1!s!"
+    130                             "Open Failed"
+    131                             "Failed to create a new GUID for this database."
+    132                             "Create GUID"
+    133                             "Failed to allocated memory for '%1!d!' external files."
+    134                             "Out of Memory"
+    135                             "Failed to import the external file '%1!s!' as column '%2!s!'."
+    136                             "External Import Failed"
+    137                             "Failed to locate section '%1!s!' in the following language file:\n\n%2!s!"
+    138                             "Section Not Found"
+    139                             "Open StringEdit Source"
+    140                             "The string ID specified is not valid.  A string ID cannot contain spaces and may only contain alpha numeric characters, that is, characters in the ranges A - Z, a - z, and 0 - 9.\n\nThe following symbols are also allowed:\n%1!s!"
+    141                             "Invalid String ID"
+    142                             "The string ID '%1!s!' is already being used."
+    143                             "String ID Conflict"
+END
+
+STRINGTABLE 
+BEGIN
+    144                             "Delete Row"
+    145                             "Delete all data associated with the String ID '%1!s!'?"
+    146                             "Database Create Failed"
+    147                             "Failed to create database for the following language.  The database will not be packed.\n\n%1!s!"
+    148                             "Add String Failed"
+    149                             "Failed to add the following String ID to the database.\n\nLanguage:\t%1!s!\nString ID:\t%2!s!"
+    150                             "Open File Failed"
+    151                             "Failed to open the '%1!s!' packed file for write.\n\n%2!s!"
+    152                             "Disk Write Failed"
+    153                             "Failed to save the '%1!s!' packed file to disk.\n\n%2!s!"
+    154                             "String Keeper Packer Not Found"
+    155                             "Failed to locate the following string keeper packer file:\n\n%1!s!"
+    156                             "Failed to open the following file for read.\n\n%1!s!"
+    157                             "File Open Failed"
+    158                             "Failed to allocate '%1!d!' bytes of continous memory."
+    159                             "Out of Memory"
+END
+
+STRINGTABLE 
+BEGIN
+    160                             "Failed to read '%1!d!' bytes from the following file.\n\n%2!s!"
+    161                             "File Read Error"
+    162                             "End of Table"
+    163                             "Finished searching through the rest of the document.  Would you like to start over at the top?"
+    164                             "No Changes Found"
+    165                             "There were no changes found in the document."
+    166                             "End of Table"
+    167                             "Finished searching through the top of the document.  Would you like to start over at the bottom?"
+    168                             "No Voice Data Found"
+    169                             "There was no voice data found.  The files will be packed with empty voice paths.\n\nAre you sure you want to continue?"
+    170                             "Source File Locked"
+    171                             "The following source file is locked and cannot be written to\n\n%1!s!"
+    172                             "String ID Column Not Found"
+    173                             "Failed to locate the required 'String ID' column in the file"
+    174                             "Big Endian Format"
+    175                             "Unicode text files stored in big endian format are not supported."
+END
+
+STRINGTABLE 
+BEGIN
+    176                             "Cannot find '%1!s!'"
+    177                             "String Not Found"
+    178                             "Reached End"
+    179                             "Finished parsing through to the end of the document.  Would you like to start from the beginning?"
+    180                             " "
+    181                             "Invalid Extension"
+    182                             "The following file uses an extension that is not registered with any available exporters.  The file will not be saved.\n\n%1!s!"
+    183                             "The pack switch was detected on the command line but there is no valid document to pack.  The document either failed to load or was not specified at the command line."
+    184                             "Packing Failed"
+    IDS_ABOUT_VERSION               "Version: %s - %s"
+    IDS_ABOUTWARN                   "Warning: This computer program is protected by copyright law and international treaties. Unauthorized reproduction or distribution of this program, or any portion of it, may result in severe civil and criminal penalties, and will be prosecuted to the maximum extent possible under the law."
+    189                             "Read-Only"
+    190                             "The database cannot be edited because it is opened in read-only mode.  To open the database in edit mode you must check out all source language files.  Would you like to reopen the database and try to check out the source files in edit mode?"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_DATABASE_SAVE                "Save the database\nSave"
+    ID_DATABASE_SAVE_AS             "Save the database in a new location\nSave As"
+    ID_DATABASE_SAVE_AS_KEY         "Save the database under a new name\nSave As"
+    ID_STRING_DELETE_CELL           "Delete the contents of the selected item.\nDelete"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_STRING_INSERT_ROW            "Insert a new String ID.\nInsert Row"
+    ID_STRING_DELETE_ROW            "Delete the selected String ID.\nDelete Row"
+    ID_FILE_COMPILE                 "Compiles the string database.\nCompile for Local"
+    ID_FILE_IMPORT                  "Import parts of a database into the current database.\nImport"
+    ID_FILE_EXPORT                  "Export parts of this database.\nExport"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_STRING_PLAY_VOICE            "Playback sound in the specified language.\nPlay"
+    ID_VIEW_SOUND_TOOLBAR           "Show or hide the sound toolbar\nToggle Sound ToolBar"
+    ID_MODIFY_FILTERS               "Modify filters for this database.\nModify Filters"
+    ID_FILE_COMPILE_SERVER          "Compiles the string database for submission to source control\nCompile for Server"
+    ID_VIEW_FILTER_TOOLBAR          "Show or hide the filter toolbar\nToggle Filter ToolBar"
+    ID_FILE_DIFFERENCE              "Perform a differencing against older versions of the string database.\nDifference"
+    ID_STRING_RESET_CHANGES         "Reset the current difference marks\nReset Difference"
+    32815                           "Highlights the next difference in the database.\nNext Difference"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_STRING_PREVIOUS_CHANGE       "Highlights the prevoius difference in the database.\nPrevious Difference"
+    ID_STRING_MARK_CELL_DELETED     "Mark the selected subitem as deleted.\nMark as Deleted"
+    ID_STRING_MARK_CELL_CHANGED     "Mark the selected subitem as changed.\nMark as Changed"
+    ID_STRING_MARK_CELL_NORMAL      "Mark the selected subitem as normal.\nMark as Normal"
+    ID_STRING_NEXT_CHANGE           "Highlights the next difference in the database.\nNext Difference"
+    ID_STRING_MARK_ROW_NORMAL       "Mark the selected row as normal\nMark Row as Normal"
+    ID_STRING_MARK_ROW_DELETED      "Mark the selected row as deleted\nMark Row as Deleted"
+    ID_STRING_MARK_ROW_NEW          "Mark the selected row as new\nMark Row as New"
+    ID_STRING_MARK_ROW_ALL_NORMAL   "Mark the whole selected row and its subitems as normal.\nMark All as Normal"
+    ID_STRING_FIND_NEXT             "Repeats the last find.\nFind Next"
+END
+
+STRINGTABLE 
+BEGIN
+    32836                           "Repeats the last find.\nFind Next"
+    ID_REGISTER_FILE_TYPES          "Associate StringEdit with string database source files\nRegister File Associations"
+    ID_FILE_SAVE_DEPENDENCIES       "Save dependency information to file\nSave Dependencies"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_APP_TITLE               "StringEdit"
+    AFX_IDS_IDLEMESSAGE             "Ready"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_NEW                     "Create a new document\nNew"
+    ID_FILE_OPEN                    "Open an existing document\nOpen"
+    ID_FILE_CLOSE                   "Close the active document\nClose"
+    ID_FILE_SAVE                    "Save the active document\nSave"
+    ID_FILE_SAVE_AS                 "Save the active document with a new name\nSave As"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_MRU_FILE1               "Open this document"
+    ID_FILE_MRU_FILE2               "Open this document"
+    ID_FILE_MRU_FILE3               "Open this document"
+    ID_FILE_MRU_FILE4               "Open this document"
+    ID_FILE_MRU_FILE5               "Open this document"
+    ID_FILE_MRU_FILE6               "Open this document"
+    ID_FILE_MRU_FILE7               "Open this document"
+    ID_FILE_MRU_FILE8               "Open this document"
+    ID_FILE_MRU_FILE9               "Open this document"
+    ID_FILE_MRU_FILE10              "Open this document"
+    ID_FILE_MRU_FILE11              "Open this document"
+    ID_FILE_MRU_FILE12              "Open this document"
+    ID_FILE_MRU_FILE13              "Open this document"
+    ID_FILE_MRU_FILE14              "Open this document"
+    ID_FILE_MRU_FILE15              "Open this document"
+    ID_FILE_MRU_FILE16              "Open this document"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_EDIT_CLEAR                   "Erase the selection\nErase"
+    ID_EDIT_CLEAR_ALL               "Erase everything\nErase All"
+    ID_EDIT_COPY                    "Copy the selection and put it on the Clipboard\nCopy"
+    ID_EDIT_CUT                     "Cut the selection and put it on the Clipboard\nCut"
+    ID_EDIT_FIND                    "Find the specified text\nFind"
+    ID_EDIT_PASTE                   "Insert Clipboard contents\nPaste"
+    ID_EDIT_REPEAT                  "Repeat the last action\nRepeat"
+    ID_EDIT_REPLACE                 "Replace specific text with different text\nReplace"
+    ID_EDIT_SELECT_ALL              "Select the entire document\nSelect All"
+    ID_EDIT_UNDO                    "Undo the last action\nUndo"
+    ID_EDIT_REDO                    "Redo the previously undone action\nRedo"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_WINDOW_SPLIT                 "Split the active window into panes\nSplit"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_APP_ABOUT                    "Display program information, version number and copyright\nAbout"
+    ID_APP_EXIT                     "Quit the application; prompts to save documents\nExit"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_NEXT_PANE                    "Switch to the next window pane\nNext Pane"
+    ID_PREV_PANE                    "Switch back to the previous window pane\nPrevious Pane"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_INDICATOR_EXT                "EXT"
+    ID_INDICATOR_CAPS               "CAP"
+    ID_INDICATOR_NUM                "NUM"
+    ID_INDICATOR_SCRL               "SCRL"
+    ID_INDICATOR_OVR                "OVR"
+    ID_INDICATOR_REC                "REC"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_VIEW_TOOLBAR                 "Show or hide the standard toolbar\nToggle Standard ToolBar"
+    ID_VIEW_STATUS_BAR              "Show or hide the status bar\nToggle StatusBar"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCSIZE                  "Change the window size"
+    AFX_IDS_SCMOVE                  "Change the window position"
+    AFX_IDS_SCMINIMIZE              "Reduce the window to an icon"
+    AFX_IDS_SCMAXIMIZE              "Enlarge the window to full size"
+    AFX_IDS_SCNEXTWINDOW            "Switch to the next document window"
+    AFX_IDS_SCPREVWINDOW            "Switch to the previous document window"
+    AFX_IDS_SCCLOSE                 "Close the active window and prompts to save the documents"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCRESTORE               "Restore the window to normal size"
+    AFX_IDS_SCTASKLIST              "Activate Task List"
+    61204                           "Replace"
+    61205                           "Replaced '%1!d!' occurrences of the value '%2!s!' with the value '%3!s!'"
+END
+

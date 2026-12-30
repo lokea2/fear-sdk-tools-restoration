@@ -1,0 +1,111 @@
+// MPFSNoneEmulation.idl
+// The type library of Monolith.NoneEmulation.dll
+// The names, values, GUIDs and help strings are the authors' own (from the type library in the resources of the DLL);
+// the names of this file and of the headers made of it are ours.
+
+import "oaidl.idl";
+import "ocidl.idl";
+
+[
+	uuid(D415DF9A-A848-45AE-A860-9518055EA574),
+	version(1.0),
+	helpstring("Monolith Productions None Enumlation Source Control Provider")
+]
+library MPFSNoneEmulation
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	#include "..\SourceControlProvider.idl"
+
+	[
+		uuid(4235121C-DA7A-4145-AA34-8B90F4C5E957),
+		helpstring("Version")
+	]
+	enum eVersionInfo
+	{
+		MPNoneEmulation_Version = 0x00010000
+	};
+
+	[
+		object,
+		uuid(7C7B16DF-6993-442A-B5DF-31B2DADF9CD9),
+		oleautomation,
+		dual,
+		helpstring("Monolith Productions INoneEmulation Interface")
+	]
+	interface INoneEmulation : IDispatch
+	{
+		HRESULT Create([in] void *hWndParent, [in] DWORD dwFlags, [in] BSTR szDatabase);
+		HRESULT Destroy();
+		HRESULT SetParentWindow([in] void *hWndParent);
+		HRESULT BrowseForDatabase([out] BSTR *pszDatabase);
+		HRESULT LogOn([in] BSTR szDatabase, [in] DWORD dwFlags);
+		HRESULT LogOnEx([in] SAFEARRAY(BSTR) pszKey, [in] SAFEARRAY(BSTR) pszValue);
+		HRESULT LogOff();
+		HRESULT EnumerateLogOnExRequirements([out] SAFEARRAY(BSTR) *pszKey, [out] SAFEARRAY(BSTR) *pszData, [out] SAFEARRAY(DWORD) *pType);
+		HRESULT EnumerateLogOnRequirements([out] BSTR *pszKey, [out] BSTR *pszData, [out] DWORD *pType);
+		HRESULT GetLogonUserName([out] BSTR *pwszUser);
+		HRESULT GetFileStatus([in] BSTR wszServerFile, [out] DWORD *pdwStatusFlags);
+		HRESULT EnumerateServerFiles([in] BSTR wszServerFolder, [out] SAFEARRAY(BSTR) *pszName, [out] SAFEARRAY(SourceControlFile) *pFileArray);
+		HRESULT GetLatestVersionSingleFile([in] BSTR wszServerFile, [in] DWORD dwFlags);
+		HRESULT GetLatestVersionMultipleFiles([in] SAFEARRAY(BSTR) pwszServerFiles, [in] DWORD dwFlags);
+		HRESULT CheckOutSingleFile([in] BSTR wszServerFile, [in] BSTR wszComment, [in] DWORD dwFlags);
+		HRESULT CheckOutMultipleFiles([in] SAFEARRAY(BSTR) pwszServerFiles, [in] BSTR wszComment, [in] DWORD dwFlags);
+		HRESULT CheckInSingleFile([in] BSTR wszServerFile, [in] BSTR wszComment, [in] DWORD dwFlags);
+		HRESULT CheckInMultipleFiles([in] SAFEARRAY(BSTR) pwszServerFiles, [in] BSTR wszComment, [in] DWORD dwFlags);
+		HRESULT UndoCheckOutSingleFile([in] BSTR wszServerFile, [in] BSTR wszComment, [in] DWORD dwFlags);
+		HRESULT UndoCheckOutMultipleFiles([in] SAFEARRAY(BSTR) pwszServerFiles, [in] BSTR wszComment, [in] DWORD dwFlags);
+		HRESULT DeleteSingleFile([in] BSTR wszServerFile, [in] DWORD dwFlags);
+		HRESULT DeleteMultipleFiles([in] SAFEARRAY(BSTR) pwszServerFiles, [in] DWORD dwFlags);
+		HRESULT AddSingleFile([in] BSTR wszLocalFile, [in] BSTR wszComment, [in] DWORD dwFlags);
+		HRESULT AddMultipleFiles([in] SAFEARRAY(BSTR) pwszLocalFiles, [in] BSTR wszComment, [in] DWORD dwFlags);
+		HRESULT CreateFolder([in] BSTR wszServerParent, [in] BSTR wszNewFolderName, [in] BSTR wszComment, [in] DWORD dwFlags);
+		HRESULT ExistsLocalOnServer([in] BSTR wszLocalFile, [out] VARIANT_BOOL *pbExists);
+		HRESULT ExistsServerOnLocal([in] BSTR wszServerFile, [out] VARIANT_BOOL *pbExists);
+		HRESULT FileCheckedOut([in] BSTR wszLocalFile, [out] VARIANT_BOOL *pbCheckedOut);
+		HRESULT FileCheckedOutByThisUser([in] BSTR wszLocalFile, [out] VARIANT_BOOL *pbCheckedOut);
+		HRESULT FileCheckedOutByAnotherUser([in] BSTR wszLocalFile, [out] VARIANT_BOOL *pbCheckedOut);
+		HRESULT NewerFileOnServer([in] BSTR wszLocalFile, [out] VARIANT_BOOL *pbNewer);
+		HRESULT MapPathServerToLocal([in] BSTR wszServerFile, [out] BSTR *pwszLocalFile);
+		HRESULT MapPathLocalToServer([in] BSTR wszLocalFile, [out] BSTR *pwszServerFile);
+		HRESULT ConvertServerPathToURL([in] BSTR wszServerFile, [out] BSTR *pwszServerFileURL);
+		HRESULT RenameServerFile([in] BSTR wszServerFile, [in] BSTR wszNewName);
+		HRESULT MoveServerFile([in] BSTR wszOldServerFile, [in] BSTR wszNewServerFile, [in] DWORD dwFlags, [out] BSTR *pwszResultPath);
+		HRESULT GetSupportFlags([out] DWORD *pdwFlags);
+		HRESULT GetAllCheckOutUsers([in] BSTR wszServerFile, [out] SAFEARRAY(BSTR) *pwszUsers);
+		HRESULT GetCheckOutComment([in] BSTR wszServerFile, [in] BSTR wszUser, [out] BSTR *pwszComment);
+		HRESULT GetLatestVersionComment([in] BSTR wszServerFile, [out] BSTR *pwszComment);
+		HRESULT GetHistoryVersionNames([in] BSTR wszServerFile, [out] SAFEARRAY(BSTR) *pwszNames);
+		HRESULT GetHistoryVersionComments([in] BSTR wszServerFile, [out] SAFEARRAY(BSTR) *pwszComments);
+		HRESULT GetHistoryVersionUsers([in] BSTR wszServerFile, [out] SAFEARRAY(BSTR) *pwszUsers);
+		HRESULT GetHistoryVersionTime([in] BSTR wszServerFile, [out] SAFEARRAY(DATE) *pTime);
+		HRESULT GetHistoryVersionCount([in] BSTR wszServerFile, [out] long *lVersions);
+		HRESULT GetHistoryVersions([in] BSTR wszServerFile, [out] SAFEARRAY(BSTR) *pwszNames, [out] SAFEARRAY(BSTR) *pwszComments, [out] SAFEARRAY(BSTR) *pwszUsers, [out] SAFEARRAY(DATE) *pTime);
+		HRESULT GetHistoryLastVersionTime([in] BSTR wszServerFile, [out] DATE *pTime);
+		HRESULT DisplayHistoryDialog([in] BSTR wszServerFile);
+		HRESULT DisplayServerFile([in] BSTR wszServerFile);
+		HRESULT EnableChangeSet([in] VARIANT_BOOL bEnable);
+		HRESULT CreateChangeSet([in] BSTR wszName, [in] BSTR wszDescription, [in] DWORD dwFlags);
+		HRESULT DeleteChangeSet([in] BSTR wszName, [in] DWORD dwFlags);
+		HRESULT GetWorkingChangeSet([out] BSTR *wszDefault);
+		HRESULT SetWorkingChangeSet([in] BSTR wszName);
+		HRESULT EnumerateChangeSets([out] SAFEARRAY(BSTR) *pwszName);
+		HRESULT SubmitWorkingChangeSet([in] BSTR wszComment, [in] DWORD dwFlags);
+		HRESULT UndoWorkingChangeSet([in] DWORD dwFlags);
+		HRESULT EnumerateFilesInChangeSet([out] SAFEARRAY(BSTR) *pszFiles);
+		HRESULT CreateMenu([in] BSTR wszServerFile, [in] long idBase, [out] void **phMenu);
+		HRESULT ExecuteMenuCommand([in] BSTR wszServerFile, [in] long idMenuItem);
+		HRESULT GetMenuItemHelp([in] BSTR wszServerFile, [in] long idMenuItem, [out] BSTR *wszHelp);
+		HRESULT QueryChildList([in] BSTR wszServerFolder, [out] SAFEARRAY(BSTR) *ppwszChildItems);
+	};
+
+	[
+		uuid(2A258D42-4F88-4EC6-BB94-A264C0F9EE9C),
+		helpstring("NoneEmulation coclass")
+	]
+	coclass NoneEmulation
+	{
+		[default] interface INoneEmulation;
+	};
+};

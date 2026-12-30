@@ -1,0 +1,14 @@
+/nologo
+/OUT:Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib.lib
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\adler32.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\compress.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\crc32.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\deflate.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\gzio.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\infback.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\inffast.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\inflate.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\inftrees.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\trees.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\uncompr.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\zutil.obj

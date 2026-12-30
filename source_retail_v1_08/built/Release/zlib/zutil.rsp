@@ -1,0 +1,14 @@
+/nologo
+/c
+/O2
+/Ob2
+/GF
+/Gy
+/MD
+/W3
+/DWIN32
+/DNDEBUG
+/DZLIB_WINAPI
+/I.
+/FoZ:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\zlib\zutil.obj
+zutil.c

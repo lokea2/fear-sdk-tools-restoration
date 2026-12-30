@@ -1,0 +1,216 @@
+Microsoft Visual Studio Solution File, Format Version 8.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "WorldPacker", "PreProcessor\WorldPacker.vcproj", "{A7B5CE68-70B9-5C78-9B41-790082A6D296}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2E5650FE-8245-50CF-AADF-D1405176499F} = {2E5650FE-8245-50CF-AADF-D1405176499F}
+		{AA4A703F-D378-5DE5-92F6-C6B06776C89E} = {AA4A703F-D378-5DE5-92F6-C6B06776C89E}
+		{76EA7DFA-B6D1-5EDC-8FAC-66C9A7B26473} = {76EA7DFA-B6D1-5EDC-8FAC-66C9A7B26473}
+		{6C9D0603-7F1D-5C2A-9E60-983CC035A2EC} = {6C9D0603-7F1D-5C2A-9E60-983CC035A2EC}
+		{AEFC9CF9-EB2C-5831-8716-593AD8F27DCE} = {AEFC9CF9-EB2C-5831-8716-593AD8F27DCE}
+		{F015F6C9-29DD-596A-ABCE-C51002226EA2} = {F015F6C9-29DD-596A-ABCE-C51002226EA2}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ModelPacker", "Model_Packer\ModelPacker.vcproj", "{CC1C2B7C-077B-5F2B-82CB-457B37E9309A}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2E5650FE-8245-50CF-AADF-D1405176499F} = {2E5650FE-8245-50CF-AADF-D1405176499F}
+		{76EA7DFA-B6D1-5EDC-8FAC-66C9A7B26473} = {76EA7DFA-B6D1-5EDC-8FAC-66C9A7B26473}
+		{6C9D0603-7F1D-5C2A-9E60-983CC035A2EC} = {6C9D0603-7F1D-5C2A-9E60-983CC035A2EC}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MaterialLibraryPacker", "MaterialLibraryPacker\MaterialLibraryPacker.vcproj", "{E41263BF-3BDB-5380-8E5F-52F1FBE56C52}"
+	ProjectSection(ProjectDependencies) = postProject
+		{AA4A703F-D378-5DE5-92F6-C6B06776C89E} = {AA4A703F-D378-5DE5-92F6-C6B06776C89E}
+		{AEFC9CF9-EB2C-5831-8716-593AD8F27DCE} = {AEFC9CF9-EB2C-5831-8716-593AD8F27DCE}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FxPacker", "FxPacker\FxPacker.vcproj", "{88E58BE0-DFCE-526B-A891-B788A3F23342}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2E5650FE-8245-50CF-AADF-D1405176499F} = {2E5650FE-8245-50CF-AADF-D1405176499F}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "winpacker", "winpacker\winpacker.vcproj", "{BDCC444C-9BF5-5A8E-8BC3-9AC9C6B007B0}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ltamgr", "..\libs\ltamgr\ltamgr.vcproj", "{2E5650FE-8245-50CF-AADF-D1405176499F}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MaterialMgr", "..\libs\MaterialMgr\MaterialMgr.vcproj", "{AA4A703F-D378-5DE5-92F6-C6B06776C89E}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VertexFormatMgr", "..\libs\VertexFormatMgr\VertexFormatMgr.vcproj", "{76EA7DFA-B6D1-5EDC-8FAC-66C9A7B26473}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NvTriStrip", "PreProcessor\Packer_PC\NvTriStrip\NvTriStrip.vcproj", "{6C9D0603-7F1D-5C2A-9E60-983CC035A2EC}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "stdlith", "..\..\libs\stdlith\stdlith.vcproj", "{AEFC9CF9-EB2C-5831-8716-593AD8F27DCE}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "havok", "..\..\libs\havok\havok.vcproj", "{F015F6C9-29DD-596A-ABCE-C51002226EA2}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Shared_Platform", "..\..\libs\platform\Shared_Platform.vcproj", "{D017EEC4-7C65-5DB1-8B29-CC2B58AED12D}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "StringEditPacker", "StringEditPacker\StringEditPacker.vcproj", "{7AEC73A6-1C6C-5A30-9D60-FD1283570D56}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AnimTreePacker", "AnimTreePacker\AnimTreePacker.vcproj", "{3FD4A8EA-18D0-5400-8FE5-FABA0E488E21}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Scintilla", "..\..\libs\scintilla\Scintilla.vcproj", "{A739C1FC-CF4B-5808-A4A3-5A8F4D7A6992}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "WorldEdit", "DEdit\WorldEdit.vcproj", "{D90EF6CC-E8F9-5150-BEC0-CB8EA4487DD6}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A739C1FC-CF4B-5808-A4A3-5A8F4D7A6992} = {A739C1FC-CF4B-5808-A4A3-5A8F4D7A6992}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RegMgr", "..\..\libs\RegMgr\RegMgr.vcproj", "{3DB0798E-0DA1-57A9-9763-CEE6BBEB9D1F}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ModelEdit", "ModelEdit\ModelEdit.vcproj", "{DC7B6915-CC40-5DDA-BB77-BC1083646F65}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2E5650FE-8245-50CF-AADF-D1405176499F} = {2E5650FE-8245-50CF-AADF-D1405176499F}
+		{3DB0798E-0DA1-57A9-9763-CEE6BBEB9D1F} = {3DB0798E-0DA1-57A9-9763-CEE6BBEB9D1F}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "StringEdit", "StringEdit\StringEdit.vcproj", "{C316ED15-1FBA-55C2-8DC3-66991E7BCFED}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2E5650FE-8245-50CF-AADF-D1405176499F} = {2E5650FE-8245-50CF-AADF-D1405176499F}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "zlib", "..\..\libs\zlib\zlib.vcproj", "{328495AF-BD7C-5D89-A3C9-1F617A717CC2}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CRCUtils", "..\libs\CRCUtils\CRCUtils.vcproj", "{00D4B75E-95D7-59FE-9836-A023B460713B}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Shared_Platform_Final", "..\..\libs\platform\Shared_Platform_Final.vcproj", "{6519C267-9305-5582-A2BE-D9FD8E87C7DC}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "stdlith_Final", "..\..\libs\stdlith\stdlith_Final.vcproj", "{A2877A5A-ED98-534C-BC82-F448B80D98F9}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SimpleSplitter", "Controls\SimpleSplitter\SimpleSplitter.vcproj", "{6087443B-AF61-52D4-AEFE-7236E6FACFFF}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ArchiveEdit", "ArchiveEdit\ArchiveEdit.vcproj", "{2D79638D-6566-568F-AE7E-767F97DBF25F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{328495AF-BD7C-5D89-A3C9-1F617A717CC2} = {328495AF-BD7C-5D89-A3C9-1F617A717CC2}
+		{00D4B75E-95D7-59FE-9836-A023B460713B} = {00D4B75E-95D7-59FE-9836-A023B460713B}
+		{6519C267-9305-5582-A2BE-D9FD8E87C7DC} = {6519C267-9305-5582-A2BE-D9FD8E87C7DC}
+		{A2877A5A-ED98-534C-BC82-F448B80D98F9} = {A2877A5A-ED98-534C-BC82-F448B80D98F9}
+		{6087443B-AF61-52D4-AEFE-7236E6FACFFF} = {6087443B-AF61-52D4-AEFE-7236E6FACFFF}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FXEdit", "FxED\FXEdit.vcproj", "{346111B5-2CA0-54C3-A026-0A4EA2A7999B}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2E5650FE-8245-50CF-AADF-D1405176499F} = {2E5650FE-8245-50CF-AADF-D1405176499F}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GDBEdit", "GDBEdit\GDBEdit.vcproj", "{D38ACE5E-C124-57A2-9CE3-ACB45AE7309A}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2E5650FE-8245-50CF-AADF-D1405176499F} = {2E5650FE-8245-50CF-AADF-D1405176499F}
+		{6087443B-AF61-52D4-AEFE-7236E6FACFFF} = {6087443B-AF61-52D4-AEFE-7236E6FACFFF}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Shared_AssertWin32DLL", "shared\AssertWin32DLL\Shared_AssertWin32DLL.vcproj", "{A2163016-04FC-5F56-AF9A-8BC9AEFE73CA}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SourceControlManager", "SourceControl\SourceControlManager\SourceControlManager.vcproj", "{37C1D6D4-7AAB-543F-B4DD-AC0BCF9EDF66}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NoneEmulation", "SourceControl\NoneEmulation\NoneEmulation.vcproj", "{4C5CAEC9-5835-51CD-B154-735122F8EED2}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfiguration) = preSolution
+		Release = Release
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{A7B5CE68-70B9-5C78-9B41-790082A6D296}.Release.ActiveCfg = Release|Win32
+		{A7B5CE68-70B9-5C78-9B41-790082A6D296}.Release.Build.0 = Release|Win32
+		{CC1C2B7C-077B-5F2B-82CB-457B37E9309A}.Release.ActiveCfg = Release|Win32
+		{CC1C2B7C-077B-5F2B-82CB-457B37E9309A}.Release.Build.0 = Release|Win32
+		{E41263BF-3BDB-5380-8E5F-52F1FBE56C52}.Release.ActiveCfg = Release|Win32
+		{E41263BF-3BDB-5380-8E5F-52F1FBE56C52}.Release.Build.0 = Release|Win32
+		{88E58BE0-DFCE-526B-A891-B788A3F23342}.Release.ActiveCfg = Release|Win32
+		{88E58BE0-DFCE-526B-A891-B788A3F23342}.Release.Build.0 = Release|Win32
+		{BDCC444C-9BF5-5A8E-8BC3-9AC9C6B007B0}.Release.ActiveCfg = Release|Win32
+		{BDCC444C-9BF5-5A8E-8BC3-9AC9C6B007B0}.Release.Build.0 = Release|Win32
+		{2E5650FE-8245-50CF-AADF-D1405176499F}.Release.ActiveCfg = Release|Win32
+		{2E5650FE-8245-50CF-AADF-D1405176499F}.Release.Build.0 = Release|Win32
+		{AA4A703F-D378-5DE5-92F6-C6B06776C89E}.Release.ActiveCfg = Release|Win32
+		{AA4A703F-D378-5DE5-92F6-C6B06776C89E}.Release.Build.0 = Release|Win32
+		{76EA7DFA-B6D1-5EDC-8FAC-66C9A7B26473}.Release.ActiveCfg = Release|Win32
+		{76EA7DFA-B6D1-5EDC-8FAC-66C9A7B26473}.Release.Build.0 = Release|Win32
+		{6C9D0603-7F1D-5C2A-9E60-983CC035A2EC}.Release.ActiveCfg = Release|Win32
+		{6C9D0603-7F1D-5C2A-9E60-983CC035A2EC}.Release.Build.0 = Release|Win32
+		{AEFC9CF9-EB2C-5831-8716-593AD8F27DCE}.Release.ActiveCfg = Release|Win32
+		{AEFC9CF9-EB2C-5831-8716-593AD8F27DCE}.Release.Build.0 = Release|Win32
+		{F015F6C9-29DD-596A-ABCE-C51002226EA2}.Release.ActiveCfg = Release|Win32
+		{F015F6C9-29DD-596A-ABCE-C51002226EA2}.Release.Build.0 = Release|Win32
+		{D017EEC4-7C65-5DB1-8B29-CC2B58AED12D}.Release.ActiveCfg = Release|Win32
+		{D017EEC4-7C65-5DB1-8B29-CC2B58AED12D}.Release.Build.0 = Release|Win32
+		{7AEC73A6-1C6C-5A30-9D60-FD1283570D56}.Release.ActiveCfg = Release|Win32
+		{7AEC73A6-1C6C-5A30-9D60-FD1283570D56}.Release.Build.0 = Release|Win32
+		{3FD4A8EA-18D0-5400-8FE5-FABA0E488E21}.Release.ActiveCfg = Release|Win32
+		{3FD4A8EA-18D0-5400-8FE5-FABA0E488E21}.Release.Build.0 = Release|Win32
+		{A739C1FC-CF4B-5808-A4A3-5A8F4D7A6992}.Release.ActiveCfg = Release|Win32
+		{A739C1FC-CF4B-5808-A4A3-5A8F4D7A6992}.Release.Build.0 = Release|Win32
+		{D90EF6CC-E8F9-5150-BEC0-CB8EA4487DD6}.Release.ActiveCfg = Release|Win32
+		{D90EF6CC-E8F9-5150-BEC0-CB8EA4487DD6}.Release.Build.0 = Release|Win32
+		{3DB0798E-0DA1-57A9-9763-CEE6BBEB9D1F}.Release.ActiveCfg = Release|Win32
+		{3DB0798E-0DA1-57A9-9763-CEE6BBEB9D1F}.Release.Build.0 = Release|Win32
+		{DC7B6915-CC40-5DDA-BB77-BC1083646F65}.Release.ActiveCfg = Release|Win32
+		{DC7B6915-CC40-5DDA-BB77-BC1083646F65}.Release.Build.0 = Release|Win32
+		{C316ED15-1FBA-55C2-8DC3-66991E7BCFED}.Release.ActiveCfg = Release|Win32
+		{C316ED15-1FBA-55C2-8DC3-66991E7BCFED}.Release.Build.0 = Release|Win32
+		{328495AF-BD7C-5D89-A3C9-1F617A717CC2}.Release.ActiveCfg = Release|Win32
+		{328495AF-BD7C-5D89-A3C9-1F617A717CC2}.Release.Build.0 = Release|Win32
+		{00D4B75E-95D7-59FE-9836-A023B460713B}.Release.ActiveCfg = Release|Win32
+		{00D4B75E-95D7-59FE-9836-A023B460713B}.Release.Build.0 = Release|Win32
+		{6519C267-9305-5582-A2BE-D9FD8E87C7DC}.Release.ActiveCfg = Release|Win32
+		{6519C267-9305-5582-A2BE-D9FD8E87C7DC}.Release.Build.0 = Release|Win32
+		{A2877A5A-ED98-534C-BC82-F448B80D98F9}.Release.ActiveCfg = Release|Win32
+		{A2877A5A-ED98-534C-BC82-F448B80D98F9}.Release.Build.0 = Release|Win32
+		{6087443B-AF61-52D4-AEFE-7236E6FACFFF}.Release.ActiveCfg = Release|Win32
+		{6087443B-AF61-52D4-AEFE-7236E6FACFFF}.Release.Build.0 = Release|Win32
+		{2D79638D-6566-568F-AE7E-767F97DBF25F}.Release.ActiveCfg = Release|Win32
+		{2D79638D-6566-568F-AE7E-767F97DBF25F}.Release.Build.0 = Release|Win32
+		{346111B5-2CA0-54C3-A026-0A4EA2A7999B}.Release.ActiveCfg = Release|Win32
+		{346111B5-2CA0-54C3-A026-0A4EA2A7999B}.Release.Build.0 = Release|Win32
+		{D38ACE5E-C124-57A2-9CE3-ACB45AE7309A}.Release.ActiveCfg = Release|Win32
+		{D38ACE5E-C124-57A2-9CE3-ACB45AE7309A}.Release.Build.0 = Release|Win32
+		{A2163016-04FC-5F56-AF9A-8BC9AEFE73CA}.Release.ActiveCfg = Release|Win32
+		{A2163016-04FC-5F56-AF9A-8BC9AEFE73CA}.Release.Build.0 = Release|Win32
+		{37C1D6D4-7AAB-543F-B4DD-AC0BCF9EDF66}.Release.ActiveCfg = Release|Win32
+		{37C1D6D4-7AAB-543F-B4DD-AC0BCF9EDF66}.Release.Build.0 = Release|Win32
+		{4C5CAEC9-5835-51CD-B154-735122F8EED2}.Release.ActiveCfg = Release|Win32
+		{4C5CAEC9-5835-51CD-B154-735122F8EED2}.Release.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

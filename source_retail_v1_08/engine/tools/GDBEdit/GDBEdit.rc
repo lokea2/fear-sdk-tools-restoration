@@ -1,0 +1,2088 @@
+// Resource script of GDBEdit, written from the resources of the exe of the FEAR SDK 1.08 (tools/resgen.py).
+//
+#include "resource.h"
+#include "afxres.h"
+
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+128 ACCELERATORS
+BEGIN
+    VK_F8, 32970, VIRTKEY, CONTROL, SHIFT, NOINVERT
+    VK_F9, 32974, VIRTKEY, CONTROL, SHIFT, NOINVERT
+    VK_F1, ID_CONTEXT_HELP, VIRTKEY, SHIFT, NOINVERT
+    VK_F8, 32920, VIRTKEY, NOINVERT
+    "C", ID_EDIT_COPY, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_EDIT_COPY, VIRTKEY, CONTROL, NOINVERT
+    VK_DELETE, ID_EDIT_CUT, VIRTKEY, SHIFT, NOINVERT
+    "X", ID_EDIT_CUT, VIRTKEY, CONTROL, NOINVERT
+    VK_F9, 32949, VIRTKEY, NOINVERT
+    VK_DELETE, 32861, VIRTKEY, NOINVERT
+    "F", 32911, VIRTKEY, CONTROL, SHIFT, NOINVERT
+    VK_F7, 32911, VIRTKEY, NOINVERT
+    "F", 32917, VIRTKEY, CONTROL, NOINVERT
+    VK_F3, 32917, VIRTKEY, NOINVERT
+    "V", ID_EDIT_PASTE, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_EDIT_PASTE, VIRTKEY, SHIFT, NOINVERT
+    "Y", 32814, VIRTKEY, CONTROL, NOINVERT
+    VK_F2, 32860, VIRTKEY, NOINVERT
+    VK_BACK, 32796, VIRTKEY, ALT, NOINVERT
+    "Z", 32796, VIRTKEY, CONTROL, NOINVERT
+    "N", ID_FILE_NEW, VIRTKEY, CONTROL, NOINVERT
+    "O", ID_FILE_OPEN, VIRTKEY, CONTROL, NOINVERT
+    "S", 32848, VIRTKEY, CONTROL, NOINVERT
+    VK_F1, ID_HELP, VIRTKEY, NOINVERT
+    "C", 32870, VIRTKEY, CONTROL, SHIFT, NOINVERT
+    "R", 32871, VIRTKEY, CONTROL, SHIFT, NOINVERT
+    "L", 32787, VIRTKEY, CONTROL, NOINVERT
+    "P", 32786, VIRTKEY, CONTROL, NOINVERT
+    "T", 32785, VIRTKEY, CONTROL, NOINVERT
+    VK_DOWN, 32781, VIRTKEY, CONTROL, NOINVERT
+    VK_UP, 32780, VIRTKEY, CONTROL, NOINVERT
+    "I", 32990, VIRTKEY, CONTROL, NOINVERT
+    VK_RETURN, 32783, VIRTKEY, ALT, NOINVERT
+    "1", 32952, VIRTKEY, CONTROL, SHIFT, NOINVERT
+    "2", 32953, VIRTKEY, CONTROL, SHIFT, NOINVERT
+    "R", 32880, VIRTKEY, CONTROL, NOINVERT
+    VK_F5, 32956, VIRTKEY, NOINVERT
+    VK_F6, 32958, VIRTKEY, NOINVERT
+    VK_F10, 32959, VIRTKEY, NOINVERT
+END
+
+188 ACCELERATORS
+BEGIN
+    VK_F8, 32970, VIRTKEY, CONTROL, SHIFT, NOINVERT
+    VK_F9, 32974, VIRTKEY, CONTROL, SHIFT, NOINVERT
+    VK_F1, ID_CONTEXT_HELP, VIRTKEY, SHIFT, NOINVERT
+    VK_DELETE, 32861, VIRTKEY, NOINVERT
+    "Y", 32814, VIRTKEY, CONTROL, NOINVERT
+    VK_BACK, 32796, VIRTKEY, ALT, NOINVERT
+    "Z", 32796, VIRTKEY, CONTROL, NOINVERT
+    "S", ID_FILE_SAVE, VIRTKEY, CONTROL, NOINVERT
+    VK_F1, ID_HELP, VIRTKEY, NOINVERT
+    "L", 32787, VIRTKEY, CONTROL, NOINVERT
+    "P", 32786, VIRTKEY, CONTROL, NOINVERT
+    "T", 32785, VIRTKEY, CONTROL, NOINVERT
+    VK_DOWN, 32781, VIRTKEY, CONTROL, NOINVERT
+    VK_UP, 32780, VIRTKEY, CONTROL, NOINVERT
+    VK_F4, 32783, VIRTKEY, NOINVERT
+    "1", 32952, VIRTKEY, CONTROL, SHIFT, NOINVERT
+    "2", 32953, VIRTKEY, CONTROL, SHIFT, NOINVERT
+    "R", 32880, VIRTKEY, CONTROL, NOINVERT
+    "I", 32990, VIRTKEY, CONTROL, NOINVERT
+END
+
+128                      BITMAP                  "res\\bitmap128.bmp"
+
+142                      BITMAP                  "res\\bitmap142.bmp"
+
+144                      BITMAP                  "res\\bitmap144.bmp"
+
+147                      BITMAP                  "res\\bitmap147.bmp"
+
+150                      BITMAP                  "res\\bitmap150.bmp"
+
+153                      BITMAP                  "res\\bitmap153.bmp"
+
+162                      BITMAP                  "res\\bitmap162.bmp"
+
+188                      BITMAP                  "res\\bitmap188.bmp"
+
+253                      BITMAP                  "res\\bitmap253.bmp"
+
+255                      BITMAP                  "res\\bitmap255.bmp"
+
+256                      BITMAP                  "res\\bitmap256.bmp"
+
+259                      BITMAP                  "res\\bitmap259.bmp"
+
+260                      BITMAP                  "res\\bitmap260.bmp"
+
+262                      BITMAP                  "res\\bitmap262.bmp"
+
+264                      BITMAP                  "res\\bitmap264.bmp"
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 285, 178
+STYLE 0x80c800c8
+CAPTION "About GDBEdit"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    CONTROL         "[Title]",1063,"Static",0x50020080,53,10,225,8
+    CONTROL         "[Copyright]",1064,"Static",0x50020000,53,77,225,8
+    CONTROL         "OK",1,"Button",0x50030001,228,155,50,16
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,148,271,1
+    CONTROL         "[Version]",1062,"Static",0x50020000,53,22,225,8
+    CONTROL         "[Info]",1065,"Static",0x50020000,53,34,225,8
+    CONTROL         128,IDC_STATIC,"Static",0x50000003,18,13,20,20, 0x20
+    CONTROL         "[Warning]",1265,"Static",0x50020000,53,95,225,50
+END
+
+IDD_DIALOG_103 DIALOG 0, 0, 186, 95
+STYLE 0x80c800c0
+CAPTION "Dialog"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,129,7,50,16
+    CONTROL         "Cancel",2,"Button",0x50010000,129,26,50,16
+END
+
+IDD_DIALOG_130 DIALOGEX 0, 0, 158, 121
+STYLE 0x50080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",AFX_IDC_FONTPROP,"SysTreeView32",0x50810023,7,7,144,107
+END
+
+IDD_DIALOG_131 DIALOGEX 0, 0, 186, 11
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",AFX_IDC_FONTSTYLES,"RichEdit20A",0x50010080,0,0,127,9
+END
+
+IDD_DIALOG_132 DIALOGEX 0, 0, 186, 57
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",AFX_IDC_STRIKEOUT,"RichEdit20A",0x50210004,7,7,98,43
+    CONTROL         "Hidden OK",1,"Button",0x40010001 | NOT WS_VISIBLE,134,29,45,21
+END
+
+IDD_COLOR DIALOGEX 2, 0, 298, 219
+STYLE 0x80c820cc
+CAPTION "Color"
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    CONTROL         "&Basic colors:",IDC_STATIC,"Static",0x50020000,4,4,140,9
+    CONTROL         "",720,"Static",0x5003000b,4,14,140,86
+    CONTROL         "&Custom colors:",IDC_STATIC,"Static",0x50020000,4,106,140,9
+    CONTROL         "",721,"Static",0x5003000b,319,15,140,28
+    CONTROL         "OK",1,"Button",0x50030001,4,200,44,14
+    CONTROL         "Cancel",2,"Button",0x50030000,52,200,44,14
+    CONTROL         "",710,"Static",0x5000100b,152,4,118,116
+    CONTROL         "",702,"Static",0x5000100b,280,4,8,116
+    CONTROL         "",709,"Static",0x5000100b,152,124,40,26
+    CONTROL         "&o",713,"Button",0x50030000,412,65,6,14
+    CONTROL         "Color",730,"Static",0x50020002,152,151,20,9
+    CONTROL         "|S&olid",731,"Static",0x50020000,172,151,20,9
+    CONTROL         "Hu&e:",723,"Static",0x50020002,194,126,20,9
+    CONTROL         "",703,"Edit",0x50830000,216,124,20,12
+    CONTROL         "&Sat:",724,"Static",0x50020002,194,140,20,9
+    CONTROL         "",704,"Edit",0x50830000,216,138,20,12
+    CONTROL         "&Lum:",725,"Static",0x50020002,194,153,20,9
+    CONTROL         "",705,"Edit",0x50830000,216,151,20,12
+    CONTROL         "&Red:",726,"Static",0x50020002,242,126,24,9
+    CONTROL         "",706,"Edit",0x50830000,268,124,20,12
+    CONTROL         "&Green:",727,"Static",0x50020002,242,140,24,9
+    CONTROL         "",707,"Edit",0x50830000,268,138,20,12
+    CONTROL         "Bl&ue:",728,"Static",0x50020002,242,153,24,9
+    CONTROL         "",708,"Edit",0x50830000,268,151,20,12
+    CONTROL         "&Alpha:",729,"Static",0x50020002,242,167,24,9
+    CONTROL         "",AFX_IDC_SAMPLEBOX,"Edit",0x50832080,268,164,20,12
+    CONTROL         "&Add to Custom Colors",712,"Button",0x50030000,152,200,141,14
+    CONTROL         "&Help",1038,"Button",0x40030000 | NOT WS_VISIBLE,323,64,44,14
+    CONTROL         "Load",9003,"Button",0x50010040,120,200,16,14
+    CONTROL         "Save",9005,"Button",0x50010040,103,200,16,14
+    CONTROL         "",9040,"Edit",0x50810004,5,165,129,30
+    CONTROL         "",9039,"Static",0x5003010b,4,119,135,42
+END
+
+IDD_DIALOG_154 DIALOGEX 0, 0, 186, 76
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1008,"ComboBox",0x50210003,1,0,185,66
+END
+
+IDD_DIALOG_156 DIALOGEX 0, 0, 186, 60
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1011,"RichEdit20A",0x50012080,0,0,185,9
+END
+
+IDD_DIALOG_157 DIALOGEX 0, 0, 186, 54
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1013,"RichEdit20A",0x50010080,0,0,185,12
+END
+
+IDD_DIALOG_158 DIALOGEX 0, 0, 316, 11
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1014,"RichEdit20A",0x50010080,0,1,65,10, 0x21000
+    CONTROL         "",1015,"RichEdit20A",0x50010080,75,1,65,10, 0x21000
+    CONTROL         "x",1018,"Static",0x50020100,67,2,8,8, 0x20
+    CONTROL         "y",1019,"Static",0x50020000,142,2,8,8
+    CONTROL         "",1016,"RichEdit20A",0x50010080,150,1,65,10, 0x21000
+    CONTROL         "z",1020,"Static",0x50020000,217,2,8,8
+    CONTROL         "",1017,"RichEdit20A",0x50010080,225,1,65,10, 0x21000
+    CONTROL         "w",1021,"Static",0x50020000,292,2,8,8
+END
+
+IDD_DIALOG_159 DIALOGEX 0, 0, 186, 55
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "...",1024,"Button",0x50010000,151,7,13,11
+    CONTROL         "!",1023,"Button",0x50010000,165,7,13,11
+    CONTROL         "",1022,"RichEdit20A",0x50010080,7,7,143,11
+END
+
+IDD_DIALOG_163 DIALOGEX 0, 0, 13, 11
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "!",1023,"Button",0x50010000,0,0,13,11
+END
+
+IDD_DIALOG_164 DIALOGEX 0, 0, 186, 101
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1024,"ComboBox",0x50210003,0,0,185,66
+END
+
+IDD_DIALOG_165 DIALOGEX 0, 0, 186, 29
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1026,"RichEdit20A",0x50010080,0,1,65,10, 0x21000
+    CONTROL         "",1027,"RichEdit20A",0x50010080,75,1,65,10, 0x21000
+    CONTROL         "Lo",1018,"Static",0x50020100,67,2,8,8, 0x20
+    CONTROL         "Hi",1019,"Static",0x50020000,142,2,8,8
+END
+
+IDD_DIALOG_166 DIALOGEX 0, 0, 251, 29
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1028,"RichEdit20A",0x50010080,0,1,65,10, 0x21000
+    CONTROL         "ms",1018,"Static",0x50020100,67,2,8,8, 0x20
+    CONTROL         "0h : 00m : 00s : 000ms",1029,"Static",0x50020000,87,2,95,7, 0x1000
+END
+
+IDD_DIALOG_167 DIALOGEX 0, 0, 179, 92
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "!",1031,"Button",0x50010000,165,0,13,11
+    CONTROL         "...",1032,"Button",0x50010000,150,0,13,11
+END
+
+IDD_DIALOG_168 DIALOGEX 0, 0, 27, 11
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "!",1032,"Button",0x58010000,14,0,13,11
+    CONTROL         "...",1033,"Button",0x50010000,0,0,13,11
+END
+
+IDD_DIALOG_169 DIALOGEX 0, 0, 186, 92
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1033,"ComboBox",0x50210103,0,0,185,49
+END
+
+IDD_DIALOG_172 DIALOGEX 0, 0, 279, 102
+STYLE 0x40c800c8
+CAPTION "General"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "When opening a new record expand all attributes by default",1075,"Button",0x50010003,7,20,210,8
+    CONTROL         "Open last database on start up",1074,"Button",0x50010003,7,31,138,8
+    CONTROL         "Single Click Activate",1077,"Button",0x50010003,8,73,90,8
+    CONTROL         "Single Click Expand",1078,"Button",0x50010003,150,75,81,8
+    CONTROL         "Track Select",1076,"Button",0x50010003,8,85,67,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,11,265,1
+    CONTROL         "Options",IDC_STATIC,"Static",0x50020001,14,6,29,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,8,64,264,1
+    CONTROL         "Tree Control",IDC_STATIC,"Static",0x50020001,15,59,47,8
+    CONTROL         "Re-activate source control prompt messages",1079,"Button",0x50010003,7,41,171,8
+END
+
+IDD_INSERT_CATEGORY DIALOGEX 0, 0, 246, 192
+STYLE 0x82cd0048
+CAPTION "Insert Category"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,130,169,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,185,169,50,14
+    CONTROL         "CHtmlCtrl Placeholder",1037,"Static",0x58020000,22,123,213,38, 0x20000
+    CONTROL         "",1036,"ListBox",0x50210103,22,78,213,42, 0x20000
+    CONTROL         "",1164,"ScrollBar",0x50000014,234,181,11,11
+    CONTROL         "Virtual Relative Category\nCreates a category that exists only in the editor.  These categories are ideal for organizing records.",1249,"Button",0x50002409,9,11,230,27
+    CONTROL         "System Category\nCreates a physical category that contains records of a certain schema type.  These categories are exposed to the game.",1250,"Button",0x50002409,9,44,226,27
+END
+
+IDD_DIALOG_176 DIALOGEX 0, 0, 255, 230
+STYLE 0x40c800c8
+CAPTION "Category"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1038,"RichEdit20A",0x50000880,7,16,241,11, 0x20000
+    CONTROL         "",1041,"RichEdit20A",0x50211004,7,42,241,68, 0x20000
+    CONTROL         "",1040,"RichEdit20A",0x50211004,7,127,241,68, 0x20000
+    CONTROL         "System",1044,"Button",0x50004002,7,213,45,10
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,9,241,1
+    CONTROL         "Name",IDC_STATIC,"Static",0x50020001,14,5,21,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,36,241,1
+    CONTROL         "Help",IDC_STATIC,"Static",0x50020001,14,32,20,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,120,241,1
+    CONTROL         "Comment",IDC_STATIC,"Static",0x50020001,14,116,33,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,205,241,1
+    CONTROL         "Flags",IDC_STATIC,"Static",0x50020001,14,201,21,8
+END
+
+IDD_DIALOG_177 DIALOGEX 0, 0, 255, 230
+STYLE 0x40c800c8
+CAPTION "Schema"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,9,241,1
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,63,241,1
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,91,241,1
+    CONTROL         "Name",IDC_STATIC,"Static",0x50020001,14,5,21,8
+    CONTROL         "",1041,"RichEdit20A",0x50000880,7,16,241,11, 0x20000
+    CONTROL         "Parent",IDC_STATIC,"Static",0x50020001,14,59,24,8
+    CONTROL         "",1043,"RichEdit20A",0x50000880,7,70,241,11, 0x20000
+    CONTROL         "Help",IDC_STATIC,"Static",0x50020001,14,87,20,8
+    CONTROL         "",1042,"RichEdit20A",0x50211804,7,99,241,124, 0x20000
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,35,241,1
+    CONTROL         "Local Path",IDC_STATIC,"Static",0x50020001,14,31,36,8
+    CONTROL         "",1044,"RichEdit20A",0x50000880,7,42,228,11, 0x20000
+    CONTROL         "!",1268,"Button",0x58010000,236,42,13,11
+END
+
+IDD_DIALOG_178 DIALOGEX 0, 0, 255, 230
+STYLE 0x40c800c8
+CAPTION "Record"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1045,"RichEdit20A",0x50000880,7,16,241,11, 0x20000
+    CONTROL         "",1173,"RichEdit20A",0x50000880,7,42,228,11, 0x20000
+    CONTROL         "!",1176,"Button",0x58010000,236,42,13,11
+    CONTROL         "",1046,"RichEdit20A",0x50000880,7,70,228,11, 0x20000
+    CONTROL         "!",1175,"Button",0x58010000,236,70,13,11
+    CONTROL         "",1061,"ListBox",0x50210103,7,99,241,55, 0x20000
+    CONTROL         "",1057,"RichEdit20A",0x50211004,7,168,241,55, 0x20000
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,9,241,1
+    CONTROL         "Name",IDC_STATIC,"Static",0x50020001,14,5,21,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,162,241,1
+    CONTROL         "Comment",IDC_STATIC,"Static",0x50020001,14,158,32,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,63,241,1
+    CONTROL         "Referencer (parent)",IDC_STATIC,"Static",0x50020001,14,59,66,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,91,241,1
+    CONTROL         "Referencees (children)",IDC_STATIC,"Static",0x50020001,14,87,74,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,35,240,1
+    CONTROL         "Local Path",IDC_STATIC,"Static",0x50020001,14,31,36,8
+END
+
+IDD_DIALOG_179 DIALOGEX 0, 0, 256, 230
+STYLE 0x80c800c8
+CAPTION "Attribute"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1049,"RichEdit20A",0x50000880,7,16,241,11, 0x20000
+    CONTROL         "",1039,"RichEdit20A",0x50000880,7,42,241,11, 0x20000
+    CONTROL         "",1040,"RichEdit20A",0x50010880,7,68,241,11, 0x20000
+    CONTROL         "",1050,"RichEdit20A",0x50211004,7,96,242,30, 0x20000
+    CONTROL         "",1046,"ListBox",0x50200101,7,140,242,30, 0x20000
+    CONTROL         "Lock",1048,"Button",0x50004002,7,191,45,10
+    CONTROL         "Placeholder",1045,"Button",0x50004002,118,191,77,10
+    CONTROL         "Todo",1047,"Button",0x50004002,7,203,45,10
+    CONTROL         "Reference",1051,"Button",0x50004002,118,203,57,10
+    CONTROL         "Deleted",1052,"Button",0x50004002,7,214,41,10
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,9,241,1
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,89,241,1
+    CONTROL         "Comment",IDC_STATIC,"Static",0x50020001,14,85,33,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,182,241,1
+    CONTROL         "Flags",IDC_STATIC,"Static",0x50020001,14,178,21,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,133,241,1
+    CONTROL         "Values",IDC_STATIC,"Static",0x50020001,13,129,24,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,35,241,1
+    CONTROL         "Lock User",IDC_STATIC,"Static",0x50020001,14,31,33,8
+    CONTROL         "Name",IDC_STATIC,"Static",0x50020001,14,5,21,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,61,241,1
+    CONTROL         "Build",IDC_STATIC,"Static",0x50020001,14,56,21,8
+END
+
+IDD_COPY_RECORD DIALOGEX 0, 0, 186, 141
+STYLE 0x80c800c8
+CAPTION "Copy Record"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Clone\nCreates a copy of the source record.  Any modification made to either record does not affect the other.",1060,"Button",0x50002409,7,22,172,35
+    CONTROL         "Reference\nCreates a reference of the source record.  Any modification made to the original record is passed on to its references, but any modification made to a reference is not passed back to the original. ",1061,"Button",0x50002409,7,65,172,51
+    CONTROL         "OK",1,"Button",0x50010001,73,120,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,129,120,50,14
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,11,172,1
+    CONTROL         "Copy Method",IDC_STATIC,"Static",0x50020001,11,7,45,8
+END
+
+IDD_VALIDATE DIALOGEX 0, 0, 352, 188
+STYLE 0x82cd0048
+CAPTION "Validate"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "&Scan",1069,"Button",0x50010001,239,167,50,14
+    CONTROL         "&Close",2,"Button",0x50010000,295,167,50,14
+    CONTROL         "Save",1262,"Button",0x50010040,7,167,16,14
+    CONTROL         "Copy",1263,"Button",0x50010040,25,167,16,14
+    CONTROL         "",1068,"SysListView32",0x50010809,7,7,338,154, 0x20000
+    CONTROL         "",1067,"ScrollBar",0x50000014,339,177,13,11
+END
+
+IDD_PROGRESS DIALOGEX 0, 0, 221, 55
+STYLE 0x80c800c8
+EXSTYLE 0x80
+CAPTION "Progress"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Cancel",2,"Button",0x50010000,85,34,50,14
+    CONTROL         "",1070,"msctls_progress32",0x50800001,7,17,207,11
+    CONTROL         "Performing operation...",1071,"Static",0x50020000,7,7,207,8
+END
+
+IDD_FIND_TEXT DIALOGEX 0, 0, 298, 228
+STYLE 0x82cd0048
+CAPTION "Find Text"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1076,"ComboBox",0x50210002,64,12,166,89
+    CONTROL         "&Find",1095,"Button",0x50010001,237,11,50,14
+    CONTROL         "&Match Case",1077,"Button",0x50010003,16,41,56,8
+    CONTROL         "Match Whole &Word",1078,"Button",0x50010003,94,41,73,8
+    CONTROL         "Ca&tegories",1080,"Button",0x50010003,16,72,56,8
+    CONTROL         "Attrib&utes",1082,"Button",0x50010003,94,72,48,8
+    CONTROL         "Recor&ds",1081,"Button",0x50010003,16,84,42,8
+    CONTROL         "&Values",1083,"Button",0x50010003,94,84,36,8
+    CONTROL         "&Close",2,"Button",0x50010000,237,206,50,14
+    CONTROL         "",1096,"SysListView32",0x50810809,11,117,275,81
+    CONTROL         "Find what:",IDC_STATIC,"Static",0x50020000,11,13,37,8
+    CONTROL         "",1092,"Static",0x50000010,11,35,277,1
+    CONTROL         "Options",IDC_STATIC,"Static",0x50020001,18,30,30,8
+    CONTROL         "",1098,"Static",0x50000010,11,65,279,1
+    CONTROL         "Search In",IDC_STATIC,"Static",0x50020001,18,60,36,8
+    CONTROL         "",1099,"ScrollBar",0x50000014,286,217,11,11
+    CONTROL         "C&omments",1086,"Button",0x50010003,172,72,48,8
+    CONTROL         "&Help",1091,"Button",0x50010003,172,84,36,8
+    CONTROL         "",1097,"Static",0x50000010,12,109,276,1
+    CONTROL         "Results",IDC_STATIC,"Static",0x50020001,20,104,26,8
+END
+
+IDD_FIND_REPLACE DIALOGEX 0, 0, 298, 254
+STYLE 0x82cd0048
+EXSTYLE 0x10000
+CAPTION "Find and Replace"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1079,"ComboBox",0x50210103,63,19,165,89
+    CONTROL         "&Find",1095,"Button",0x58010001,237,56,50,14
+    CONTROL         "",1096,"SysListView32",0x50810809,11,131,273,91
+    CONTROL         "&Close",2,"Button",0x50010000,235,230,50,14
+    CONTROL         "Search In:",IDC_STATIC,"Static",0x50020000,11,20,36,8
+    CONTROL         "",1099,"ScrollBar",0x50000014,286,243,11,11
+    CONTROL         "",1097,"Static",0x50000010,12,122,276,1
+    CONTROL         "Results",IDC_STATIC,"Static",0x50020001,20,117,26,8
+    CONTROL         "",AFX_IDC_COLOR_RED,"Static",0x50000010,12,13,276,1
+    CONTROL         "Object",IDC_STATIC,"Static",0x50020001,20,8,22,8
+    CONTROL         "Type Specific GUI",1094,"Static",0x50020201,11,53,217,60, 0x20000
+    CONTROL         "&Replace",AFX_IDC_COLOR_BLACK,"Button",0x58010000,237,73,50,14
+    CONTROL         "",1098,"Static",0x50000010,11,46,276,1
+    CONTROL         "Search",IDC_STATIC,"Static",0x50020001,19,41,23,8
+    CONTROL         "Find &All",AFX_IDC_COLOR_WHITE,"Button",0x58010000,237,18,50,14
+END
+
+IDD_DIALOG_197 DIALOGEX 0, 0, 225, 78
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",AFX_IDC_COLOR_BLACK,"ComboBox",0x50210103,52,3,166,89
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "",1080,"ComboBox",0x50210103,52,21,166,89
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+END
+
+IDD_DIALOG_199 DIALOGEX 0, 0, 240, 93
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+    CONTROL         "",AFX_IDC_COLOR_GREEN,"RichEdit20A",0x50011080,52,4,166,11, 0x20000
+    CONTROL         "",AFX_IDC_COLOR_BLUE,"RichEdit20A",0x50011080,52,22,166,11, 0x20000
+    CONTROL         "&Match Case",AFX_IDC_COLOR_DARKBLUE,"Button",0x50010003,52,42,56,8
+    CONTROL         "Match Whole &Word",AFX_IDC_COLOR_LIGHTBROWN,"Button",0x50010003,130,42,73,8
+END
+
+IDD_DIALOG_200 DIALOGEX 0, 0, 254, 85
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,28,48,8
+    CONTROL         "",AFX_IDC_COLOR_YELLOW,"RichEdit20A",0x50211084,52,4,166,18, 0x20000
+    CONTROL         "",AFX_IDC_COLOR_MAGENTA,"RichEdit20A",0x50211084,52,27,166,18, 0x20000
+    CONTROL         "&Match Case",AFX_IDC_COLOR_DARKMAGENTA,"Button",0x50010003,52,50,56,8
+    CONTROL         "Match Whole &Word",AFX_IDC_COLOR_DARKCYAN,"Button",0x50010003,130,50,73,8
+END
+
+IDD_DIALOG_201 DIALOGEX 0, 0, 215, 100
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+    CONTROL         "255, 0, 0, 255",AFX_IDC_COLOR_LIGHTGRAY,"Button",0x50010000,53,3,119,14
+    CONTROL         "128, 0, 173, 34",AFX_IDC_COLOR_DARKRED,"Button",0x50010000,53,20,120,14
+    CONTROL         "&Ignore Alpha",AFX_IDC_COLOR_DARKGREEN,"Button",0x50010003,52,42,56,8
+END
+
+IDD_DIALOG_202 DIALOGEX 0, 0, 225, 78
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",AFX_IDC_SYSTEMCOLORS,"ComboBox",0x50210003,52,3,166,89
+    CONTROL         "",1118,"ComboBox",0x50210003,52,21,166,89
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+END
+
+IDD_DIALOG_203 DIALOGEX 0, 0, 236, 81
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1120,"RichEdit20A",0x50011080,52,4,166,11, 0x20000
+    CONTROL         "",1121,"RichEdit20A",0x50011080,52,22,166,11, 0x20000
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+END
+
+IDD_DIALOG_204 DIALOGEX 0, 0, 275, 131
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1122,"RichEdit20A",0x50011080,52,4,166,11, 0x20000
+    CONTROL         "",1123,"RichEdit20A",0x50011080,52,22,166,11, 0x20000
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+END
+
+IDD_DIALOG_205 DIALOGEX 0, 0, 284, 49
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1127,"RichEdit20A",0x50010080,52,5,45,10, 0x21000
+    CONTROL         "",1128,"RichEdit20A",0x50010080,112,5,45,10, 0x21000
+    CONTROL         "",1129,"RichEdit20A",0x50010080,170,5,45,10, 0x21000
+    CONTROL         "",1130,"RichEdit20A",0x50010080,228,5,45,10, 0x21000
+    CONTROL         "",1131,"RichEdit20A",0x50010080,52,23,45,10, 0x21000
+    CONTROL         "",1132,"RichEdit20A",0x50010080,112,23,45,10, 0x21000
+    CONTROL         "",1133,"RichEdit20A",0x50010080,170,23,45,10, 0x21000
+    CONTROL         "",1134,"RichEdit20A",0x50010080,228,23,45,10, 0x21000
+    CONTROL         "Vector 2",1124,"Button",0x50010003,52,41,47,8
+    CONTROL         "Vector 3",1125,"Button",0x50010003,112,41,47,8
+    CONTROL         "Vector 4",1126,"Button",0x50010003,170,41,47,8
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+    CONTROL         "x",1018,"Static",0x50020100,100,5,8,8, 0x20
+    CONTROL         "y",1019,"Static",0x50020000,160,5,8,8
+    CONTROL         "z",1020,"Static",0x50020000,218,5,8,8
+    CONTROL         "w",1021,"Static",0x50020000,276,5,8,8
+    CONTROL         "x",1024,"Static",0x50020100,100,23,8,8, 0x20
+    CONTROL         "y",1025,"Static",0x50020000,160,23,8,8
+    CONTROL         "z",1027,"Static",0x50020000,218,23,8,8
+    CONTROL         "w",1029,"Static",0x50020000,276,23,8,8
+    CONTROL         "Types:",IDC_STATIC,"Static",0x50020000,0,40,35,8
+END
+
+IDD_DIALOG_206 DIALOGEX 0, 0, 284, 92
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1135,"RichEdit20A",0x50010080,52,4,143,11, 0x20000
+    CONTROL         "...",1136,"Button",0x50010000,196,4,13,11
+    CONTROL         "",1023,"RichEdit20A",0x50010080,52,22,143,11, 0x20000
+    CONTROL         "...",1025,"Button",0x50010000,196,22,13,11
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+END
+
+IDD_DIALOG_207 DIALOGEX 0, 0, 270, 62
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+    CONTROL         "",1150,"ComboBox",0x50210012,52,21,165,99
+    CONTROL         "",1149,"ComboBox",0x50210012,52,3,165,97
+END
+
+IDD_DIALOG_208 DIALOGEX 0, 0, 251, 114
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+    CONTROL         "",1147,"RichEdit20A",0x50010080,52,22,65,10, 0x21000
+    CONTROL         "",1148,"RichEdit20A",0x50010080,145,22,65,10, 0x21000
+    CONTROL         "Lo",1018,"Static",0x50020100,120,23,8,8, 0x20
+    CONTROL         "Hi",1019,"Static",0x50020000,214,23,8,8
+    CONTROL         "",1145,"RichEdit20A",0x50010080,52,4,65,10, 0x21000
+    CONTROL         "",1146,"RichEdit20A",0x50010080,146,4,65,10, 0x21000
+    CONTROL         "Lo",1020,"Static",0x50020100,121,4,8,8, 0x20
+    CONTROL         "Hi",1021,"Static",0x50020000,214,4,8,8
+END
+
+IDD_DIALOG_209 DIALOGEX 0, 0, 280, 92
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1143,"RichEdit20A",0x50011080,52,4,166,11, 0x20000
+    CONTROL         "",1144,"RichEdit20A",0x50011080,52,22,166,11, 0x20000
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+END
+
+IDD_DIALOG_210 DIALOGEX 0, 0, 266, 55
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1137,"ComboBox",0x50210103,52,3,166,89
+    CONTROL         "",1138,"ComboBox",0x50210103,52,21,166,89
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+END
+
+IDD_COMPARE_RECORDS DIALOGEX 0, 0, 304, 175
+STYLE 0x82cd0048
+CAPTION "Compare Records"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1155,"ComboBox",0x50210103,75,22,218,105
+    CONTROL         "",1156,"ListBox",0x50a10903,11,73,110,71
+    CONTROL         "Add",1157,"Button",0x50010000,127,91,50,14
+    CONTROL         "",1158,"ListBox",0x50a10903,183,73,110,71
+    CONTROL         "Remove",1159,"Button",0x50010000,127,108,50,14
+    CONTROL         "OK",1,"Button",0x58010001,188,152,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,244,152,50,14
+    CONTROL         "",1163,"Static",0x50000010,11,13,282,1
+    CONTROL         "Compare What",IDC_STATIC,"Static",0x50020001,21,8,49,8
+    CONTROL         "",AFX_IDC_COLOR_GREEN,"Static",0x50000010,11,50,282,1
+    CONTROL         "Compare To",IDC_STATIC,"Static",0x50020001,21,45,40,8
+    CONTROL         "Schema Type:",IDC_STATIC,"Static",0x50020000,11,24,49,8
+    CONTROL         "Available Records",1161,"Static",0x50020201,11,60,110,11, 0x20000
+    CONTROL         "Compare Records",1162,"Static",0x50021201,183,60,110,11
+    CONTROL         "",1160,"ScrollBar",0x50000014,293,164,11,11
+END
+
+IDD_DIALOG_215 DIALOGEX 0, 0, 255, 230
+STYLE 0x40c800c8
+CAPTION "Compare"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1167,"RichEdit20A",0x50000880,7,16,241,11, 0x20000
+    CONTROL         "",1166,"ListBox",0x50210103,7,72,241,151, 0x20000
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,9,241,1
+    CONTROL         "Name",IDC_STATIC,"Static",0x50020001,14,5,21,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,65,241,1
+    CONTROL         "Compared Records",IDC_STATIC,"Static",0x50020001,14,61,62,8
+    CONTROL         "",1046,"RichEdit20A",0x50000880,7,44,241,11, 0x20000
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,37,241,1
+    CONTROL         "Schema",IDC_STATIC,"Static",0x50020001,14,33,27,8
+END
+
+IDD_DIALOG_219 DIALOGEX 0, 0, 186, 46
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDD_DIALOG_219,"RichEdit20A",0x50010080,0,0,172,11
+    CONTROL         "...",1241,"Button",0x50010000,173,0,13,11
+END
+
+IDD_DIALOG_220 DIALOGEX 0, 0, 248, 65
+STYLE 0x40080448
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1244,"ComboBox",0x50210013,52,3,189,118
+    CONTROL         "",1245,"Edit",0x50810080,52,19,174,12
+    CONTROL         "...",1247,"Button",0x50010000,228,19,13,12
+    CONTROL         "Find All",AFX_IDC_PICTURE,"Button",0x50010003,52,35,45,8
+    CONTROL         "",1246,"Edit",0x50810080,52,47,174,12
+    CONTROL         "...",1248,"Button",0x50010000,228,46,13,12
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,48,48,8
+END
+
+IDD_DIALOG_225 DIALOGEX 0, 0, 256, 230
+STYLE 0x40c800c8
+CAPTION "Source Control"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1047,"RichEdit20A",0x50000880,8,15,224,11, 0x20000
+    CONTROL         "!",1178,"Button",0x58010000,233,15,13,11
+    CONTROL         "",1174,"RichEdit20A",0x50000880,7,43,241,11, 0x20000
+    CONTROL         "",1175,"RichEdit20A",0x50200804,7,70,241,34, 0x20000
+    CONTROL         "",1172,"SysListView32",0x50818815,7,118,242,45
+    CONTROL         "",1173,"SysListView32",0x50818805,7,178,242,45
+    CONTROL         "!",1177,"Button",0x58010000,236,166,13,11
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,36,241,1
+    CONTROL         "Status",IDC_STATIC,"Static",0x50020001,14,32,23,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,112,241,1
+    CONTROL         "Check Out Users",IDC_STATIC,"Static",0x50020001,14,108,56,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,8,8,240,1
+    CONTROL         "Server Path",IDC_STATIC,"Static",0x50020001,13,4,42,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,62,241,1
+    CONTROL         "Latest Version Comment",IDC_STATIC,"Static",0x50020001,13,58,81,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,8,171,227,1
+    CONTROL         "History",IDC_STATIC,"Static",0x50020001,15,167,28,8
+END
+
+IDD_DEPRECATE_ATTRIBUTE DIALOGEX 0, 0, 254, 105
+STYLE 0x80c800c8
+CAPTION "Deprecate Attribute"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1178,"Edit",0x50012080,98,61,66,12, 0x20000
+    CONTROL         "OK",1,"Button",0x50010001,143,84,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,197,84,50,14
+    CONTROL         "Deprecated Build Number:",IDC_STATIC,"Static",0x50020000,7,62,89,8
+    CONTROL         "The current value will become deprecated and will only be used in builds less than the build specified by the deprecated build number.",IDC_STATIC,"Static",0x50020000,7,7,240,20
+    CONTROL         "A new attribute will be created that will be used in builds greater than and equal to the build specified by the deprecated build number.",IDC_STATIC,"Static",0x50020000,7,29,240,23
+END
+
+IDD_DELETE_ATTRIBUTE DIALOGEX 0, 0, 254, 105
+STYLE 0x80c800c8
+EXSTYLE 0x400
+CAPTION "Delete Attribute"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1179,"Edit",0x50012080,98,61,66,12, 0x20000, 2162492571
+    CONTROL         "OK",1,"Button",0x50010001,143,84,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,197,84,50,14
+    CONTROL         "Deleted Build Number:",IDC_STATIC,"Static",0x50020000,7,62,89,8
+    CONTROL         "The current value will become deleted and will only be used in builds less than the build specified by the deleted build number.",IDC_STATIC,"Static",0x50020000,7,7,241,19
+    CONTROL         "The attribute will be removed from builds greater than and equal to the build specified by the deleted build number.",IDC_STATIC,"Static",0x50020000,7,29,241,22
+END
+
+IDD_DEFERRED_ATTRIBUTES DIALOGEX 0, 0, 296, 284
+STYLE 0x82cd0048
+CAPTION "Deferred Attributes"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1181,"ComboBox",0x50210002,70,11,156,88
+    CONTROL         "",1180,"ComboBox",0x50210003,70,27,156,88
+    CONTROL         "&Find",1184,"Button",0x50010001,236,10,50,14
+    CONTROL         "",1189,"SysListView32",0x50810809,11,74,275,81
+    CONTROL         "",1185,"SysListView32",0x50810809,11,178,275,81
+    CONTROL         "Delete",1183,"Button",0x58010000,236,27,50,14
+    CONTROL         "&Close",2,"Button",0x50010000,236,264,50,14
+    CONTROL         "",1099,"ScrollBar",0x50000014,278,267,11,11
+    CONTROL         "Find Operation:",IDC_STATIC,"Static",0x50020000,11,29,52,8
+    CONTROL         "Find Build:",IDC_STATIC,"Static",0x50020000,11,14,34,8
+    CONTROL         "",1186,"Static",0x50000010,13,170,276,1
+    CONTROL         "Records",1191,"Static",0x50020001,20,166,29,8
+    CONTROL         "",1190,"Static",0x50000010,13,66,275,1
+    CONTROL         "Schemas",IDC_STATIC,"Static",0x50020001,20,62,29,8
+    CONTROL         "",1182,"ComboBox",0x50210003,70,43,156,88
+    CONTROL         "Find Criteria:",IDC_STATIC,"Static",0x50020000,12,45,52,8
+END
+
+IDD_ATTRIBUTES_MODIFIED DIALOGEX 0, 0, 238, 165
+STYLE 0x82cd0048
+CAPTION "Attributes Modified"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1196,"SysListView32",0x50810809,7,28,224,109
+    CONTROL         "OK",1,"Button",0x50010001,73,144,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,127,144,50,14
+    CONTROL         "Apply",3,"Button",0x58010000,181,144,50,14
+    CONTROL         "",1198,"ScrollBar",0x50000014,227,154,11,11
+    CONTROL         "The following attributes have been modified after they have been marked as deprecated or deleted.",1197,"Static",0x50020000,7,7,224,17
+END
+
+IDD_BUILD DIALOGEX 0, 0, 279, 94
+STYLE 0x80c800c8
+CAPTION "Build"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Simple Mode",1231,"Button",0x50000009,7,20,87,10
+    CONTROL         "Expert Mode",1232,"Button",0x50000009,7,32,83,10
+    CONTROL         "Always default to game build number",AFX_IDC_PICTURE,"Button",0x50010003,7,66,156,8
+    CONTROL         "Always force save before compile",AFX_IDC_BROWSE,"Button",0x50010003,7,78,156,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,57,265,1
+    CONTROL         "Options",IDC_STATIC,"Static",0x50020001,14,52,29,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,8,11,265,1
+    CONTROL         "Build User Interface",IDC_STATIC,"Static",0x50020001,15,7,69,8
+END
+
+IDD_SOURCE_CONTROL_SEARCH DIALOGEX 0, 0, 298, 186
+STYLE 0x82cd0048
+CAPTION "Source Control Search"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",AFX_IDC_BROWSE,"ComboBox",0x50210003,64,12,166,89
+    CONTROL         "&Find",AFX_IDC_CLEAR,"Button",0x50010001,237,11,50,14
+    CONTROL         "Find what:",IDC_STATIC,"Static",0x50020000,11,13,37,8
+    CONTROL         "&Close",2,"Button",0x50010000,237,164,50,14
+    CONTROL         "",1208,"SysListView32",0x50810809,11,75,275,81
+    CONTROL         "",1099,"ScrollBar",0x50000014,286,175,11,11
+    CONTROL         "",1210,"Static",0x50000010,12,67,219,1
+    CONTROL         "Results",IDC_STATIC,"Static",0x50020001,20,62,26,8
+    CONTROL         "Ca&tegories",1206,"Button",0x50010003,90,46,56,8
+    CONTROL         "Schemas",1205,"Button",0x50010003,16,46,48,8
+    CONTROL         "Recor&ds",1207,"Button",0x50010003,172,46,42,8
+    CONTROL         "",1209,"Static",0x50000010,11,39,218,1
+    CONTROL         "Search In",IDC_STATIC,"Static",0x50020001,18,34,36,8
+    CONTROL         "Submit",3,"Button",0x58010000,10,165,50,14
+    CONTROL         "&Add",5,"Button",0x48010000 | NOT WS_VISIBLE,10,149,50,14
+    CONTROL         "Revert",6,"Button",0x58010000,63,165,50,14
+    CONTROL         "&Other",1248,"Button",0x50010003,242,46,42,8
+END
+
+IDD_EXTERNAL_FILE_MODIFICATION DIALOGEX 0, 0, 339, 127
+STYLE 0x80c800c8
+CAPTION "External File Modification"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "&Keep Memory Changes",7,"Button",0x50010001,172,106,85,14
+    CONTROL         "&Reload From File",6,"Button",0x50010000,79,106,85,14
+    CONTROL         128,1212,"Static",0x50000003,13,10,21,20
+    CONTROL         "WARNING: Reloading of the file from disk will result in the loss of all memory changes made to the file.",IDC_STATIC,"Static",0x50020000,15,75,308,18
+    CONTROL         "The following file has been modified by an external application.  This file has also been checked out and/or edit since it was last loaded from disk.\n\nWould you like to reload the file from disk or keep the contents stored in memory?",IDC_STATIC,"Static",0x50020000,45,7,287,38
+    CONTROL         "",IDC_STATIC,"Button",0x50000007,7,67,325,30
+    CONTROL         "",1213,"RichEdit20A",0x50010880,15,52,308,10
+    CONTROL         "",IDC_STATIC,"Button",0x50000007,7,44,325,21
+END
+
+IDD_EXTERNAL_FILE_DELETION DIALOGEX 0, 0, 339, 127
+STYLE 0x80c800c8
+CAPTION "External File Deletion"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "&Keep Memory Changes",7,"Button",0x50010001,172,106,85,14
+    CONTROL         "&Remove From Database",6,"Button",0x50010000,79,106,85,14
+    CONTROL         128,1214,"Static",0x50000003,13,10,20,20
+    CONTROL         "WARNING: Removing the file from the database will result in the loss of all memory changes made to the file.",IDC_STATIC,"Static",0x50020000,15,75,308,18
+    CONTROL         "The following file has been deleted by an external application.  This file has also been checked out and/or edit since it was last loaded from disk.\n\nWould you like to remove the file from the database?",IDC_STATIC,"Static",0x50020000,45,7,287,38
+    CONTROL         "",IDC_STATIC,"Button",0x50000007,7,67,325,30
+    CONTROL         "",1215,"RichEdit20A",0x50010880,15,52,308,10
+    CONTROL         "",IDC_STATIC,"Button",0x50000007,7,44,325,21
+END
+
+IDD_SYNCHRONIZE DIALOGEX 0, 0, 318, 78
+STYLE 0x80c800c8
+CAPTION "Synchronize?"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "&Yes",1,"Button",0x50010001,261,11,50,14
+    CONTROL         "&No",2,"Button",0x50010000,261,29,50,14
+    CONTROL         128,1216,"Static",0x50000003,18,19,20,20
+    CONTROL         "Would you like to synchronize to the database located on the server at this time?",IDC_STATIC,"Static",0x50020000,52,20,191,18
+    CONTROL         "do &not ask unless the SHIFT key is down",1217,"Button",0x50010003,52,50,171,11
+    CONTROL         "Options",IDC_STATIC,"Button",0x50000007,7,7,247,64
+END
+
+IDD_COMPILE DIALOGEX 0, 0, 349, 252
+STYLE 0x80c800c8
+CAPTION "Compile"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,292,7,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,292,25,50,14
+    CONTROL         "",1220,"ComboBox",0x50210042,43,19,217,81
+    CONTROL         "...",1219,"Button",0x50010000,263,19,14,12
+    CONTROL         "Advanced >",3,"Button",0x50010000,292,45,50,14
+    CONTROL         "10",1224,"Button",0x50018000,93,80,30,11
+    CONTROL         "10",1225,"Button",0x50018000,222,80,30,11
+    CONTROL         "Local - Overwrite for local testing",1226,"Button",0x50000009,15,137,134,10
+    CONTROL         "Server - Check Out for submission",1227,"Button",0x50000009,15,151,134,10
+    CONTROL         "Synchronize to server database",1228,"Button",0x50010003,15,203,134,9
+    CONTROL         "Submit all changes to source control",1229,"Button",0x50010003,15,216,134,9
+    CONTROL         "Database",IDC_STATIC,"Button",0x50000007,7,7,275,53
+    CONTROL         "Options",IDC_STATIC,"Button",0x50000007,7,178,275,66
+    CONTROL         128,IDC_STATIC,"Static",0x50000003,14,18,21,20
+    CONTROL         "",1221,"Static",0x40000010 | NOT WS_VISIBLE,7,68,335,1
+    CONTROL         "Build Number",IDC_STATIC,"Button",0x50000007,7,70,275,43
+    CONTROL         "Active Build Number",IDC_STATIC,"Static",0x50020000,15,82,73,8
+    CONTROL         "Game Build Number",IDC_STATIC,"Static",0x50020000,154,82,67,8
+    CONTROL         "Compile Build Number",IDC_STATIC,"Static",0x50020000,15,97,73,9
+    CONTROL         "Packed Database",IDC_STATIC,"Button",0x50000007,7,123,275,47
+    CONTROL         "",1223,"Edit",0x50012081,93,96,30,12, 0x20000
+    CONTROL         "Save local database",1230,"Button",0x50010003,15,190,134,9
+    CONTROL         "Display modified attributes dialog",1231,"Button",0x50010003,15,228,134,9
+END
+
+IDD_ADVANCED_WARNING DIALOGEX 0, 0, 323, 97
+STYLE 0x80c800c8
+CAPTION "Warning: Advanced Setting"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,266,11,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,266,29,50,14
+    CONTROL         "Advanced Setting",IDC_STATIC,"Button",0x50000007,7,7,251,83
+    CONTROL         128,1230,"Static",0x50000003,19,20,20,20
+    CONTROL         "Changing this configuration is potentially dangerous.  The advanced settings have been preset based on the most common operations.\n\nProceed only if you know what you are doing.",IDC_STATIC,"Static",0x50020000,53,19,197,45
+    CONTROL         "Do not warn me about advanced settings again.",AFX_IDC_PICTURE,"Button",0x50010003,52,71,170,8
+END
+
+IDD_TEST_BUILD DIALOGEX 0, 0, 339, 127
+STYLE 0x80c800c8
+CAPTION "Test Build"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "&Abort",2,"Button",0x50010000,173,106,85,14
+    CONTROL         "&Continue",1,"Button",0x50010001,80,106,85,14
+    CONTROL         128,1236,"Static",0x50000003,13,10,21,20
+    CONTROL         "WARNING: Submitting a broken packed file to source control will break the build for the entire team. ",IDC_STATIC,"Static",0x50020000,15,75,308,18
+    CONTROL         "The database has been compiled into the following packed file.  Before submitting this file to source control please test the build to make sure that it is working correctly.\n\nContinue only if the packed file works correctly.",IDC_STATIC,"Static",0x50020000,45,7,287,38
+    CONTROL         "",IDC_STATIC,"Button",0x50000007,7,67,325,30
+    CONTROL         "",1235,"RichEdit20A",0x50010880,15,52,308,10
+    CONTROL         "",IDC_STATIC,"Button",0x50000007,7,44,325,21
+END
+
+246 DIALOGEX 0, 0, 279, 121
+STYLE 0x80c800c8
+CAPTION "Database"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "10",1233,"Button",0x50018000,76,17,30,11
+    CONTROL         "",1199,"Edit",0x50012081,76,31,30,12, 0x20000
+    CONTROL         "",1192,"Static",0x50000010,7,10,265,1
+    CONTROL         "Build Settings",IDC_STATIC,"Static",0x50020001,14,7,47,8
+    CONTROL         "Active Build Number",IDC_STATIC,"Static",0x50020000,8,33,66,8
+    CONTROL         "Game Build Number",IDC_STATIC,"Static",0x50020000,8,18,67,8
+    CONTROL         "Always Use Game Build Number",AFX_IDC_PICTURE,"Button",0x50010003,7,104,118,10
+END
+
+IDD_FLAGS DIALOGEX 0, 0, 283, 215
+STYLE 0x80c800c8
+CAPTION "Flags"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,171,194,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,226,194,50,14
+    CONTROL         "Flag 1",AFX_IDC_PICTURE,"Button",0x58010003,15,20,120,8
+    CONTROL         "Flag 2",AFX_IDC_BROWSE,"Button",0x58010003,145,20,120,8
+    CONTROL         "Flag 3",AFX_IDC_CLEAR,"Button",0x58010003,15,31,120,8
+    CONTROL         "Flag 4",1205,"Button",0x58010003,145,31,120,8
+    CONTROL         "Flag 5",1206,"Button",0x58010003,15,41,120,8
+    CONTROL         "Flag 6",1207,"Button",0x58010003,145,41,120,8
+    CONTROL         "Flag 7",1208,"Button",0x58010003,15,51,120,8
+    CONTROL         "Flag 8",1209,"Button",0x58010003,145,51,120,8
+    CONTROL         "Flag 9",1210,"Button",0x58010003,15,61,120,8
+    CONTROL         "Flag 10",1211,"Button",0x58010003,145,61,120,8
+    CONTROL         "Flag 11",1212,"Button",0x58010003,15,71,120,8
+    CONTROL         "Flag 12",1213,"Button",0x58010003,145,71,120,8
+    CONTROL         "Flag 13",1214,"Button",0x58010003,15,81,120,8
+    CONTROL         "Flag 14",1215,"Button",0x58010003,145,81,120,8
+    CONTROL         "Check15",1216,"Button",0x58010003,15,91,120,8
+    CONTROL         "Check16",1217,"Button",0x58010003,145,91,120,8
+    CONTROL         "Check17",1218,"Button",0x58010003,15,101,120,8
+    CONTROL         "Check18",1219,"Button",0x58010003,145,101,120,8
+    CONTROL         "Check19",1220,"Button",0x58010003,15,111,120,8
+    CONTROL         "Check20",1221,"Button",0x58010003,145,111,120,8
+    CONTROL         "Check21",1222,"Button",0x58010003,15,121,120,8
+    CONTROL         "Check22",1223,"Button",0x58010003,145,121,120,8
+    CONTROL         "Check23",1224,"Button",0x58010003,15,131,120,8
+    CONTROL         "Check24",1225,"Button",0x58010003,145,131,120,8
+    CONTROL         "Check25",1226,"Button",0x58010003,15,141,120,8
+    CONTROL         "Check26",1227,"Button",0x58010003,145,141,120,8
+    CONTROL         "Check27",1228,"Button",0x58010003,15,151,120,8
+    CONTROL         "Check28",1229,"Button",0x58010003,145,151,120,8
+    CONTROL         "Check29",1230,"Button",0x58010003,15,161,120,8
+    CONTROL         "Check30",1231,"Button",0x58010003,145,161,120,8
+    CONTROL         "Check31",1232,"Button",0x58010003,15,171,120,8
+    CONTROL         "Check32",1233,"Button",0x58010003,145,171,120,8
+    CONTROL         "Flags",IDC_STATIC,"Button",0x50000007,7,6,269,181
+    CONTROL         "",1242,"Edit",0x50010880,7,196,61,12
+END
+
+IDD_RECORDLINK_BROWSER DIALOGEX 0, 0, 276, 163
+STYLE 0x82cd0048
+CAPTION "RecordLink Browser"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1252,"ComboBox",0x50210002,7,7,203,121
+    CONTROL         "",1256,"ToolbarWindow32",0x50012b4c,220,7,39,13
+    CONTROL         "",IDD_RECORDLINK_BROWSER,"SysTreeView32",0x50810033,7,24,106,103
+    CONTROL         "",1251,"SysListView32",0x5081090c,117,26,152,103
+    CONTROL         "None",3,"Button",0x50010000,7,142,50,14
+    CONTROL         "Select",1,"Button",0x58010001,163,142,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,219,142,50,14
+    CONTROL         "",1254,"ScrollBar",0x50000014,265,152,11,11
+END
+
+IDD_DIALOG_266 DIALOGEX 0, 0, 186, 11
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",AFX_IDC_FONTSTYLES,"RichEdit20A",0x50010080,0,0,127,9
+END
+
+IDD_DIALOG_267 DIALOGEX 0, 0, 240, 92
+STYLE 0x40080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Find What:",IDC_STATIC,"Static",0x50020000,0,4,36,8
+    CONTROL         "Replace With:",IDC_STATIC,"Static",0x50020000,0,23,48,8
+    CONTROL         "",AFX_IDC_COLOR_GREEN,"RichEdit20A",0x50011080,52,4,166,11, 0x20000
+    CONTROL         "",AFX_IDC_COLOR_BLUE,"RichEdit20A",0x50011080,52,22,166,11, 0x20000
+    CONTROL         "&Match Case",AFX_IDC_COLOR_DARKBLUE,"Button",0x50010003,52,42,56,8
+    CONTROL         "Match Whole &Word",AFX_IDC_COLOR_LIGHTBROWN,"Button",0x50010003,130,42,73,8
+END
+
+IDD_DIALOG_268 DIALOGEX 0, 0, 186, 90
+STYLE 0x40040048
+EXSTYLE 0x180
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1259,"ScrollBar",0x50000014,179,83,7,7
+    CONTROL         "",1068,"ListBox",0x50311103,7,7,172,76
+END
+
+IDD_CREATE_OVERRIDE_OUTPUT DIALOGEX 0, 0, 348, 106
+STYLE 0x80c800c8
+CAPTION "Create Override Output"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,292,7,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,292,25,50,14
+    CONTROL         "",1263,"ComboBox",0x50210042,47,54,213,81
+    CONTROL         "...",1264,"Button",0x50010000,263,54,14,12
+    CONTROL         "Overrides",IDC_STATIC,"Button",0x50000007,7,3,277,97
+    CONTROL         "Database Path:",IDC_STATIC,"Static",0x50020000,48,44,89,9
+    CONTROL         "",1221,"ComboBox",0x50210042,47,79,213,81
+    CONTROL         "...",1222,"Button",0x50010000,263,79,14,12
+    CONTROL         "Constraints Path:",IDC_STATIC,"Static",0x50020000,48,69,89,9
+    CONTROL         128,IDC_STATIC,"Static",0x50000003,14,14,20,20
+    CONTROL         "Creates files required for multiplayer overrides that allow the administrator of a multiplayer game server to customize many aspects of the game using a standard text editor.",IDC_STATIC,"Static",0x50020000,48,13,219,26
+END
+
+171                      HTML                    "res\\html171.htm"
+
+180                      HTML                    "res\\html180.htm"
+
+181                      HTML                    "res\\html181.htm"
+
+257                      HTML                    "res\\html257.htm"
+
+1 24 "res\\GDBEdit.manifest"
+
+128 MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        POPUP "&New"
+        BEGIN
+            MENUITEM "&Category\tCtrl+Shift+C", 32870
+            MENUITEM "&Record\tCtrl+Shift+R", 32871
+        END
+        MENUITEM "&Open...\tCtrl+O", ID_FILE_OPEN
+        MENUITEM SEPARATOR
+        MENUITEM "&Save\tCtrl+S", 32848
+        MENUITEM "Save Dependencies...", 33002
+        MENUITEM SEPARATOR
+        MENUITEM "&Validate Database...", 32892
+        MENUITEM SEPARATOR
+        POPUP "Source &Control", GRAYED
+        BEGIN
+            MENUITEM "&Get Latest Version", 32842
+            MENUITEM "Syn&chronize", 32939
+            MENUITEM SEPARATOR
+            MENUITEM "&Submit All Changes", 32844
+            MENUITEM "&Revert All Changes", 32845
+            MENUITEM SEPARATOR
+            MENUITEM "S&earch...", 32955
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Recent File", ID_FILE_MRU_FILE1, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", ID_APP_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        POPUP "&Undo\tCtrl+Z"
+        BEGIN
+            MENUITEM "Undo List", 32777
+        END
+        POPUP "&Redo\tCtrl+Y"
+        BEGIN
+            MENUITEM "Redo List", 32778
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "Re&name\tF2", 32860
+        MENUITEM "&Delete\tDel", 32861
+        MENUITEM SEPARATOR
+        MENUITEM "F&ind Text...\tF3", 32917
+        MENUITEM "&Find and Replace...\tF7", 32911
+    END
+    POPUP "&View"
+    BEGIN
+        POPUP "Toolbars"
+        BEGIN
+            MENUITEM "&Standard", ID_VIEW_TOOLBAR
+            MENUITEM "Source &Control", 32967
+        END
+        MENUITEM "&Status Bar", ID_VIEW_STATUS_BAR
+        MENUITEM SEPARATOR
+        MENUITEM "&Expand All", 32846
+        MENUITEM "&Collapse All", 32847
+        MENUITEM SEPARATOR
+        MENUITEM "Com&pare Record...\tF8", 32920
+        MENUITEM SEPARATOR
+        MENUITEM "Deferred &Attributes...\tF9", 32949
+        MENUITEM "&Modified Attributes...\tF10", 32959
+        MENUITEM SEPARATOR
+        MENUITEM "&Refresh Status", 32997
+        MENUITEM SEPARATOR
+        MENUITEM "Settings...", 32779
+    END
+    POPUP "&Build"
+    BEGIN
+        MENUITEM "Compile for &Local...\tF5", 32956
+        MENUITEM "Compile for &Server...\tF6", 32958
+        MENUITEM SEPARATOR
+        MENUITEM "Create &Override Output", 33000
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&Register File Associations", 33001
+        MENUITEM SEPARATOR
+        MENUITEM "&About GDBEdit...", ID_APP_ABOUT
+    END
+END
+
+145 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Edit\tF3", 32784
+        MENUITEM SEPARATOR
+        MENUITEM "Move &Up\tCtrl+Up", 32780
+        MENUITEM "Move Do&wn\tCtrl+Down", 32781
+        MENUITEM SEPARATOR
+        MENUITEM "&Delete Value\tDel", 32861
+        MENUITEM SEPARATOR
+        MENUITEM "Delete Attri&bute", 32947
+        MENUITEM "Deprecate &Attribute", 32948
+        MENUITEM SEPARATOR
+        MENUITEM "&Lock\tCtrl+L", 32787
+        MENUITEM "Re&ference\tCtrl+R", 32880
+        MENUITEM "&Override\tCtrl+I", 32990
+        MENUITEM "Mark as T&odo\tCtrl+T", 32785
+        MENUITEM "Mark as Place&holder\tCtrl+P", 32786
+        MENUITEM SEPARATOR
+        MENUITEM "P&roperties\tF4", 32783
+    END
+END
+
+173 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Open", 32853
+        MENUITEM "New &Window", 32862, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "Quick C&lone\tCtrl+Shift+1", 32952
+        MENUITEM "Quick Re&ference\tCtrl+Shift+2", 32953
+        MENUITEM SEPARATOR
+        MENUITEM "&Rename\tF2", 32860
+        MENUITEM "&Delete\tDel", 32861
+        MENUITEM SEPARATOR
+        MENUITEM "&Save", 32933
+        MENUITEM SEPARATOR
+        MENUITEM "&Validate", 32908
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+174 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Expand", 32866
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "&Rename\tF2", 32860
+        MENUITEM "&Delete\tDel", 32861
+        MENUITEM SEPARATOR
+        MENUITEM "New &Category\tCtrl+Shift+C", 32870
+        MENUITEM "New &Record\tCtrl+Shift+R", 32871
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+182 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Expand\tSpace", 32866
+        MENUITEM SEPARATOR
+        MENUITEM "Defer Delete Attri&bute", 32947
+        MENUITEM "Defer Deprecate &Attribute", 32948
+        MENUITEM SEPARATOR
+        MENUITEM "&Immediate Delete Attribute", 32964
+        MENUITEM SEPARATOR
+        MENUITEM "&Lock\tCtrl+L", 32787
+        MENUITEM "Re&ference\tCtrl+R", 32880
+        MENUITEM "&Override\tCtrl+I", 32990
+        MENUITEM "Mark as T&odo\tCtrl+T", 32785
+        MENUITEM "Mark as Place&holder\tCtrl+P", 32786
+        MENUITEM SEPARATOR
+        MENUITEM "P&roperties\tF4", 32783
+    END
+END
+
+188 MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Validate Record...", 32907
+        MENUITEM SEPARATOR
+        MENUITEM "&Close", ID_FILE_CLOSE
+    END
+    POPUP "&Edit"
+    BEGIN
+        POPUP "&Undo\tCtrl+Z"
+        BEGIN
+            MENUITEM "Undo List", 32777, GRAYED
+        END
+        POPUP "&Redo\tCtrl+Y"
+        BEGIN
+            MENUITEM "Redo List", 32778, GRAYED
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Delete\tDel", 32861
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Toolbar", ID_VIEW_TOOLBAR
+        MENUITEM "&Status Bar", ID_VIEW_STATUS_BAR
+        MENUITEM SEPARATOR
+        MENUITEM "&Expand All", 32846
+        MENUITEM "&Collapse All", 32847
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&Register File Associations", 33001
+        MENUITEM SEPARATOR
+        MENUITEM "&About GDBEdit...", ID_APP_ABOUT
+    END
+END
+
+221 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Open", 32853
+        MENUITEM "New &Window", 32862, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "Check Out for &Edit", 32929
+        MENUITEM "Check Out for &Delete", 32931
+        MENUITEM "&Get Latest Version", 32926
+        MENUITEM "&History", 32940
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "Quick C&lone\tCtrl+Shift+1", 32952
+        MENUITEM "Quick Re&ference\tCtrl+Shift+2", 32953
+        MENUITEM SEPARATOR
+        MENUITEM "&Rename\tF2", 32860
+        MENUITEM SEPARATOR
+        MENUITEM "&Save", 32933
+        MENUITEM SEPARATOR
+        MENUITEM "&Validate", 32908
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+222 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Open", 32853
+        MENUITEM "New &Window", 32862, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "&Submit Pending Changes", 32927
+        MENUITEM "&Undo Pending Changes", 32928
+        MENUITEM "&Get Latest Version", 32926
+        MENUITEM "&History", 32940
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "Quick C&lone\tCtrl+Shift+1", 32952
+        MENUITEM "Quick Re&ference\tCtrl+Shift+2", 32953
+        MENUITEM SEPARATOR
+        MENUITEM "&Rename\tF2", 32860
+        MENUITEM SEPARATOR
+        MENUITEM "&Save", 32933
+        MENUITEM SEPARATOR
+        MENUITEM "&Validate", 32908
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+226 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Open", 32853
+        MENUITEM "New &Window", 32862, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "&Add to Source Control...", 32932
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "Quick C&lone\tCtrl+Shift+1", 32952
+        MENUITEM "Quick Re&ference\tCtrl+Shift+2", 32953
+        MENUITEM SEPARATOR
+        MENUITEM "&Rename\tF2", 32860
+        MENUITEM "&Delete\tDel", 32861
+        MENUITEM SEPARATOR
+        MENUITEM "&Save", 32933
+        MENUITEM SEPARATOR
+        MENUITEM "&Validate", 32908
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+227 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Open", 32853
+        MENUITEM "New &Window", 32862, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "&Get Latest Version", 32926
+        MENUITEM "&History", 32940
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "Quick C&lone\tCtrl+Shift+1", 32952
+        MENUITEM "Quick Re&ference\tCtrl+Shift+2", 32953
+        MENUITEM SEPARATOR
+        MENUITEM "&Save", 32933
+        MENUITEM SEPARATOR
+        MENUITEM "&Validate", 32908
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+234 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Expand", 32866
+        MENUITEM SEPARATOR
+        MENUITEM "&Add to Source Control...", 32932
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "&Rename\tF2", 32860
+        MENUITEM "&Delete\tDel", 32861
+        MENUITEM SEPARATOR
+        MENUITEM "New &Category\tCtrl+Shift+C", 32870
+        MENUITEM "New &Record\tCtrl+Shift+R", 32871
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+235 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Expand", 32866
+        MENUITEM SEPARATOR
+        MENUITEM "Check Out for &Edit", 32929
+        MENUITEM "Check Out for &Delete", 32931
+        MENUITEM "&Get Latest Version", 32926
+        MENUITEM "&History", 32940
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "&Rename\tF2", 32860
+        MENUITEM SEPARATOR
+        MENUITEM "New &Category\tCtrl+Shift+C", 32870
+        MENUITEM "New &Record\tCtrl+Shift+R", 32871
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+236 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Expand", 32866
+        MENUITEM SEPARATOR
+        MENUITEM "&Get Latest Version", 32926
+        MENUITEM "&History", 32940
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "New &Category\tCtrl+Shift+C", 32870
+        MENUITEM "New &Record\tCtrl+Shift+R", 32871
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+237 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Expand", 32866
+        MENUITEM SEPARATOR
+        MENUITEM "&Submit Pending Changes", 32927
+        MENUITEM "&Undo Pending Changes", 32928
+        MENUITEM "&Get Latest Version", 32926
+        MENUITEM "&History", 32940
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "&Rename\tF2", 32860
+        MENUITEM SEPARATOR
+        MENUITEM "New &Category\tCtrl+Shift+C", 32870
+        MENUITEM "New &Record\tCtrl+Shift+R", 32871
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+247 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Expand\tSpace", 32866
+        MENUITEM SEPARATOR
+        MENUITEM "&Lock\tCtrl+L", 32787
+        MENUITEM "Re&ference\tCtrl+R", 32880
+        MENUITEM "&Override\tCtrl+I", 32990
+        MENUITEM "Mark as T&odo\tCtrl+T", 32785
+        MENUITEM "Mark as Place&holder\tCtrl+P", 32786
+        MENUITEM SEPARATOR
+        MENUITEM "P&roperties\tF4", 32783
+    END
+END
+
+263 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "Tile&s", 32995
+        MENUITEM "Ico&ns", 32996
+        MENUITEM "&List", 32980
+        MENUITEM "&Details", 32985
+    END
+END
+
+271 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Open", 32853
+        MENUITEM "New &Window", 32862, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "&Submit Pending Changes", 32927
+        MENUITEM "&Undo Pending Changes", 32928
+        MENUITEM "Check Out for &Edit", 32929
+        MENUITEM "Check Out for &Delete", 32931
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "Quick C&lone\tCtrl+Shift+1", 32952
+        MENUITEM "Quick Re&ference\tCtrl+Shift+2", 32953
+        MENUITEM SEPARATOR
+        MENUITEM "&Rename\tF2", 32860
+        MENUITEM SEPARATOR
+        MENUITEM "&Save", 32933
+        MENUITEM SEPARATOR
+        MENUITEM "&Validate", 32908
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+272 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Expand", 32866
+        MENUITEM SEPARATOR
+        MENUITEM "&Submit Pending Changes", 32927
+        MENUITEM "&Undo Pending Changes", 32928
+        MENUITEM "Check Out for &Edit", 32929
+        MENUITEM "Check Out for &Delete", 32931
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "&Rename\tF2", 32860
+        MENUITEM SEPARATOR
+        MENUITEM "New &Category\tCtrl+Shift+C", 32870
+        MENUITEM "New &Record\tCtrl+Shift+R", 32871
+        MENUITEM SEPARATOR
+        MENUITEM "Propert&ies\tF4", 32783
+    END
+END
+
+1237                     RCDATA                  "res\\rcdata1237.bin"
+
+1238                     RCDATA                  "res\\rcdata1238.bin"
+
+1239                     RCDATA                  "res\\rcdata1239.bin"
+
+1240                     RCDATA                  "res\\rcdata1240.bin"
+
+248                      RCDATA                  "res\\rcdata248.bin"
+
+249                      RCDATA                  "res\\rcdata249.bin"
+
+250                      RCDATA                  "res\\rcdata250.bin"
+
+251                      RCDATA                  "res\\rcdata251.bin"
+
+128 TOOLBAR  16, 16
+BEGIN
+    BUTTON      32870
+    BUTTON      32871
+    SEPARATOR
+    BUTTON      ID_FILE_OPEN
+    BUTTON      32848
+    SEPARATOR
+    BUTTON      32997
+    SEPARATOR
+    BUTTON      32956
+    BUTTON      32958
+    SEPARATOR
+    BUTTON      ID_EDIT_CUT
+    BUTTON      ID_EDIT_COPY
+    BUTTON      ID_EDIT_PASTE
+    SEPARATOR
+    BUTTON      32796
+    BUTTON      32814
+    SEPARATOR
+    BUTTON      32846
+    BUTTON      32847
+END
+
+188 TOOLBAR  16, 15
+BEGIN
+    BUTTON      32796
+    BUTTON      32814
+    SEPARATOR
+    BUTTON      32846
+    BUTTON      32847
+END
+
+253 TOOLBAR  16, 16
+BEGIN
+    BUTTON      32932
+    SEPARATOR
+    BUTTON      32842
+    BUTTON      32939
+    SEPARATOR
+    BUTTON      32844
+    BUTTON      32845
+    SEPARATOR
+    BUTTON      32929
+    BUTTON      32931
+    BUTTON      32927
+    BUTTON      32928
+    SEPARATOR
+    BUTTON      32940
+    BUTTON      32955
+END
+
+260 TOOLBAR  16, 15
+BEGIN
+    BUTTON      32986
+    BUTTON      32977
+END
+
+264 TOOLBAR  16, 16
+BEGIN
+    BUTTON      32987
+    BUTTON      32995
+    BUTTON      32996
+    BUTTON      32980
+    BUTTON      32985
+END
+
+1 VERSIONINFO
+ FILEVERSION 1,8,282,0
+ PRODUCTVERSION 1,8,282,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+        BLOCK "StringFileInfo"
+        BEGIN
+            BLOCK "040904e4"
+            BEGIN
+                VALUE "CompanyName", "Monolith Productions, Inc."
+                VALUE "FileDescription", "GDBEdit - Game Database Editor"
+                VALUE "FileVersion", "1.08.282.0"
+                VALUE "LegalCopyright", "Copyright © 2005 Monolith Productions, Inc."
+                VALUE "ProductName", "GDBEdit - Game Database Editor"
+                VALUE "ProductVersion", "1.08.282.0"
+                VALUE "Monolith Build Version", "0.0.282.0"
+                VALUE "Monolith Build String", "Build 282"
+            END
+        END
+        BLOCK "VarFileInfo"
+        BEGIN
+            VALUE "Translation", 0x409, 0x4e4
+        END
+END
+
+IDD_DIALOG_154 DLGINIT
+BEGIN
+    1008, 0x403, 5, 0
+0x7254, 0x6575, "\000", 
+    1008, 0x403, 6, 0
+0x6146, 0x736c, 0x0065, 
+    0
+END
+
+IDD_FIND_REPLACE DLGINIT
+BEGIN
+    1079, 0x403, 7, 0
+0x6e5b, 0x6e6f, 0x5d65, "\000", 
+    0
+END
+
+IDD_DIALOG_202 DLGINIT
+BEGIN
+    1117, 0x403, 5, 0
+0x7254, 0x6575, "\000", 
+    1117, 0x403, 6, 0
+0x6146, 0x736c, 0x0065, 
+    1118, 0x403, 5, 0
+0x7254, 0x6575, "\000", 
+    1118, 0x403, 6, 0
+0x6146, 0x736c, 0x0065, 
+    0
+END
+
+IDD_DEFERRED_ATTRIBUTES DLGINIT
+BEGIN
+    1180, 0x403, 10, 0
+0x654c, 0x7373, 0x5420, 0x6168, 0x006e, 
+    1180, 0x403, 23, 0
+0x654c, 0x7373, 0x5420, 0x6168, 0x206e, 0x6e61, 0x2064, 0x7145, 0x6175, 0x206c, 0x6f54, "\000", 
+    1180, 0x403, 9, 0
+0x7145, 0x6175, 0x206c, 0x6f54, "\000", 
+    1180, 0x403, 26, 0
+0x7247, 0x6165, 0x6574, 0x2072, 0x6854, 0x6e61, 0x6120, 0x646e, 0x4520, 0x7571, 0x6c61, 0x5420, 0x006f, 
+    1180, 0x403, 13, 0
+0x7247, 0x6165, 0x6574, 0x2072, 0x6854, 0x6e61, "\000", 
+    1182, 0x403, 13, 0
+0x6f4e, 0x2074, 0x6e69, 0x4220, 0x6975, 0x646c, "\000", 
+    1182, 0x403, 14, 0
+0x6e4f, 0x796c, 0x6920, 0x206e, 0x7542, 0x6c69, 0x0064, 
+    1182, 0x403, 4, 0
+0x6c41, 0x006c, 
+    0
+END
+
+IDD_SOURCE_CONTROL_SEARCH DLGINIT
+BEGIN
+    1203, 0x403, 24, 0
+0x6946, 0x656c, 0x2073, 0x6843, 0x6365, 0x656b, 0x2064, 0x754f, 0x2074, 0x6f54, 0x4d20, 0x0065, 
+    1203, 0x403, 31, 0
+0x6946, 0x656c, 0x2073, 0x6f4e, 0x2074, 0x6e55, 0x6564, 0x2072, 0x6f53, 0x7275, 0x6563, 0x4320, 0x6e6f, 0x7274, 0x6c6f, "\000", 
+    0
+END
+
+128                      ICON                    "res\\icon128.ico"
+
+129                      ICON                    "res\\icon129.ico"
+
+134                      ICON                    "res\\icon134.ico"
+
+136                      ICON                    "res\\icon136.ico"
+
+137                      ICON                    "res\\icon137.ico"
+
+138                      ICON                    "res\\icon138.ico"
+
+139                      ICON                    "res\\icon139.ico"
+
+140                      ICON                    "res\\icon140.ico"
+
+141                      ICON                    "res\\icon141.ico"
+
+213                      ICON                    "res\\icon213.ico"
+
+214                      ICON                    "res\\icon214.ico"
+
+223                      ICON                    "res\\icon223.ico"
+
+224                      ICON                    "res\\icon224.ico"
+
+IDI_SAVE_COLORS          ICON                    "res\\idi_save_colors.ico"
+
+270                      ICON                    "res\\icon270.ico"
+
+IDI_LOAD_COLORS          ICON                    "res\\idi_load_colors.ico"
+
+7000                     CURSOR                  "res\\cursor7000.cur"
+
+7001                     CURSOR                  "res\\cursor7001.cur"
+
+STRINGTABLE 
+BEGIN
+    128                             "GDBEdit\n\nGDBEdit\nGDBEdit Files (*.Gamdb00s)\n.Gamdb00s\nGDBEdit.Document\nGDBEdit.Document"
+    129                             "Collapses the selected item"
+    130                             "Could not write to the following file.  The file may be locked or there is insufficent disk space on this drive.\n\n%s"
+    131                             "This record contains errors.  The database cannot be compiled until alll critical errors are resolved. Would you like to see a list of the errors found in this record?"
+    132                             "Critical errors have been detected within the database.  All critical errors must be resolved prior to performing a database compile.  The compile process has been aborted.\n\nWould you like to see a list of these errors?"
+    133                             "The category '%s' uses an invalid schema '%s'.  The category will not be loaded."
+    134                             "Duplicate schemas have been detected.  A schema called '%s' already exist in the global schema namespace.\n\n%s\n\nv.s.\n\n%s"
+    135                             "No errors were detected within this record."
+    136                             "The selected record is already open in a new window.  Would you like to create a new window?"
+    137                             "               "
+    138                             "Could not write to the following file.  The file may be locked or there is insufficent disk space on this drive.\n\n%s"
+    139                             "Critical errors have been detected within the database.  All critical errors should be resolved prior to performing a database compile.\n\nWould you like to see a list of these errors?"
+    140                             "You are about to delete a system category.  System category are usually hard-coded into the game.  By deleting this category the game may no longer function.  Are you sure you want to continue?"
+    141                             "The window handle '%1!s!' was specified at the command line but the window could not be found."
+    142                             "Cannot Find Window"
+    143                             "The pack switch was detected on the command line but there is no valid document to pack.  The document either failed to load or was not specified at the command line."
+END
+
+STRINGTABLE 
+BEGIN
+    144                             "Packing Failed"
+    145                             "Version: %s - %s"
+    146                             "Warning: This computer program is protected by copyright law and international treaties. Unauthorized reproduction or distribution of this program, or any portion of it, may result in severe civil and criminal penalties, and will be prosecuted to the maximum extent possible under the law."
+END
+
+STRINGTABLE 
+BEGIN
+    188                             "Record\n\nRecord\nRecord Files (*.record)\n.record\nGDBEdit.Document\nGDBEdit.Document"
+END
+
+STRINGTABLE 
+BEGIN
+    32771                           "Check in the active record"
+    32773                           "Check out the active record"
+    32774                           "Undo checkout of the active record"
+    32779                           "Display the settings dialog"
+    32780                           "Moves selected subitem up in a variable item attribute"
+    32781                           "Moves selected subitem down in a variable item attribute"
+    32782                           "Deletes selected subitem in a variable size attribute"
+    32783                           "Displays the properties for the selected item"
+END
+
+STRINGTABLE 
+BEGIN
+    32784                           "Edits selected subitem"
+    32785                           "Marks the attribute as todo"
+    32786                           "Marks the attribute as a placeholder"
+    32787                           "Locks the attribute"
+    32793                           "Cuts the selected item to the clipboard"
+    32794                           "Copies the selected item to the clipboard"
+    32795                           "Pastes an item from the clipboard"
+    32796                           "Undo the last action\nUndo"
+    32797                           "Undo all actions up to this point\nUndo"
+    32798                           "Undo all actions up to this point\nUndo"
+    32799                           "Undo all actions up to this point\nUndo"
+END
+
+STRINGTABLE 
+BEGIN
+    32800                           "Undo all actions up to this point\nUndo"
+    32801                           "Undo all actions up to this point\nUndo"
+    32802                           "Undo all actions up to this point\nUndo"
+    32803                           "Undo all actions up to this point\nUndo"
+    32804                           "Undo all actions up to this point\nUndo"
+    32805                           "Undo all actions up to this point\nUndo"
+    32806                           "Undo all actions up to this point\nUndo"
+    32807                           "Undo all actions up to this point\nUndo"
+    32808                           "Undo all actions up to this point\nUndo"
+    32809                           "Undo all actions up to this point\nUndo"
+    32810                           "Undo all actions up to this point\nUndo"
+    32811                           "Undo all actions up to this point\nUndo"
+    32812                           "Undo all actions up to this point\nUndo"
+    32813                           "Undo all actions up to this point\nUndo"
+    32814                           "Redo the last action\nRedo"
+    32815                           "Redo all actions up to this point\nRedo"
+END
+
+STRINGTABLE 
+BEGIN
+    32816                           "Redo all actions up to this point\nRedo"
+    32817                           "Redo all actions up to this point\nRedo"
+    32818                           "Redo all actions up to this point\nRedo"
+    32819                           "Redo all actions up to this point\nRedo"
+    32820                           "Redo all actions up to this point\nRedo"
+    32821                           "Redo all actions up to this point\nRedo"
+    32822                           "Redo all actions up to this point\nRedo"
+    32823                           "Redo all actions up to this point\nRedo"
+    32824                           "Redo all actions up to this point\nRedo"
+    32825                           "Redo all actions up to this point\nRedo"
+    32826                           "Redo all actions up to this point\nRedo"
+    32827                           "Redo all actions up to this point\nRedo"
+    32828                           "Redo all actions up to this point\nRedo"
+    32829                           "Redo all actions up to this point\nRedo"
+    32830                           "Redo all actions up to this point\nRedo"
+    32831                           "Redo all actions up to this point\nRedo"
+END
+
+STRINGTABLE 
+BEGIN
+    32832                           "No undo actions available"
+    32833                           "No redo actions available"
+    32839                           "Compile the database\nCompile"
+    32840                           "Display the build settings dialog"
+    32841                           "Change the Source Control Provider"
+    32842                           "Get the latest version of the entire database\nGet Latest Version"
+    32843                           "Get the latest version of the active record"
+    32844                           "Submit all changes pending for source control.\nSubmit All Changes"
+    32845                           "Revert all changes pending for source control.\nRevert All Changes"
+    32846                           "Expand all attribute in the current record\nExpand All"
+    32847                           "Collapse all attribute in the current record\nCollapse All"
+END
+
+STRINGTABLE 
+BEGIN
+    32848                           "Save the database\nSave"
+    32850                           "Save the database in a new location\nSave As"
+    32853                           "Opens the item."
+    32860                           "Renames the selection"
+    32861                           "Deletes the selection"
+    32862                           "Opens the item in a separate window"
+END
+
+STRINGTABLE 
+BEGIN
+    32866                           "Expands the selected item"
+    32870                           "Inserts a new category\nNew Category"
+    32871                           "Inserts a new record\nNew Record"
+END
+
+STRINGTABLE 
+BEGIN
+    32880                           "Inherits its value from a parent record"
+    32892                           "Validates the database for errors."
+    32893                           "Closes the frame window."
+END
+
+STRINGTABLE 
+BEGIN
+    32908                           "Validate the selected record.\nValidate Record"
+    32911                           "Find and replace values in the database.\nFind and Replace"
+END
+
+STRINGTABLE 
+BEGIN
+    32917                           "Find text in the database.\nFind Text"
+    32920                           "Allows for the comparison of two or more records."
+    32925                           "Check out this record for edit"
+    32926                           "Get the latest version of this record"
+    32927                           "Submit changes made to this file\nSubmit Pending Changes"
+END
+
+STRINGTABLE 
+BEGIN
+    32928                           "Undo changes made to this file\nUndo Pending Changes"
+    32929                           "Check out this file for edit\nCheck Out for Edit"
+    32930                           "Check out this record for rename"
+    32931                           "Check out this file for delete\nCheck Out for Delete"
+    32932                           "Add this file to source control\nAdd File"
+    32933                           "Save this record to the hard disk"
+    32939                           "Synchronizes the local database with the database on the server.\nSynchronize"
+    32940                           "Displays the history dialog for this record\nHistory"
+END
+
+STRINGTABLE 
+BEGIN
+    32944                           "Defer the attribute based on build number"
+    32946                           "Deprecates this attribute for previous builds."
+    32947                           "Deletes the attribute in future builds."
+    32948                           "Deprecates the attribute for previous builds"
+    32949                           "Displays the deferred attribute management dialog"
+    32951                           "Deprecates the attribute for previous builds"
+    32952                           "Creates a clone of a record in the same category."
+    32953                           "Creates a reference to a record in the same category."
+    32955                           "Search for files that you have currently checked out or not checked added to source control.\nSearch"
+    32956                           "Compile the database for local testing\nCompile for Local"
+    32958                           "Compile the database for submission to source control\nCompile for Server"
+    32959                           "Displays a list of modified attributes."
+END
+
+STRINGTABLE 
+BEGIN
+    32964                           "Removes the attribute from the schema file and all corresponding records"
+    32967                           "Show or hide the source control toolbar\nToggle Source Control Toolbar"
+END
+
+STRINGTABLE 
+BEGIN
+    32977                           "Cycles through the different view types\nView Menu"
+    32986                           "Moves to the folder one level above the current\nUp One Level"
+    32988                           "Allows a user to override this attribute on the server"
+    32990                           "Allows a user to override this attribute on the server"
+END
+
+STRINGTABLE 
+BEGIN
+    32997                           "Scan the disk for changes and refresh status.\nRefresh Status"
+    33000                           "Create the files needed for multiplayer overrides\nCreate Override Output"
+    33001                           "Associate GDBEdit with game database source files\nRegister File Associations"
+    33002                           "Saves out the dependencies database\nSave Dependencies"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_APP_TITLE               "GDBEdit"
+    AFX_IDS_IDLEMESSAGE             "For Help, press F1"
+    AFX_IDS_HELPMODEMESSAGE         "Select an object on which to get Help"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_NEW                     "Create a new document\nNew"
+    ID_FILE_OPEN                    "Open an existing document\nOpen"
+    ID_FILE_CLOSE                   "Close the active document\nClose"
+    ID_FILE_SAVE                    "Save the active document\nSave"
+    ID_FILE_SAVE_AS                 "Save the active document with a new name\nSave As"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_MRU_FILE1               "Open this document"
+    ID_FILE_MRU_FILE2               "Open this document"
+    ID_FILE_MRU_FILE3               "Open this document"
+    ID_FILE_MRU_FILE4               "Open this document"
+    ID_FILE_MRU_FILE5               "Open this document"
+    ID_FILE_MRU_FILE6               "Open this document"
+    ID_FILE_MRU_FILE7               "Open this document"
+    ID_FILE_MRU_FILE8               "Open this document"
+    ID_FILE_MRU_FILE9               "Open this document"
+    ID_FILE_MRU_FILE10              "Open this document"
+    ID_FILE_MRU_FILE11              "Open this document"
+    ID_FILE_MRU_FILE12              "Open this document"
+    ID_FILE_MRU_FILE13              "Open this document"
+    ID_FILE_MRU_FILE14              "Open this document"
+    ID_FILE_MRU_FILE15              "Open this document"
+    ID_FILE_MRU_FILE16              "Open this document"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_EDIT_CLEAR                   "Erase the selection\nErase"
+    ID_EDIT_CLEAR_ALL               "Erase everything\nErase All"
+    ID_EDIT_COPY                    "Copy the selection and put it on the Clipboard\nCopy"
+    ID_EDIT_CUT                     "Cut the selection and put it on the Clipboard\nCut"
+    ID_EDIT_FIND                    "Find the specified text\nFind"
+    ID_EDIT_PASTE                   "Insert Clipboard contents\nPaste"
+    ID_EDIT_REPEAT                  "Repeat the last action\nRepeat"
+    ID_EDIT_REPLACE                 "Replace specific text with different text\nReplace"
+    ID_EDIT_SELECT_ALL              "Select the entire document\nSelect All"
+    ID_EDIT_UNDO                    "Undo the last action\nUndo"
+    ID_EDIT_REDO                    "Redo the previously undone action\nRedo"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_WINDOW_SPLIT                 "Split the active window into panes\nSplit"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_APP_ABOUT                    "Display program information, version number and copyright\nAbout"
+    ID_APP_EXIT                     "Quit the application; prompts to save documents\nExit"
+    ID_HELP_INDEX                   "Opens Help\nHelp Topics"
+    ID_HELP_FINDER                  "List Help topics\nHelp Topics"
+    ID_HELP_USING                   "Display instructions about how to use help\nHelp"
+    ID_CONTEXT_HELP                 "Display help for clicked on buttons, menus and windows\nHelp"
+    ID_HELP                         "Display help for current task or command\nHelp"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_NEXT_PANE                    "Switch to the next window pane\nNext Pane"
+    ID_PREV_PANE                    "Switch back to the previous window pane\nPrevious Pane"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_INDICATOR_EXT                "EXT"
+    ID_INDICATOR_CAPS               "CAP"
+    ID_INDICATOR_NUM                "NUM"
+    ID_INDICATOR_SCRL               "SCRL"
+    ID_INDICATOR_OVR                "OVR"
+    ID_INDICATOR_REC                "REC"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_VIEW_TOOLBAR                 "Show or hide the standard toolbar\nToggle Standard Toolbar"
+    ID_VIEW_STATUS_BAR              "Show or hide the status bar\nToggle StatusBar"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCSIZE                  "Change the window size"
+    AFX_IDS_SCMOVE                  "Change the window position"
+    AFX_IDS_SCMINIMIZE              "Reduce the window to an icon"
+    AFX_IDS_SCMAXIMIZE              "Enlarge the window to full size"
+    AFX_IDS_SCNEXTWINDOW            "Switch to the next document window"
+    AFX_IDS_SCPREVWINDOW            "Switch to the previous document window"
+    AFX_IDS_SCCLOSE                 "Close the active window and prompts to save the documents"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCRESTORE               "Restore the window to normal size"
+    AFX_IDS_SCTASKLIST              "Activate Task List"
+END
+

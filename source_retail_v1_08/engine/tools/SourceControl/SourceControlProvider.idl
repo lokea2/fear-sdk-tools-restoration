@@ -1,0 +1,229 @@
+// SourceControlProvider.idl
+// The part of the type library that every source control module has: error codes, flags and the provider interface
+// The names, values, GUIDs and help strings are the authors' own (from the type library in the resources of the DLL);
+// the names of this file and of the headers made of it are ours.
+
+[
+	object,
+	uuid(FCA15716-D04F-4E67-A15A-51F6A52A1081),
+	oleautomation,
+	dual,
+	helpstring("Monolith Productions Version Interface")
+]
+interface IMPVersion : IDispatch
+{
+	HRESULT GetVersion([in] GUID *riid, [out] long *pdwVersion);
+};
+
+[
+	uuid(7D0D8582-6D3B-49F5-B0C7-B5FFDD14D7BE),
+	helpstring("Source Control Error Codes")
+]
+enum eErrorCodes
+{
+	E_SC_NOTINITIALIZED = 0x80040200,
+	E_SC_NOTLOGGEDON = 0x80040201,
+	E_SC_LOGON = 0x80040202,
+	E_SC_NOTMANAGED = 0x80040203,
+	E_SC_GETLATESTFAILED = 0x80040204,
+	E_SC_INVALIDARRAY = 0x80040205,
+	E_SC_DELETEFAILED = 0x80040206,
+	E_SC_ADDFAILED = 0x80040207,
+	E_SC_CREATEFOLDERFAILED = 0x80040208,
+	E_SC_CHECKOUTFAILED = 0x80040209,
+	E_SC_CHECKINFAILED = 0x8004020a,
+	E_SC_UNDOCHECKOUTFAILED = 0x8004020b,
+	E_SC_NOCOMMENT = 0x8004020c,
+	E_SC_INVALIDTIMESTAMP = 0x8004020d,
+	E_SC_ADDLABELFAILED = 0x8004020e,
+	E_SC_GETALLCHECKOUTUSERSFAILED = 0x8004020f,
+	E_SC_WORKOFFLINE = 0x80040210,
+	E_SC_EXECUTEMENUCOMMAND = 0x80040211,
+	E_SC_RENAMEFAILED = 0x80040212,
+	E_SC_CREATEFAILED = 0x80040213,
+	E_SC_MOVEFAILED = 0x80040214,
+	S_SC_COMMENTNOTSUPPORTED = 0x0004c001,
+	S_SC_NOTCHECKEDOUT = 0x0004c002
+};
+
+[
+	uuid(A74C0257-5DB7-47E2-B62A-A0081D4DD2F3),
+	helpstring("Version")
+]
+enum eVersionProviderInfo
+{
+	MPSourceControlProvider_Version = 0x00010001
+};
+
+[
+	uuid(DB716392-BA34-4157-AAD6-EF79907E3A09),
+	helpstring("Provider Support Flags")
+]
+enum eSupportFlags
+{
+	eSupportFlags_CheckOutComment = 1,
+	eSupportFlags_CheckInComment = 2,
+	eSupportFlags_UndoCheckOutComment = 4,
+	eSupportFlags_LaunchServerFile = 8,
+	eSupportFlags_HistoryDialog = 0x10,
+	eSupportFlags_GetLatestVersion = 0x20,
+	eSupportFlags_Synchronize = 0x40,
+	eSupportFlags_ServerDelete = 0x80,
+	eSupportFlags_ChangeSets = 0x100
+};
+
+[
+	uuid(A167AB26-9A01-4ED4-9E2D-5FD7564720D0),
+	helpstring("Status Flags")
+]
+enum eStatusFlags
+{
+	eStatusFlags_NotManaged = 1,
+	eStatusFlags_CheckedOut = 2,
+	eStatusFlags_InChangeSet = 4,
+	eStatusFlags_Imported = 8,
+	eStatusFlags_Moved = 0x10,
+	eStatusFlags_CheckedOut_ThisUser = 0x00010000,
+	eStatusFlags_CheckedOut_OtherUser = 0x00020000,
+	eStatusFlags_CheckedOut_Exclusive = 0x00040000,
+	eStatusFlags_CheckedOut_Multiple = 0x00080000
+};
+
+[
+	uuid(D064330C-6E45-4F55-9FB5-1A611F7A6657),
+	helpstring("Control Type")
+]
+enum eControlType
+{
+	eControlType_String = 0,
+	eControlType_Integer = 1,
+	eControlType_Float = 2,
+	eControlType_Port = 3,
+	eControlType_Server = 4,
+	eControlType_File = 5,
+	eControlType_Password = 6
+};
+
+[
+	uuid(1FD81ED0-FCC6-435B-9451-F2DAAD1A3D72),
+	helpstring("Flags")
+]
+enum eSourceControlFlags
+{
+	eSourceControlFlags_NoPrompts = 1,
+	eSourceControlFlags_Silent = 2,
+	eSourceControlFlags_KeepCheckedOut = 4,
+	eSourceControlFlags_Synchronize = 8,
+	eSourceControlFlags_ForcePrompts = 0x10,
+	eSourceControlFlags_ForceUpdate = 0x20,
+	eSourceControlFlags_Safe = 0x40,
+	eSourceControlFlags_AutoConnect = 0x80
+};
+
+[
+	uuid(4FAE988D-9C7F-476F-87FB-562CE2FAB81D),
+	helpstring("Change List Flags")
+]
+enum eChangeListFlags
+{
+	eChangeListFlags_SetDefault = 1,
+	eChangeListFlags_ShowDialog = 2,
+	eChangeListFlags_KeepCheckedOut = 4
+};
+
+typedef
+[
+	uuid(ACB78160-82AD-4135-B24F-A23681B2D4BA),
+	helpstring("Global Unique Identifier")
+]
+struct GUID
+{
+	[helpstring("Specifies the first 8 hexadecimal digits of the GUID.")] unsigned long Data1;
+	[helpstring("Specifies the first group of 4 hexadecimal digits.")] unsigned short Data2;
+	[helpstring("Specifies the second group of 4 hexadecimal digits.")] unsigned short Data3;
+	[helpstring("Array of 8 bytes. The first 2 bytes contain the third group of 4 hexadecimal digits. The remaining 6 bytes contain the final 12 hexadecimal digits.")] unsigned char Data4[8];
+} GUID;
+
+typedef
+[
+	uuid(AB54D169-28CA-4F1E-B8F8-7AF6E477AB3C),
+	helpstring("Source Control File")
+]
+struct SourceControlFile
+{
+	[helpstring("Folder")] VARIANT_BOOL bFolder;
+} SourceControlFile;
+
+[
+	object,
+	uuid(95763B47-182B-416F-AA43-6C863A69EFCB),
+	oleautomation,
+	dual,
+	helpstring("Monolith Productions ISourceControlProvider Interface")
+]
+interface ISourceControlProvider : IDispatch
+{
+	HRESULT Create([in] void *hWndParent, [in] DWORD dwFlags, [in] BSTR szDatabase);
+	HRESULT Destroy();
+	HRESULT SetParentWindow([in] void *hWndParent);
+	HRESULT BrowseForDatabase([out] BSTR *pszDatabase);
+	HRESULT LogOn([in] BSTR szDatabase, [in] DWORD dwFlags);
+	HRESULT LogOnEx([in] SAFEARRAY(BSTR) pszKey, [in] SAFEARRAY(BSTR) pszValue);
+	HRESULT LogOff();
+	HRESULT EnumerateLogOnExRequirements([out] SAFEARRAY(BSTR) *pszKey, [out] SAFEARRAY(BSTR) *pszData, [out] SAFEARRAY(DWORD) *pType);
+	HRESULT EnumerateLogOnRequirements([out] BSTR *pszKey, [out] BSTR *pszData, [out] DWORD *pType);
+	HRESULT GetLogonUserName([out] BSTR *pwszUser);
+	HRESULT GetFileStatus([in] BSTR wszServerFile, [out] DWORD *pdwStatusFlags);
+	HRESULT EnumerateServerFiles([in] BSTR wszServerFolder, [out] SAFEARRAY(BSTR) *pszName, [out] SAFEARRAY(SourceControlFile) *pFileArray);
+	HRESULT GetLatestVersionSingleFile([in] BSTR wszServerFile, [in] DWORD dwFlags);
+	HRESULT GetLatestVersionMultipleFiles([in] SAFEARRAY(BSTR) pwszServerFiles, [in] DWORD dwFlags);
+	HRESULT CheckOutSingleFile([in] BSTR wszServerFile, [in] BSTR wszComment, [in] DWORD dwFlags);
+	HRESULT CheckOutMultipleFiles([in] SAFEARRAY(BSTR) pwszServerFiles, [in] BSTR wszComment, [in] DWORD dwFlags);
+	HRESULT CheckInSingleFile([in] BSTR wszServerFile, [in] BSTR wszComment, [in] DWORD dwFlags);
+	HRESULT CheckInMultipleFiles([in] SAFEARRAY(BSTR) pwszServerFiles, [in] BSTR wszComment, [in] DWORD dwFlags);
+	HRESULT UndoCheckOutSingleFile([in] BSTR wszServerFile, [in] BSTR wszComment, [in] DWORD dwFlags);
+	HRESULT UndoCheckOutMultipleFiles([in] SAFEARRAY(BSTR) pwszServerFiles, [in] BSTR wszComment, [in] DWORD dwFlags);
+	HRESULT DeleteSingleFile([in] BSTR wszServerFile, [in] DWORD dwFlags);
+	HRESULT DeleteMultipleFiles([in] SAFEARRAY(BSTR) pwszServerFiles, [in] DWORD dwFlags);
+	HRESULT AddSingleFile([in] BSTR wszLocalFile, [in] BSTR wszComment, [in] DWORD dwFlags);
+	HRESULT AddMultipleFiles([in] SAFEARRAY(BSTR) pwszLocalFiles, [in] BSTR wszComment, [in] DWORD dwFlags);
+	HRESULT CreateFolder([in] BSTR wszServerParent, [in] BSTR wszNewFolderName, [in] BSTR wszComment, [in] DWORD dwFlags);
+	HRESULT ExistsLocalOnServer([in] BSTR wszLocalFile, [out] VARIANT_BOOL *pbExists);
+	HRESULT ExistsServerOnLocal([in] BSTR wszServerFile, [out] VARIANT_BOOL *pbExists);
+	HRESULT FileCheckedOut([in] BSTR wszLocalFile, [out] VARIANT_BOOL *pbCheckedOut);
+	HRESULT FileCheckedOutByThisUser([in] BSTR wszLocalFile, [out] VARIANT_BOOL *pbCheckedOut);
+	HRESULT FileCheckedOutByAnotherUser([in] BSTR wszLocalFile, [out] VARIANT_BOOL *pbCheckedOut);
+	HRESULT NewerFileOnServer([in] BSTR wszLocalFile, [out] VARIANT_BOOL *pbNewer);
+	HRESULT MapPathServerToLocal([in] BSTR wszServerFile, [out] BSTR *pwszLocalFile);
+	HRESULT MapPathLocalToServer([in] BSTR wszLocalFile, [out] BSTR *pwszServerFile);
+	HRESULT ConvertServerPathToURL([in] BSTR wszServerFile, [out] BSTR *pwszServerFileURL);
+	HRESULT RenameServerFile([in] BSTR wszServerFile, [in] BSTR wszNewName);
+	HRESULT MoveServerFile([in] BSTR wszOldServerFile, [in] BSTR wszNewServerFile, [in] DWORD dwFlags, [out] BSTR *pwszResultPath);
+	HRESULT GetSupportFlags([out] DWORD *pdwFlags);
+	HRESULT GetAllCheckOutUsers([in] BSTR wszServerFile, [out] SAFEARRAY(BSTR) *pwszUsers);
+	HRESULT GetCheckOutComment([in] BSTR wszServerFile, [in] BSTR wszUser, [out] BSTR *pwszComment);
+	HRESULT GetLatestVersionComment([in] BSTR wszServerFile, [out] BSTR *pwszComment);
+	HRESULT GetHistoryVersionNames([in] BSTR wszServerFile, [out] SAFEARRAY(BSTR) *pwszNames);
+	HRESULT GetHistoryVersionComments([in] BSTR wszServerFile, [out] SAFEARRAY(BSTR) *pwszComments);
+	HRESULT GetHistoryVersionUsers([in] BSTR wszServerFile, [out] SAFEARRAY(BSTR) *pwszUsers);
+	HRESULT GetHistoryVersionTime([in] BSTR wszServerFile, [out] SAFEARRAY(DATE) *pTime);
+	HRESULT GetHistoryVersionCount([in] BSTR wszServerFile, [out] long *lVersions);
+	HRESULT GetHistoryVersions([in] BSTR wszServerFile, [out] SAFEARRAY(BSTR) *pwszNames, [out] SAFEARRAY(BSTR) *pwszComments, [out] SAFEARRAY(BSTR) *pwszUsers, [out] SAFEARRAY(DATE) *pTime);
+	HRESULT GetHistoryLastVersionTime([in] BSTR wszServerFile, [out] DATE *pTime);
+	HRESULT DisplayHistoryDialog([in] BSTR wszServerFile);
+	HRESULT DisplayServerFile([in] BSTR wszServerFile);
+	HRESULT EnableChangeSet([in] VARIANT_BOOL bEnable);
+	HRESULT CreateChangeSet([in] BSTR wszName, [in] BSTR wszDescription, [in] DWORD dwFlags);
+	HRESULT DeleteChangeSet([in] BSTR wszName, [in] DWORD dwFlags);
+	HRESULT GetWorkingChangeSet([out] BSTR *wszDefault);
+	HRESULT SetWorkingChangeSet([in] BSTR wszName);
+	HRESULT EnumerateChangeSets([out] SAFEARRAY(BSTR) *pwszName);
+	HRESULT SubmitWorkingChangeSet([in] BSTR wszComment, [in] DWORD dwFlags);
+	HRESULT UndoWorkingChangeSet([in] DWORD dwFlags);
+	HRESULT EnumerateFilesInChangeSet([out] SAFEARRAY(BSTR) *pszFiles);
+	HRESULT CreateMenu([in] BSTR wszServerFile, [in] long idBase, [out] void **phMenu);
+	HRESULT ExecuteMenuCommand([in] BSTR wszServerFile, [in] long idMenuItem);
+	HRESULT GetMenuItemHelp([in] BSTR wszServerFile, [in] long idMenuItem, [out] BSTR *wszHelp);
+	HRESULT QueryChildList([in] BSTR wszServerFolder, [out] SAFEARRAY(BSTR) *ppwszChildItems);
+};
+

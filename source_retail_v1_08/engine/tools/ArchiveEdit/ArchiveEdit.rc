@@ -1,0 +1,572 @@
+// Resource script of ArchiveEdit, written from the resources of the exe of the FEAR SDK 1.08 (tools/resgen.py).
+//
+#include "resource.h"
+#include "afxres.h"
+
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+IDR_MAINFRAME ACCELERATORS
+BEGIN
+    "C", ID_EDIT_COPY, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_EDIT_COPY, VIRTKEY, CONTROL, NOINVERT
+    "X", ID_EDIT_CUT, VIRTKEY, CONTROL, NOINVERT
+    VK_DELETE, ID_EDIT_CUT, VIRTKEY, SHIFT, NOINVERT
+    VK_DELETE, ID_ITEM_DELETE, VIRTKEY, NOINVERT
+    "V", ID_EDIT_PASTE, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_EDIT_PASTE, VIRTKEY, SHIFT, NOINVERT
+    VK_F2, ID_ITEM_RENAME, VIRTKEY, NOINVERT
+    "A", ID_ITEM_SELECT_ALL, VIRTKEY, CONTROL, NOINVERT
+    "E", ID_ITEM_EXTRACT, VIRTKEY, CONTROL, NOINVERT
+    "N", ID_FILE_NEW, VIRTKEY, CONTROL, NOINVERT
+    "O", ID_FILE_OPEN, VIRTKEY, CONTROL, NOINVERT
+    "S", ID_FILE_SAVE, VIRTKEY, CONTROL, NOINVERT
+    VK_F6, ID_NEXT_PANE, VIRTKEY, NOINVERT
+    VK_F6, ID_PREV_PANE, VIRTKEY, SHIFT, NOINVERT
+    VK_F5, ID_VIEW_REFRESH, VIRTKEY, NOINVERT
+    VK_LEFT, ID_VIEW_BACK, VIRTKEY, ALT, NOINVERT
+    VK_RIGHT, ID_VIEW_FORWARD, VIRTKEY, ALT, NOINVERT
+END
+
+IDR_MAINFRAME            BITMAP                  "res\\idr_mainframe.bmp"
+
+IDR_VIEWS                BITMAP                  "res\\idr_views.bmp"
+
+IDB_TOOLBAR              BITMAP                  "res\\idb_toolbar.bmp"
+
+IDB_WATERMARK            BITMAP                  "res\\idb_watermark.bmp"
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 285, 177
+STYLE 0x80c800c8
+CAPTION "About ArchiveEdit"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    CONTROL         "[Title]",IDC_ABOUT_PRODUCTNAME,"Static",0x50020080,53,10,225,8
+    CONTROL         "[Copyright]",IDC_ABOUT_COPYRIGHT,"Static",0x50020000,53,77,225,8
+    CONTROL         "OK",1,"Button",0x50030001,228,155,50,16
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,148,271,1
+    CONTROL         "[Version]",IDC_ABOUT_VERSION,"Static",0x50020000,53,22,225,8
+    CONTROL         "[Info]",IDC_ABOUT_EDITION,"Static",0x50020000,53,34,225,8
+    CONTROL         IDI_ARCHIVE,IDC_STATIC,"Static",0x50000003,18,13,21,20, 0x20
+    CONTROL         "[Warning]",IDC_ABOUTWARN,"Static",0x50020000,53,95,225,50
+END
+
+IDD_PROGRESS DIALOGEX 0, 0, 233, 57
+STYLE 0x80c800c8
+EXSTYLE 0x80
+CAPTION "Dialog"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Cancel",2,"Button",0x50010000,91,36,50,14
+    CONTROL         "",IDC_PROGRESS,"msctls_progress32",0x50800000,7,20,219,11
+    CONTROL         "",IDC_STATUS,"Edit",0x50000880,7,7,219,10, 0x20
+END
+
+IDD_PROGRESSEX DIALOGEX 0, 0, 235, 90
+STYLE 0x80c800c8
+EXSTYLE 0x80
+CAPTION "Dialog"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Cancel",2,"Button",0x50010000,93,69,50,14
+    CONTROL         "",IDC_ITEM_PROGRESS,"msctls_progress32",0x50800000,7,20,221,11
+    CONTROL         "",IDC_STATUS,"Edit",0x50000880,7,7,221,12, 0x20
+    CONTROL         "",IDC_TOTAL_PROGRESS,"msctls_progress32",0x50800000,7,51,221,11
+    CONTROL         "",IDC_TOTAL_STATUS,"Edit",0x50000880,7,37,221,12, 0x20
+END
+
+IDD_PROPERTIES_GENERAL DIALOGEX 0, 0, 232, 167
+STYLE 0x80c800c8
+CAPTION "General"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_NAME,"Edit",0x50800880,67,13,158,12
+    CONTROL         "Compression:",IDC_COMPRESSION,"Button",0x50010003,9,136,55,10
+    CONTROL         "",IDC_COMPRESSION_LEVEL,"msctls_trackbar32",0x58010101,70,136,155,11
+    CONTROL         IDI_ARCHIVE,IDC_FILE_ICON,"Static",0x50000003,7,7,20,20
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,33,218,1
+    CONTROL         "",IDC_TYPE,"Edit",0x50000880,67,39,158,10, 0x20
+    CONTROL         "Compressed:",IDC_PACKED_SIZE_TEXT,"Static",0x50020000,9,69,61,8
+    CONTROL         "",IDC_PACKED_SIZE,"Edit",0x50000880,67,69,158,10, 0x20
+    CONTROL         "Location:",1061,"Static",0x50020000,9,54,35,10
+    CONTROL         "",IDC_LOCATION,"Edit",0x50000880,67,54,158,12, 0x20
+    CONTROL         "Uncompressed:",IDC_SIZE_TEXT,"Static",0x50020000,9,84,48,10
+    CONTROL         "",IDC_FILE_SIZE,"Edit",0x50000880,67,84,158,10, 0x20
+    CONTROL         "Type:",1060,"Static",0x50020000,9,39,20,8, 0x20
+    CONTROL         "<< Faster  -  Smaller >>",IDC_COMPRESSION_TEXT,"Static",0x58020001,93,152,110,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,128,218,1
+    CONTROL         "Ratio:",IDC_RATIO_TEXT,"Static",0x50020000,10,99,39,10
+    CONTROL         "",IDC_RATIO,"Edit",0x50000880,67,99,158,10, 0x20
+    CONTROL         "Contains:",1066,"Static",0x50020000,10,113,39,10
+    CONTROL         "",IDC_CONTENTS,"Edit",0x50000880,68,113,158,10, 0x20
+END
+
+IDD_REPLACE DIALOGEX 0, 0, 277, 140
+STYLE 0x80c800c8
+CAPTION "Confirm File Replace"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         IDI_ARCHIVE,IDC_REPLACE_ICON,"Static",0x50000003,9,7,21,20
+    CONTROL         "This folder already contains a file named %s.",IDC_REPLACE_PROMPT,"Static",0x50020000,45,7,225,20
+    CONTROL         "&Yes",IDC_YES,"Button",0x50010001,75,119,45,14
+    CONTROL         "Yes to &All",IDC_YESTOALL,"Button",0x50010000,125,119,45,14
+    CONTROL         "&No",IDC_NO_BUTTON,"Button",0x50010000,175,119,45,14
+    CONTROL         "Cancel",IDC_CANCEL,"Button",0x50010000,225,119,45,14
+    CONTROL         "Would you like to replace the existing file",IDC_STATIC,"Static",0x50020000,45,29,170,10
+    CONTROL         "with this one?",IDC_STATIC,"Static",0x50020000,45,74,70,10
+    CONTROL         "IDI_MAIN",IDC_EXISTING_ICON,"Static",0x50000003,55,44,21,20
+    CONTROL         "IDI_MAIN",IDC_NEW_ICON,"Static",0x50000003,55,89,21,20
+    CONTROL         "Type: %s",IDC_EXISTING_TYPE,"Static",0x50020000,80,44,185,10
+    CONTROL         "Size: %d",IDC_EXISTING_SIZE,"Static",0x50020000,80,54,190,10
+    CONTROL         "Type: %s",IDC_NEW_TYPE,"Static",0x50020000,80,89,185,10
+    CONTROL         "Size: %d",IDC_NEW_SIZE,"Static",0x50020000,80,99,190,10
+END
+
+IDD_PROPERTIES_ROOT DIALOGEX 0, 0, 232, 191
+STYLE 0x80c800c8
+CAPTION "General"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_NAME,"Edit",0x50800880,67,13,158,12
+    CONTROL         "Compression:",IDC_COMPRESSION,"Button",0x50010003,9,136,55,10
+    CONTROL         "",IDC_COMPRESSION_LEVEL,"msctls_trackbar32",0x58010101,70,136,155,11
+    CONTROL         IDI_ARCHIVE,IDC_FILE_ICON,"Static",0x50000003,7,7,20,20
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,33,218,1
+    CONTROL         "",IDC_TYPE,"Edit",0x50000880,67,39,158,10, 0x20
+    CONTROL         "Compressed:",IDC_PACKED_SIZE_TEXT,"Static",0x50020000,9,69,61,8
+    CONTROL         "",IDC_PACKED_SIZE,"Edit",0x50000880,67,69,158,10, 0x20
+    CONTROL         "Location:",1061,"Static",0x50020000,9,54,35,10
+    CONTROL         "",IDC_LOCATION,"Edit",0x50000880,67,54,158,12, 0x20
+    CONTROL         "Uncompressed:",IDC_SIZE_TEXT,"Static",0x50020000,9,84,48,10
+    CONTROL         "",IDC_FILE_SIZE,"Edit",0x50000880,67,84,158,10, 0x20
+    CONTROL         "Type:",1060,"Static",0x50020000,9,39,20,8, 0x20
+    CONTROL         "<< Faster  -  Smaller >>",IDC_COMPRESSION_TEXT,"Static",0x58020001,93,152,110,8
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,128,218,1
+    CONTROL         "Ratio:",IDC_RATIO_TEXT,"Static",0x50020000,10,99,39,10
+    CONTROL         "",IDC_RATIO,"Edit",0x50000880,67,99,158,10, 0x20
+    CONTROL         "Contains:",1066,"Static",0x50020000,10,113,39,10
+    CONTROL         "",IDC_CONTENTS,"Edit",0x50000880,68,113,158,10, 0x20
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,166,218,1
+    CONTROL         "Properties:",IDC_STATIC,"Static",0x50020000,10,174,50,8
+    CONTROL         "Download",IDC_DOWNLOAD,"Button",0x50010003,70,175,49,9
+    CONTROL         "Retail",IDC_RETAIL,"Button",0x50010003,176,175,49,9
+    CONTROL         "CRC",IDC_CRC,"Button",0x50010003,131,175,30,10
+END
+
+1 24 "res\\ArchiveEdit.manifest"
+
+IDR_MAINFRAME MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New\tCtrl+N", ID_FILE_NEW
+        MENUITEM "&Open...\tCtrl+O", ID_FILE_OPEN
+        MENUITEM "&Save\tCtrl+S", ID_ARCHIVE_SAVE
+        MENUITEM "Save &As...", ID_ARCHIVE_SAVE_AS
+        MENUITEM SEPARATOR
+        MENUITEM "New &Folder", ID_ITEM_NEW_FOLDER
+        MENUITEM SEPARATOR
+        MENUITEM "&Extract...\tCtrl+E", ID_ITEM_EXTRACT
+        MENUITEM SEPARATOR
+        MENUITEM "&Properties...", ID_ITEM_PROPERTIES
+        MENUITEM SEPARATOR
+        MENUITEM "Recent File", ID_FILE_MRU_FILE1, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", ID_APP_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "Rena&me", ID_ITEM_RENAME
+        MENUITEM "&Delete", ID_ITEM_DELETE
+        MENUITEM SEPARATOR
+        MENUITEM "Select &All", ID_ITEM_SELECT_ALL
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Toolbar", ID_VIEW_TOOLBAR
+        MENUITEM "Status &Bar", ID_VIEW_STATUS_BAR
+        MENUITEM SEPARATOR
+        MENUITEM "Tile&s", ID_VIEW_TILES
+        MENUITEM "Ico&ns", ID_VIEW_ICONS
+        MENUITEM "&List", ID_VIEW_LIST
+        MENUITEM "&Details", ID_VIEW_DETAILS
+        MENUITEM SEPARATOR
+        POPUP "Arrange &Icons by"
+        BEGIN
+            MENUITEM "&Name", ID_ARRANGE_NAME
+            MENUITEM "&Type", ID_ARRANGE_TYPE
+            MENUITEM "&Compressed", ID_ARRANGE_PACKED
+            MENUITEM "&Uncompressed", ID_ARRANGE_SIZE
+            MENUITEM "&Ratio", ID_ARRANGE_RATIO
+        END
+        MENUITEM SEPARATOR
+        POPUP "G&o To"
+        BEGIN
+            MENUITEM "&Back", ID_VIEW_BACK
+            MENUITEM "&Forward", ID_VIEW_FORWARD
+            MENUITEM "&Up One Level", ID_VIEW_UP
+        END
+        MENUITEM "&Refresh", ID_VIEW_REFRESH
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&Register File Associations", ID_REGISTER_FILES
+        MENUITEM SEPARATOR
+        MENUITEM "&About ArchiveEdit...", ID_APP_ABOUT
+    END
+END
+
+IDR_LIST_ITEM MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Open", ID_ITEM_OPEN
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t", ID_EDIT_CUT
+        MENUITEM "&Copy", ID_EDIT_COPY
+        MENUITEM "&Paste", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "&Extract...", ID_ITEM_EXTRACT
+        MENUITEM SEPARATOR
+        MENUITEM "&Delete", ID_ITEM_DELETE
+        MENUITEM "Rena&me", ID_ITEM_RENAME
+        MENUITEM SEPARATOR
+        MENUITEM "P&roperties", ID_ITEM_PROPERTIES
+    END
+END
+
+IDR_LIST MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        POPUP "&View"
+        BEGIN
+            MENUITEM "Tile&s", ID_VIEW_TILES
+            MENUITEM "Ico&ns", ID_VIEW_ICONS
+            MENUITEM "&List", ID_VIEW_LIST
+            MENUITEM "&Details", ID_VIEW_DETAILS
+        END
+        MENUITEM SEPARATOR
+        POPUP "Arrange &Icons By"
+        BEGIN
+            MENUITEM "&Name", ID_ARRANGE_NAME
+            MENUITEM "&Type", ID_ARRANGE_TYPE
+            MENUITEM "&Compressed", ID_ARRANGE_PACKED
+            MENUITEM "&Uncompressed", ID_ARRANGE_SIZE
+            MENUITEM "&Ratio", ID_ARRANGE_RATIO
+        END
+        MENUITEM "R&efresh", ID_VIEW_REFRESH
+        MENUITEM SEPARATOR
+        MENUITEM "New &Folder", ID_ITEM_NEW_FOLDER
+        MENUITEM SEPARATOR
+        MENUITEM "&Paste", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "P&roperties", ID_ITEM_PROPERTIES
+    END
+END
+
+IDR_TREE MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "Coll&apse", ID_TREE_COLLAPSE
+        MENUITEM "&Open", ID_ITEM_OPEN
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t", ID_EDIT_CUT
+        MENUITEM "&Copy", ID_EDIT_COPY
+        MENUITEM "&Paste", ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        MENUITEM "New &Folder", ID_ITEM_NEW_FOLDER
+        MENUITEM SEPARATOR
+        MENUITEM "&Extract...", ID_ITEM_EXTRACT
+        MENUITEM SEPARATOR
+        MENUITEM "&Delete", ID_ITEM_DELETE
+        MENUITEM "Rena&me", ID_ITEM_RENAME
+        MENUITEM SEPARATOR
+        MENUITEM "P&roperties", ID_ITEM_PROPERTIES
+    END
+END
+
+IDR_VIEWS MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "Tile&s", ID_VIEW_TILES
+        MENUITEM "Ico&ns", ID_VIEW_ICONS
+        MENUITEM "&List", ID_VIEW_LIST
+        MENUITEM "&Details", ID_VIEW_DETAILS
+    END
+END
+
+IDR_MAINFRAME TOOLBAR  16, 16
+BEGIN
+    BUTTON      ID_FILE_NEW
+    BUTTON      ID_FILE_OPEN
+    BUTTON      ID_ARCHIVE_SAVE
+    SEPARATOR
+    BUTTON      ID_ITEM_EXTRACT
+    SEPARATOR
+    BUTTON      ID_EDIT_CUT
+    BUTTON      ID_EDIT_COPY
+    BUTTON      ID_EDIT_PASTE
+    SEPARATOR
+    BUTTON      ID_VIEW_UP
+    SEPARATOR
+    BUTTON      ID_ITEM_DELETE
+    BUTTON      ID_ITEM_PROPERTIES
+    SEPARATOR
+    BUTTON      ID_VIEW_CYCLE
+END
+
+IDR_VIEWS TOOLBAR  16, 16
+BEGIN
+    BUTTON      ID_VIEW_TILES
+    BUTTON      ID_VIEW_ICONS
+    BUTTON      ID_VIEW_LIST
+    BUTTON      ID_VIEW_DETAILS
+END
+
+1 VERSIONINFO
+ FILEVERSION 1,8,282,0
+ PRODUCTVERSION 1,8,282,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+        BLOCK "StringFileInfo"
+        BEGIN
+            BLOCK "040904e4"
+            BEGIN
+                VALUE "CompanyName", "Monolith Productions, Inc."
+                VALUE "FileDescription", "ArchiveEdit - Archive Tool"
+                VALUE "FileVersion", "1.08.282.0"
+                VALUE "LegalCopyright", "Copyright © 2005 Monolith Productions, Inc."
+                VALUE "ProductName", "ArchiveEdit - Archive Tool"
+                VALUE "ProductVersion", "1.08.282.0"
+                VALUE "Monolith Build Version", "0.0.282.0"
+                VALUE "Monolith Build String", "Build 282"
+            END
+        END
+        BLOCK "VarFileInfo"
+        BEGIN
+            VALUE "Translation", 0x409, 0x4e4
+        END
+END
+
+IDI_ARCHIVE              ICON                    "res\\idi_archive.ico"
+
+IDI_SCRIPT               ICON                    "res\\idi_script.ico"
+
+STRINGTABLE 
+BEGIN
+    IDR_MAINFRAME                   "ArchiveEdit\n\nArchiveEdit\n\n\nArchiveEdit.Document\nArchiveEdit.Document"
+    ID_ARCHIVE_SAVE                 "Save the archive\nSave"
+    ID_ARCHIVE_SAVE_AS              "Save the archive in a new location\nSave As"
+    ID_TREE_EXPAND                  "Expand the selected item\nExpand"
+    ID_INDICATOR_FILES              " "
+    ID_INDICATOR_SIZE               " "
+    IDS_MOVE_SAME_FOLDER            "Cannot perform the move operation.  The source and destination folders are the same."
+    IDS_MOVE_SAME_FOLDER_TITLE      "Error Moving File or Folder"
+    IDS_MOVE_SUBFOLDER              "Cannot perform the requested operation.  The destination folder is in the source folder."
+    IDS_MOVE_SUBFOLDER_TITLE        "Error Moving File or Folder"
+    IDS_EXECUTE_FAILED              "Failed to execute the file.  The file is not associated with a program.\n\nWould you like to launch the file using notepad.exe?"
+    IDS_EXECUTE_FAILED_TITLE        "Execute Failed"
+    IDS_REPLACE_PROMPT              "This folder already contains a file named '%s'."
+    IDS_REPLACE_MODIFIED            "Type: %s"
+    IDS_REPLACE_SIZE                "Size: %s"
+    IDS_RENAME_FILE                 "Cannot rename file.  A file with the name you specified already exists.  Specify a different file name.\n\n%1!s!"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_RENAME_FILE_TITLE           "Error Renaming File"
+    IDS_RENAME_FOLDER               "Cannot rename folder.  A folder with the name you specified already exists.  Specify a different folder name.\n\n%1!s!"
+    IDS_RENAME_FOLDER_TITLE         "Error Renaming Folder"
+    IDS_NO_WINDOW                   "The window handle '%1!s!' was specified at the command line but the window could not be found."
+    IDS_NO_WINDOW_TITLE             "Cannot Find Window"
+    IDS_EXTRACT_NO_DOCUMENT         "The decompression switch was detected on the command line but there is no valid document to extract.  The document either failed to load or was not specified at the command line."
+    IDS_EXTRACT_NO_DOCUMENT_TITLE   "Decompression Failed"
+    IDS_FOLDER_NOT_FOUND            "Failed to locate or create the following folder that was specified for decompression:\n\n%1!s! "
+    IDS_FOLDER_NOT_FOUND_TITLE      "Folder Not Found"
+    IDS_NOT_A_FOLDER                "The following destination folder for decompression is not a folder:\n\n%1!s!"
+    IDS_NOT_A_FOLDER_TITLE          "Invalid Destination Folder"
+    IDS_SCRIPT_NOT_FOUND            "The following configuration script was not found.\n\n%1!s!"
+    IDS_SCRIPT_NOT_FOUND_TITLE      "File Not Found"
+    IDS_FILE_EXISTS                 "The following file already exists.  Would you like to overwrite it?\n\n%1!s!"
+    IDS_FILE_EXISTS_TITLE           "File Exists"
+    IDS_DELETE_FAILED               "Failed to delete the following file.  The file may be in use.\n\n%1!s!"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_DELETE_FAILED_TITLE         "Delete Failed"
+    IDS_PARSE_ERROR                 "Failed to parse the following configuration script.  Please make sure the file is a Unicode text file.\n\n%1!s!"
+    IDS_PARSE_ERROR_TITLE           "Parse Error"
+    IDS_LOAD_ERROR_TITLE            "Load Error"
+    IDS_LOAD_ERROR                  "Failed to load the following file.  The file may be corrupt or the file is not of the correct version.\n\n%1!s!"
+    IDS_ABOUT_VERSION               "Version: %s - %s"
+    IDS_ABOUTWARN                   "Warning: This computer program is protected by copyright law and international treaties. Unauthorized reproduction or distribution of this program, or any portion of it, may result in severe civil and criminal penalties, and will be prosecuted to the maximum extent possible under the law."
+    IDS_SCRIPT_VERSION_TITLE        "Incompatible Script Version"
+    IDS_SCRIPT_VERSION              "The script is of an incompatible version.  This version of ArchiveEdit can only process scripts version %1!d!."
+END
+
+STRINGTABLE 
+BEGIN
+    ID_VIEW_TILES                   "Displays information about each item in the window using a tile.\nTiles"
+    ID_VIEW_ICONS                   "Displays items by using large icons.\nIcons"
+    ID_VIEW_REFRESH                 "Refresh the contents of the current window.\nRefresh"
+    ID_ARRANGE_NAME                 "Arrange items in the window by name.\nArrange by Name"
+    ID_ARRANGE_PACKED               "Arrange items in the window by compressed.\nArrange by Compressed"
+    ID_ARRANGE_TYPE                 "Arrange items in the window by type.\nArrange by Type"
+    ID_ARRANGE_SIZE                 "Arrange items in the window by uncompressed.\nArrange by Uncompressed"
+    ID_ARRANGE_RATIO                "Arrange items in the window by ratio.\nArrange by Ratio"
+    ID_ITEM_EXTRACT                 "Extract the selected items to disk.\nExtract To"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_ITEM_OPEN                    "Open the selection\nOpen"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_TREE_COLLAPSE                "Collapse the selected item\nCollapse"
+    ID_ITEM_DELETE                  "Delete the selection.\nDelete"
+    ID_ITEM_RENAME                  "Rename the selection.\nRename"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_ITEM_SELECT_ALL              "Select all items.\nSelect All"
+    ID_ITEM_PROPERTIES              "Displays the properties of the current selection.\nProperties"
+    ID_ITEM_NEW_FOLDER              "Insert a new folder at the current selection\nNew Folder"
+    ID_VIEW_UP                      "Goes up one level\nUp"
+    ID_VIEW_BACK                    "Goes to the previous folder.\nBack"
+    ID_VIEW_FORWARD                 "Goes to the next folder.\nNext"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_VIEW_CYCLE                   "Cycle through the views.\nView"
+    ID_REGISTER_FILES               "Associate ArchiveEdit with ArchiveEdit archive and script files\nRegister File Associations"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_APP_TITLE               "ArchiveEdit"
+    AFX_IDS_IDLEMESSAGE             " "
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_NEW                     "Create a new document\nNew"
+    ID_FILE_OPEN                    "Open an existing document\nOpen"
+    ID_FILE_CLOSE                   "Close the active document\nClose"
+    ID_FILE_SAVE                    "Save the active document\nSave"
+    ID_FILE_SAVE_AS                 "Save the active document with a new name\nSave As"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_MRU_FILE1               "Open this document"
+    ID_FILE_MRU_FILE2               "Open this document"
+    ID_FILE_MRU_FILE3               "Open this document"
+    ID_FILE_MRU_FILE4               "Open this document"
+    ID_FILE_MRU_FILE5               "Open this document"
+    ID_FILE_MRU_FILE6               "Open this document"
+    ID_FILE_MRU_FILE7               "Open this document"
+    ID_FILE_MRU_FILE8               "Open this document"
+    ID_FILE_MRU_FILE9               "Open this document"
+    ID_FILE_MRU_FILE10              "Open this document"
+    ID_FILE_MRU_FILE11              "Open this document"
+    ID_FILE_MRU_FILE12              "Open this document"
+    ID_FILE_MRU_FILE13              "Open this document"
+    ID_FILE_MRU_FILE14              "Open this document"
+    ID_FILE_MRU_FILE15              "Open this document"
+    ID_FILE_MRU_FILE16              "Open this document"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_EDIT_CLEAR                   "Erase the selection\nErase"
+    ID_EDIT_CLEAR_ALL               "Erase everything\nErase All"
+    ID_EDIT_COPY                    "Copy the selection and put it on the Clipboard\nCopy"
+    ID_EDIT_CUT                     "Cut the selection and put it on the Clipboard\nCut"
+    ID_EDIT_FIND                    "Find the specified text\nFind"
+    ID_EDIT_PASTE                   "Insert Clipboard contents\nPaste"
+    ID_EDIT_REPEAT                  "Repeat the last action\nRepeat"
+    ID_EDIT_REPLACE                 "Replace specific text with different text\nReplace"
+    ID_EDIT_SELECT_ALL              "Select the entire document\nSelect All"
+    ID_EDIT_UNDO                    "Undo the last action\nUndo"
+    ID_EDIT_REDO                    "Redo the previously undone action\nRedo"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_WINDOW_SPLIT                 "Split the active window into panes\nSplit"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_APP_ABOUT                    "Display program information, version number and copyright\nAbout"
+    ID_APP_EXIT                     "Quit the application; prompts to save documents\nExit"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_NEXT_PANE                    "Switch to the next window pane\nNext Pane"
+    ID_PREV_PANE                    "Switch back to the previous window pane\nPrevious Pane"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_INDICATOR_EXT                "EXT"
+    ID_INDICATOR_CAPS               "CAP"
+    ID_INDICATOR_NUM                "NUM"
+    ID_INDICATOR_SCRL               "SCRL"
+    ID_INDICATOR_OVR                "OVR"
+    ID_INDICATOR_REC                "REC"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_VIEW_TOOLBAR                 "Show or hide the toolbar\nToggle ToolBar"
+    ID_VIEW_STATUS_BAR              "Show or hide the status bar\nToggle StatusBar"
+    ID_VIEW_AUTOARRANGE             "Arrange icons on a grid."
+END
+
+STRINGTABLE 
+BEGIN
+    ID_VIEW_SMALLICON               "Display items by using small icons.\nSmall Icons"
+    ID_VIEW_LARGEICON               "Display items by using large icons.\nLarge Icons"
+    ID_VIEW_LIST                    "Displays items in a list.\nList"
+    ID_VIEW_DETAILS                 "Displays detailed information about each item in the window.\nDetails"
+    ID_VIEW_LINEUP                  "Arranges icons in a grid."
+    ID_VIEW_BYNAME                  "Sorts the icons alphabetically."
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCSIZE                  "Change the window size"
+    AFX_IDS_SCMOVE                  "Change the window position"
+    AFX_IDS_SCMINIMIZE              "Reduce the window to an icon"
+    AFX_IDS_SCMAXIMIZE              "Enlarge the window to full size"
+    AFX_IDS_SCNEXTWINDOW            "Switch to the next document window"
+    AFX_IDS_SCPREVWINDOW            "Switch to the previous document window"
+    AFX_IDS_SCCLOSE                 "Close the active window and prompts to save the documents"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCRESTORE               "Restore the window to normal size"
+    AFX_IDS_SCTASKLIST              "Activate Task List"
+END
+

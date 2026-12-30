@@ -1,0 +1,98 @@
+// Resource script of AssertWin32DLL, written from the resources of the exe of the FEAR SDK 1.08 (names ours).
+//
+#include "resource.h"
+#include "afxres.h"
+
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+IDD_ASSERT DIALOGEX 0, 0, 260, 215
+STYLE 0x80c808c8
+CAPTION "ASSERT"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Assert Message (F5)",IDC_ASSERT_MESSAGE,"Button",0x50010000,7,146,120,14
+    CONTROL         "Stack Trace (F6)",IDC_STACK_TRACE,"Button",0x50010000,133,146,120,14
+    CONTROL         "Continue (F1)",IDC_CONTINUE,"Button",0x50010000,7,194,58,14
+    CONTROL         "Debug (F2)",IDC_DEBUG,"Button",0x50010000,70,194,57,14
+    CONTROL         "Ignore (F3)",IDC_IGNORE,"Button",0x50010000,133,194,58,14
+    CONTROL         "Abort (F4)",IDC_ABORT,"Button",0x50010000,195,194,58,14
+    CONTROL         "An unexpected condition has occurred in the application.",IDC_STATIC,"Static",0x50020000,7,7,208,11
+    CONTROL         "",IDC_MESSAGE,"Edit",0x50b10884,7,20,246,119
+    CONTROL         "Debug:\tBrings up the debugger\nIgnore:\tWill ignore this breakpoint for the rest of the program's execution\nAbort:\tTerminates the program",IDC_STATIC,"Static",0x50020000,7,164,246,26
+END
+
+IDD_CRASH DIALOGEX 0, 0, 287, 337
+STYLE 0x80c00aca
+EXSTYLE 0x40008
+CAPTION "Dialog"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_COMMENT,"Edit",0x50a11044,8,168,271,46
+    CONTROL         "&Send Error Report",IDC_SEND,"Button",0x50010000,119,221,92,14
+    CONTROL         "&Don't Send",IDC_DONT_SEND,"Button",0x50010000,214,221,65,14
+    CONTROL         "&Advanced >",IDC_ADVANCED,"Button",0x50010000,8,221,72,14
+    CONTROL         "",IDC_DUMP_FLAGS,"SysListView32",0x50810807,8,243,271,65
+    CONTROL         "",IDC_BACKGROUND,"Static",0x50020000,0,0,287,38
+    CONTROL         "",IDC_APP_ICON,"Static",0x50000003,249,7,20,20
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,0,38,288,1
+    CONTROL         "%DESCRIPTION% has encountered a problem and needs to close.  We are sorry for the inconvenience.",IDC_CAPTION,"Static",0x50020000,8,5,234,30
+    CONTROL         "If you were in the middle of something, the information you were working on might be lost.",AFX_IDC_COLOR_LIGHTGRAY,"Static",0x50020000,8,47,264,18
+    CONTROL         "We have created an error report that you can send to us.  Please fill out a description of the problem.",AFX_IDC_COLOR_DARKGREEN,"Static",0x50020000,8,146,271,16
+    CONTROL         "",IDC_EXCEPTION,"RichEdit20A",0x50a10804,8,71,271,70
+    CONTROL         "",IDC_LINE,"Static",0x50000010,0,242,288,1
+    CONTROL         "De&bug",IDC_DEBUG_CRASH,"Button",0x50010000,8,316,72,14
+END
+
+IDD_PROGRESS DIALOGEX 0, 0, 287, 94
+STYLE 0x80c00aca
+EXSTYLE 0x40008
+CAPTION "Please Wait"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "&Close",IDC_SEND,"Button",0x58010000,230,74,50,14
+    CONTROL         "&Locate File",IDC_SHOW_DUMP,"Button",0x58010000,7,73,62,14
+    CONTROL         "",IDC_DUMP_PATH,"Edit",0x50010880,9,51,264,12
+    CONTROL         "Please Wait",IDC_CAPTION,"Static",0x50020000,8,5,234,30
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,0,38,288,1
+    CONTROL         "",IDC_APP_ICON,"Static",0x50000003,249,7,20,20
+    CONTROL         "",IDC_STATIC,"Button",0x50000007,7,40,273,27
+    CONTROL         "",IDC_BACKGROUND,"Static",0x50020000,0,0,287,38
+END
+
+1 VERSIONINFO
+ FILEVERSION 1,8,282,0
+ PRODUCTVERSION 1,8,282,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+        BLOCK "StringFileInfo"
+        BEGIN
+            BLOCK "040904e4"
+            BEGIN
+                VALUE "CompanyName", "Monolith Productions, Inc."
+                VALUE "FileDescription", "Monolith Assert DLL for Win32"
+                VALUE "FileVersion", "1.08.282.0"
+                VALUE "LegalCopyright", "Copyright © 2005 Monolith Productions, Inc."
+                VALUE "ProductName", "Monolith Assert DLL for Win32"
+                VALUE "ProductVersion", "1.08.282.0"
+                VALUE "Monolith Build Version", "0.0.282.0"
+                VALUE "Monolith Build String", "Build 282"
+            END
+        END
+        BLOCK "VarFileInfo"
+        BEGIN
+            VALUE "Translation", 0x409, 0x4e4
+        END
+END
+
+STRINGTABLE 
+BEGIN
+    103                             "%1!s! has encountered a problem and needs to close.  We are sorry for the inconvenience."
+END
+

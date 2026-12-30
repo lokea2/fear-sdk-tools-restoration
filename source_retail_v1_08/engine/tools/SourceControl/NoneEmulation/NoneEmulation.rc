@@ -1,0 +1,79 @@
+// NoneEmulation.rc
+#include <windows.h>
+#include "resource.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+// The registration of the COM class
+IDR_REGISTRY REGISTRY "NoneEmulation.rgs"
+
+// The type library that MIDL makes of MPFSNoneEmulation.idl
+1 TYPELIB "MPFSNoneEmulation.tlb"
+
+IDD_CHECKOUT DIALOGEX 0, 0, 289, 191
+STYLE 0x80c800c8
+CAPTION "Check Out"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+	CONTROL	"&Cancel", IDCANCEL, "Button", 0x50010000, 212, 170, 70, 14
+	CONTROL	"", IDC_FILES, "SysTreeView32", 0x50810103, 7, 17, 275, 111
+	CONTROL	"Make &Writable", IDC_CHECKOUT, "Button", 0x50010000, 138, 170, 70, 14
+	CONTROL	"", -1, "Static", 0x50000010, 8, 11, 274, 1
+	CONTROL	"Files", -1, "Static", 0x50020001, 11, 7, 17, 8
+	CONTROL	"WARNING:  Your files are not being stored on a remote database server.  The selected files will only be made writable.  Undo check out will not revert the file to the state it was prior to this check out.", -1, "Static", 0x50020000, 7, 133, 275, 27
+END
+
+IDD_CHECKIN DIALOGEX 0, 0, 289, 191
+STYLE 0x80c800c8
+CAPTION "Check In"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+	CONTROL	"&Cancel", IDCANCEL, "Button", 0x50010000, 212, 170, 70, 14
+	CONTROL	"", IDC_FILES, "SysTreeView32", 0x50810103, 7, 17, 275, 111
+	CONTROL	"Make &Read Only", IDC_CHECKIN, "Button", 0x50010000, 138, 170, 70, 14
+	CONTROL	"", -1, "Static", 0x50000010, 8, 11, 274, 1
+	CONTROL	"Files", -1, "Static", 0x50020001, 11, 7, 17, 8
+	CONTROL	"WARNING:  Your files are not being stored on a remote database server.  The selected files will only be made read only.  ", -1, "Static", 0x50020000, 7, 133, 275, 27
+END
+
+IDD_UNDO_CHECKOUT DIALOGEX 0, 0, 289, 191
+STYLE 0x80c800c8
+CAPTION "Undo Check Out"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+	CONTROL	"&Cancel", IDCANCEL, "Button", 0x50010000, 212, 170, 70, 14
+	CONTROL	"", IDC_FILES, "SysTreeView32", 0x50810103, 7, 17, 275, 111
+	CONTROL	"Make &Read Only", IDC_UNDO_CHECKOUT, "Button", 0x50010000, 138, 170, 70, 14
+	CONTROL	"", -1, "Static", 0x50000010, 8, 11, 274, 1
+	CONTROL	"Files", -1, "Static", 0x50020001, 11, 7, 17, 8
+	CONTROL	"WARNING:  Your files are not being stored on a remote database server.  The selected files will only be made read only.  The files will not be reverted to the state they were at prior to the check out operation.", -1, "Static", 0x50020000, 7, 133, 275, 27
+END
+
+1 VERSIONINFO
+ FILEVERSION 1,8,282,0
+ PRODUCTVERSION 1,8,282,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+	BLOCK "StringFileInfo"
+	BEGIN
+		BLOCK "040904e4"
+		BEGIN
+			VALUE "CompanyName", "Monolith Productions, Inc."
+			VALUE "FileDescription", "Source Control Module - None Emulation"
+			VALUE "FileVersion", "1.08.282.0"
+			VALUE "LegalCopyright", "Copyright © 2005 Monolith Productions, Inc."
+			VALUE "ProductName", "Source Control Module - None Emulation"
+			VALUE "ProductVersion", "1.08.282.0"
+			VALUE "Monolith Build Version", "0.0.282.0"
+			VALUE "Monolith Build String", "Build 282"
+		END
+	END
+	BLOCK "VarFileInfo"
+	BEGIN
+		VALUE "Translation", 0x409, 0x4e4
+	END
+END

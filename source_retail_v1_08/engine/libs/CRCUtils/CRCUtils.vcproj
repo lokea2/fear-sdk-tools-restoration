@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<VisualStudioProject
+	ProjectType="Visual C++"
+	Version="7.10"
+	Name="CRCUtils"
+	ProjectGUID="{00D4B75E-95D7-59FE-9836-A023B460713B}"
+	Keyword="MFCProj">
+	<Platforms>
+		<Platform
+			Name="Win32"/>
+	</Platforms>
+	<Configurations>
+		<Configuration
+			Name="Release|Win32"
+			OutputDirectory="..\..\..\built\$(ConfigurationName)"
+			IntermediateDirectory="$(OutDir)\$(ProjectName)"
+			ConfigurationType="4"
+			UseOfMFC="2"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="0">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="2"
+				InlineFunctionExpansion="2"
+				AdditionalIncludeDirectories=".;..\..\..\libs\platform;..\..\..\libs\platform\sys\win32;..\..\sdk\inc;..\..\..\libs\stdlith"
+				PreprocessorDefinitions="WIN32;NDEBUG;_FINAL;_WINDOWS;_AFXDLL;BDEFS_MFC;STDLITH_MFC;COM_STDMETHOD_CAN_THROW;ZLIB_WINAPI"
+				StringPooling="TRUE"
+				ExceptionHandling="FALSE"
+				RuntimeLibrary="2"
+				BufferSecurityCheck="FALSE"
+				EnableFunctionLevelLinking="TRUE"
+				ImproveFloatingPointConsistency="FALSE"
+				UsePrecompiledHeader="0"
+				AssemblerListingLocation="$(IntDir)/"
+				ObjectFile="$(IntDir)/"
+				ProgramDataBaseFileName="$(IntDir)/"
+				WarningLevel="3"
+				SuppressStartupBanner="TRUE"
+				CompileAs="0"/>
+			<Tool
+				Name="VCLibrarianTool"
+				OutputFile="$(OutDir)/CRCUtils.lib"/>
+		</Configuration>
+	</Configurations>
+	<References>
+	</References>
+	<Files>
+		<Filter
+			Name="Source Files"
+			Filter="">
+				<File
+					RelativePath="crc32utils.cpp">
+				</File>
+		</Filter>
+		<Filter
+			Name="Header Files"
+			Filter="">
+				<File
+					RelativePath="stdafx.h">
+				</File>
+		</Filter>
+	</Files>
+	<Globals>
+	</Globals>
+</VisualStudioProject>

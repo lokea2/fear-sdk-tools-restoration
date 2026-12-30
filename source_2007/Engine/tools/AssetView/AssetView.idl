@@ -1,0 +1,161 @@
+// AssetView.idl
+// The type library of AssetView.exe, the script interface of the filter dialog.
+// The names, numbers, GUIDs and help strings are the authors' own (from the type library in the resources of the exe);
+// the name of this file is ours. AssetView.tlb is the library as it is in the exe, AssetView.rc uses it.
+
+#include "olectl.h"
+
+[
+	uuid(59383315-C642-485E-B925-A4BE7B3FD0C7),
+	version(1.0)
+]
+library AssetView
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	[
+		uuid(9AF3C8D5-40C3-4C01-8BF2-208843232BF3),
+		helpstring("Platform indices")
+	]
+	enum ePlatformIndex
+	{
+		ePlatformIndex_Source = 0,
+		ePlatformIndex_PC = 1,
+		ePlatformIndex_Xenon = 2,
+		ePlatformIndex_Invalid = 3
+	};
+
+	[
+		uuid(D21411F3-024A-4FFA-81C4-DFA7FE64754B),
+		helpstring("Platform flags")
+	]
+	enum ePlatformFlag
+	{
+		ePlatformFlag_Source = 1,
+		ePlatformFlag_PC = 2,
+		ePlatformFlag_Xenon = 4,
+		ePlatformFlag_Invalid = 8
+	};
+
+	[
+		uuid(1C12B905-A0D9-452F-BBDF-5B9911D740DB)
+	]
+	dispinterface IAssetViewDoc
+	{
+	properties:
+	methods:
+		[id(1)] unsigned long GetResourceCount();
+		[id(2)] IDispatch* GetResource(unsigned long nResource);
+		[id(3)] unsigned long GetDependencyCount();
+		[id(4)] IDispatch* GetDependency(unsigned long nDependency);
+		[id(5)] unsigned long GetActivePlatform();
+		[id(6)] void SetActivePlatform(unsigned long nPlatform);
+		[id(7)] void Back();
+		[id(8)] void Forward();
+	};
+
+	[
+		uuid(478B43BD-3DB1-44F7-B371-72CDE4479038)
+	]
+	coclass CAssetViewDoc
+	{
+		[default] dispinterface IAssetViewDoc;
+	};
+
+	[
+		uuid(BF5D6E7D-3DC6-48CC-B450-AE696B7D1743)
+	]
+	dispinterface IAssetResource
+	{
+	properties:
+	methods:
+		[id(1)] BSTR GetName();
+		[id(2)] BSTR GetType();
+		[id(3)] BSTR GetShortName();
+		[id(4)] BSTR GetSourceFile();
+		[id(5)] unsigned long GetPropertyCount();
+		[id(6)] IDispatch* GetProperty(unsigned long nProperty);
+		[id(7)] unsigned long GetDependsOnCount();
+		[id(8)] IDispatch* GetDependsOn(unsigned long nDependency);
+		[id(9)] unsigned long GetUsedByCount();
+		[id(10)] IDispatch* GetUsedBy(unsigned long nDependency);
+		[id(11)] IDispatch* GetThisSize(unsigned long nPlatform);
+		[id(12)] IDispatch* GetAllSize(unsigned long nPlatform);
+		[id(13)] VARIANT_BOOL ExistsAsResource();
+		[id(14)] VARIANT_BOOL DependsOn(BSTR szObject, VARIANT_BOOL bWholeWord, VARIANT_BOOL bCaseSensitive, VARIANT_BOOL bRecursive);
+		[id(15)] VARIANT_BOOL UsedBy(BSTR szObject, VARIANT_BOOL bWholeWord, VARIANT_BOOL bCaseSensitive, VARIANT_BOOL bRecursive);
+	};
+
+	[
+		uuid(531C40F6-7E17-4A99-9AFC-EBA5283CC606)
+	]
+	coclass CAssetResource
+	{
+		[default] dispinterface IAssetResource;
+	};
+
+	[
+		uuid(E1891845-4E5C-42DB-8B1B-15C74AB05B3D)
+	]
+	dispinterface IAssetDependency
+	{
+	properties:
+	methods:
+		[id(1)] BSTR GetType();
+		[id(2)] unsigned long GetPlatformFlags();
+		[id(3)] unsigned long GetUseCount();
+		[id(4)] unsigned long GetResourceFromCount();
+		[id(5)] IDispatch* GetResourceFrom(unsigned long nResource);
+		[id(6)] unsigned long GetResourceToCount();
+		[id(7)] IDispatch* GetResourceTo(unsigned long nResource);
+	};
+
+	[
+		uuid(EDC5367C-6C18-4F7D-8CD7-6F42B0CF0E79)
+	]
+	coclass CAssetDependency
+	{
+		[default] dispinterface IAssetDependency;
+	};
+
+	[
+		uuid(7CD95573-512A-4CBC-9695-88EB2EDCB863)
+	]
+	dispinterface IAssetProperty
+	{
+	properties:
+	methods:
+		[id(1)] BSTR GetName();
+		[id(2)] BSTR GetType();
+		[id(3)] BSTR GetValue();
+		[id(4)] unsigned long GetPlatformFlags();
+	};
+
+	[
+		uuid(CC878B46-D7EA-4B45-A03E-E4126BA1CA8F)
+	]
+	coclass CAssetProperty
+	{
+		[default] dispinterface IAssetProperty;
+	};
+
+	[
+		uuid(66A794C4-F0DE-4085-90C4-A7E1E3119AEE)
+	]
+	dispinterface IAssetSize
+	{
+	properties:
+	methods:
+		[id(1)] unsigned long GetSizeLow();
+		[id(2)] unsigned long GetSizeHigh();
+	};
+
+	[
+		uuid(38CEF327-BB1D-4E29-AEC7-4C431B4C4990)
+	]
+	coclass CAssetSize
+	{
+		[default] dispinterface IAssetSize;
+	};
+};

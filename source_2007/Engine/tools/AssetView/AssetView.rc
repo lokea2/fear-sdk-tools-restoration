@@ -1,0 +1,535 @@
+// Resource script of AssetView, written from the resources of the exe of 2007. The names of the numbers are ours.
+//
+// The resources that have only a number belong to AssetMove, a part that this build of AssetView does not have: the
+// program does not use them, but they are in the exe. (The menu command "Launch AssetMove" does nothing here.)
+//
+#include "resource.h"
+#include "afxres.h"
+
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+1 TYPELIB "AssetView.tlb"
+
+IDR_MAINFRAME ACCELERATORS
+BEGIN
+    "C", ID_EDIT_COPY, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_EDIT_COPY, VIRTKEY, CONTROL, NOINVERT
+    "X", ID_EDIT_CUT, VIRTKEY, CONTROL, NOINVERT
+    VK_DELETE, ID_EDIT_CUT, VIRTKEY, SHIFT, NOINVERT
+    "V", ID_EDIT_PASTE, VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT, ID_EDIT_PASTE, VIRTKEY, SHIFT, NOINVERT
+    "Z", ID_EDIT_UNDO, VIRTKEY, CONTROL, NOINVERT
+    VK_BACK, ID_EDIT_UNDO, VIRTKEY, ALT, NOINVERT
+    "O", ID_FILE_OPEN, VIRTKEY, CONTROL, NOINVERT
+    VK_F6, ID_NEXT_PANE, VIRTKEY, NOINVERT
+    VK_F6, ID_PREV_PANE, VIRTKEY, SHIFT, NOINVERT
+    "F", ID_FILTER, VIRTKEY, CONTROL, NOINVERT
+    VK_F3, ID_FILTER, VIRTKEY, NOINVERT
+    "G", ID_FILTER_BY_FILE, VIRTKEY, CONTROL, NOINVERT
+    VK_LEFT, ID_GO_BACK, VIRTKEY, ALT, NOINVERT
+    VK_RIGHT, ID_GO_FORWARD, VIRTKEY, ALT, NOINVERT
+END
+
+IDR_MAINFRAME            BITMAP                  "res\\idr_mainframe.bmp"
+
+165                      BITMAP                  "res\\bitmap165.bmp"
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 285, 177
+STYLE 0x80c800c8
+CAPTION "About ArchiveEdit"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    CONTROL         "[Title]",IDC_ABOUT_PRODUCTNAME,"Static",0x50020080,53,10,225,8
+    CONTROL         "[Copyright]",IDC_ABOUT_COPYRIGHT,"Static",0x50020000,53,77,225,8
+    CONTROL         "OK",1,"Button",0x50030001,228,155,50,16
+    CONTROL         "",IDC_STATIC,"Static",0x50000010,7,148,271,1
+    CONTROL         "[Version]",IDC_ABOUT_VERSION,"Static",0x50020000,53,22,225,8
+    CONTROL         "[Info]",IDC_ABOUT_EDITION,"Static",0x50020000,53,34,225,8
+    CONTROL         IDR_MAINFRAME,IDC_STATIC,"Static",0x50000003,18,13,21,20, 0x20
+    CONTROL         "[Warning]",IDC_ABOUTWARN,"Static",0x50020000,53,95,225,50
+END
+
+IDD_ASSETTREEVIEW DIALOGEX 0, 0, 320, 200
+STYLE 0x44000040
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_DISKTREE,"SysTreeView32",0x50810827,7,7,76,57
+    CONTROL         "",IDC_RESOURCES,"SysListView32",0x5081084d,177,7,79,56
+    CONTROL         "",IDC_TYPETREE,"SysTreeView32",0x50810827,92,7,76,57
+END
+
+IDD_ASSETLISTVIEW DIALOGEX 0, 0, 320, 200
+STYLE 0x44000040
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_TREE_TO,"SysTreeView32",0x50810827,84,7,72,59
+    CONTROL         "",IDC_TREE_FROM,"SysTreeView32",0x50810827,7,7,72,59
+    CONTROL         "",IDC_LIST_FROM,"SysListView32",0x5081084d,7,70,72,50
+    CONTROL         "",IDC_LIST_TO,"SysListView32",0x5081084d,84,70,72,50
+    CONTROL         "",IDC_PROPERTIES,"SysListView32",0x50810809,241,7,72,49
+    CONTROL         "",IDC_SIZES,"SysListView32",0x50810809,241,61,72,49
+END
+
+106 DIALOG 0, 0, 186, 95
+STYLE 0x80c800c0
+CAPTION "Dialog"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,129,7,50,16
+    CONTROL         "Cancel",2,"Button",0x50010000,129,26,50,16
+END
+
+IDD_PROGRESS DIALOGEX 0, 0, 233, 57
+STYLE 0x80c800c8
+EXSTYLE 0x80
+CAPTION "Dialog"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Cancel",2,"Button",0x50010000,91,36,50,14
+    CONTROL         "",IDC_PROGRESS,"msctls_progress32",0x50800000,7,20,219,11
+    CONTROL         "",IDC_STATUS,"Edit",0x50000880,7,7,219,10, 0x20
+END
+
+136 DIALOGEX 0, 0, 237, 90
+STYLE 0x80c800c8
+EXSTYLE 0x80
+CAPTION "Dialog"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Cancel",2,"Button",0x50010000,93,69,50,14
+    CONTROL         "",1004,"msctls_progress32",0x50800000,7,20,223,11
+    CONTROL         "",IDC_STATUS,"Edit",0x50000880,7,7,223,10, 0x20
+    CONTROL         "",1002,"msctls_progress32",0x50800000,7,51,223,11
+    CONTROL         "",1003,"Edit",0x50000880,7,37,223,10, 0x20
+END
+
+IDD_FILTER DIALOGEX 0, 0, 401, 182
+STYLE 0x80cf0048
+CAPTION "Filter"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_FILTER_TREE,"SysTreeView32",0x50810027,7,7,91,71
+    CONTROL         "",IDC_SCRIPT,"Edit",0x50b110c4,107,7,94,70
+    CONTROL         "&Filter",IDC_FILTER_RUN,"Button",0x50010000,7,119,50,14
+    CONTROL         "&Filter",IDC_SCRIPT_RUN,"Button",0x50010000,95,119,50,14
+    CONTROL         "&Load",IDC_SCRIPT_LOAD,"Button",0x50010000,95,144,50,14
+    CONTROL         "",IDC_SCRIPT_LANGUAGE,"ComboBox",0x50210042,109,86,91,87
+    CONTROL         "",IDC_VALUE_COMBO,"ComboBox",0x40210043 | NOT WS_VISIBLE,7,102,95,150
+    CONTROL         "",IDC_VALUE_EDIT,"Edit",0x58810080,7,84,95,12
+    CONTROL         "&Reset",IDC_FILTER_RESET,"Button",0x50010000,7,144,50,14
+    CONTROL         "&Advanced",IDC_SCRIPT_CREATE,"Button",0x50010000,7,161,50,14
+    CONTROL         "&Save",IDC_SCRIPT_SAVE,"Button",0x50010000,95,161,50,14
+END
+
+IDD_MISSINGDEPENDENCY DIALOGEX 0, 0, 387, 180
+STYLE 0x80c800c8
+CAPTION "Missing Dependencies"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,168,159,50,14
+    CONTROL         "",IDC_FILES,"Edit",0x50b108c4,7,22,373,130
+    CONTROL         "The following files are missing dependency information.",IDC_STATIC,"Static",0x50020000,7,7,373,12
+END
+
+147 DIALOGEX 0, 0, 308, 234
+STYLE 0x80080048
+EXSTYLE 0x10
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1300,"XTPReport",0x50010000,7,7,294,220, 0x20000
+END
+
+150 DIALOGEX 0, 0, 295, 167
+STYLE 0x80080048
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",1300,"XTPReport",0x50010000,7,7,281,153, 0x20000
+END
+
+154 DIALOGEX 0, 0, 208, 105
+STYLE 0x80c800c8
+CAPTION "Settings"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,139,68,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,21,68,50,14
+    CONTROL         "Auto-hide dockable windows",1026,"Button",0x50010003,21,17,107,10
+    CONTROL         "Show full path in tree",1027,"Button",0x50010003,21,33,84,10
+    CONTROL         "Display filtered items below resource root",1028,"Button",0x50010003,21,49,148,10
+END
+
+155 DIALOGEX 0, 0, 181, 74
+STYLE 0x80c800c8
+CAPTION "Warning"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,107,49,50,14
+    CONTROL         "Cancel",2,"Button",0x50010000,24,49,50,14
+    CONTROL         "You are about to alter these files.",IDC_STATIC,"Static",0x50020000,9,9,109,11
+    CONTROL         "File Count: ",IDC_STATIC,"Static",0x50020000,135,9,38,11
+    CONTROL         "",1030,"Edit",0x50810080,135,23,31,14
+    CONTROL         "Do you want to proceed?",IDC_STATIC,"Static",0x50020000,9,25,82,11
+END
+
+156 DIALOGEX 0, 0, 181, 121
+STYLE 0x80c800c8
+CAPTION "File Conflict"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "Depot File",IDC_STATIC,"Static",0x50020000,16,9,33,8
+    CONTROL         "",1030,"Edit",0x50810880,21,21,140,12
+    CONTROL         "Src File Attempting Replace",IDC_STATIC,"Static",0x50020000,16,38,88,8
+    CONTROL         "",1031,"Edit",0x50810880,21,49,140,12
+    CONTROL         "Overwrite",1032,"Button",0x50020009,22,70,48,10
+    CONTROL         "Skip",1039,"Button",0x50000009,83,71,29,10
+    CONTROL         "OK",1,"Button",0x50010001,22,92,50,14
+END
+
+157 DIALOGEX 0, 0, 376, 166
+STYLE 0x80c800c8
+CAPTION "AssetMove"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "OK",1,"Button",0x50010001,162,130,50,14
+    CONTROL         "The following files that you are attempting to modify are either currently checked out by someone else or are already on a local changelist ",IDC_STATIC,"Static",0x50020000,15,20,343,21
+    CONTROL         "",1036,"Edit",0x50b108c4,16,60,343,52
+END
+
+1 24 "res\\AssetView.manifest"
+
+IDR_MAINFRAME MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Open...\tCtrl+O", ID_FILE_OPEN
+        MENUITEM SEPARATOR
+        MENUITEM "Recent File", ID_FILE_MRU_FILE1, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", ID_APP_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Undo\tCtrl+Z", ID_EDIT_UNDO
+        MENUITEM SEPARATOR
+        MENUITEM "Cu&t\tCtrl+X", ID_EDIT_CUT
+        MENUITEM "&Copy\tCtrl+C", ID_EDIT_COPY
+        MENUITEM "&Paste\tCtrl+V", ID_EDIT_PASTE
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Toolbar", ID_VIEW_STANDARD_TOOLBAR
+        MENUITEM "&Status Bar", ID_VIEW_STATUS_BAR
+    END
+    POPUP "&Tools"
+    BEGIN
+        MENUITEM "&Filter...", ID_FILTER
+        MENUITEM "Run Filter Script", ID_FILTER_BY_FILE
+        MENUITEM "Reset Filter", ID_FILTER_CLEAR
+        MENUITEM SEPARATOR
+        MENUITEM "Save Results...", ID_EXPORT_RESULTS
+        MENUITEM SEPARATOR
+        MENUITEM "&Move Results to Folder...", ID_MOVE_RESULTS
+        MENUITEM "Launch AssetMove", ID_NULL_COMMAND
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About AssetView...", ID_APP_ABOUT
+    END
+END
+
+IDR_WALKTREE MENU
+BEGIN
+    POPUP "[Popup]"
+    BEGIN
+        MENUITEM "&Synchronize", ID_SELECT_RESOURCE
+        MENUITEM SEPARATOR
+        MENUITEM "&Open", ID_TREE_OPEN
+        MENUITEM "&Find On Disk", ID_TREE_FINDONDISK
+    END
+END
+
+IDR_LIST MENU
+BEGIN
+    POPUP "[Popup]"
+    BEGIN
+        MENUITEM "&Synchronize", ID_LIST_SYNCHRONIZE
+        MENUITEM SEPARATOR
+        MENUITEM "&Open", ID_LIST_OPEN
+        MENUITEM "&Find On Disk", ID_LIST_FINDONDISK
+        MENUITEM SEPARATOR
+        MENUITEM "E&xport...", ID_LIST_EXPORT
+    END
+END
+
+IDR_TREE_RESOURCE MENU
+BEGIN
+    POPUP "[Popup]"
+    BEGIN
+        MENUITEM "&Open", ID_TREE_OPEN
+        MENUITEM "&Find On Disk", ID_TREE_FINDONDISK
+    END
+END
+
+IDR_TREE_FOLDER MENU
+BEGIN
+    POPUP "[Popup]"
+    BEGIN
+        MENUITEM "&Find On Disk", ID_TREE_FINDONDISK
+    END
+END
+
+4 MENU
+BEGIN
+    POPUP "Tools"
+    BEGIN
+        MENUITEM "Execute", 32802
+        MENUITEM "Clear Operations", 32805
+        MENUITEM "Select New Flat Folder Destination", 32806
+        MENUITEM "Select New Root Folder Destination", 32807
+    END
+    POPUP "Settings"
+    BEGIN
+        MENUITEM "Options", 32803
+    END
+    POPUP "Help"
+    BEGIN
+        MENUITEM "About", 32804
+    END
+END
+
+IDR_MAINFRAME TOOLBAR  16, 16
+BEGIN
+    BUTTON      ID_FILE_OPEN
+    SEPARATOR
+    BUTTON      ID_EDIT_CUT
+    BUTTON      ID_EDIT_COPY
+    BUTTON      ID_EDIT_PASTE
+END
+
+165 TOOLBAR  16, 15
+BEGIN
+    BUTTON      32801
+END
+
+1 VERSIONINFO
+ FILEVERSION 1,9,654,0
+ PRODUCTVERSION 1,9,654,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+        BLOCK "StringFileInfo"
+        BEGIN
+            BLOCK "040904e4"
+            BEGIN
+                VALUE "Comment", "F.E.A.R. XP2 by TimeGate Studios, Inc."
+                VALUE "CompanyName", "Monolith Productions, Inc."
+                VALUE "FileDescription", "AssetView - Asset Viewer"
+                VALUE "FileVersion", "1.9.654.0"
+                VALUE "LegalCopyright", "Copyright © 2005-2007 Monolith Productions, Inc."
+                VALUE "ProductName", "AssetView - Asset Viewer"
+                VALUE "ProductVersion", "1.9.654.0"
+                VALUE "Monolith Build Version", "1.0.654.0"
+                VALUE "Monolith Build String", "Build 654"
+            END
+        END
+        BLOCK "VarFileInfo"
+        BEGIN
+            VALUE "Translation", 0x409, 0x4e4
+        END
+END
+
+IDR_MAINFRAME            ICON                    "res\\idr_mainframe.ico"
+
+IDI_RECORD               ICON                    "res\\idi_record.ico"
+
+IDI_ANIMATION            ICON                    "res\\idi_animation.ico"
+
+IDI_FX                   ICON                    "res\\idi_fx.ico"
+
+IDI_STRINGID             ICON                    "res\\idi_stringid.ico"
+
+140                      ICON                    "res\\icon140.ico"
+
+IDI_FILTER_CATEGORY      ICON                    "res\\idi_filter_category.ico"
+
+IDI_FILTER_VALUE         ICON                    "res\\idi_filter_value.ico"
+
+148                      ICON                    "res\\icon148.ico"
+
+149                      ICON                    "res\\icon149.ico"
+
+160                      ICON                    "res\\icon160.ico"
+
+7000                     CURSOR                  "res\\cursor7000.cur"
+
+7001                     CURSOR                  "res\\cursor7001.cur"
+
+STRINGTABLE 
+BEGIN
+    IDR_MAINFRAME                   "AssetView\n\nAssetView\n\n\nAssetView.Document\nAssetView.Document"
+    IDP_OLE_INIT_FAILED             "OLE initialization failed.  Make sure that the OLE libraries are the correct version."
+    ID_INDICATOR_CURRENT            "Current: 0"
+    ID_INDICATOR_TOTAL              "Total: 0"
+    136                             "AssetMove"
+    137                             "Assets to Move"
+    138                             "Assets to Update"
+    139                             "AssetMove Failure"
+    140                             "Load a project in AssetView before invoking AssetMove"
+    141                             "AssetMove"
+    142                             "The specified file does not exist!  "
+    143                             "AssetMove"
+END
+
+STRINGTABLE 
+BEGIN
+    144                             "The file already exists in the list"
+    145                             "AssetMove"
+    146                             "There is already a file by the name on the server"
+    147                             "AssetMove"
+    148                             "The file cannot be renamed to have a different extension"
+    149                             "AssetMove"
+    150                             "There is already a file by this name on your drive.  It does not exist on the server."
+    151                             "AssetMove"
+    152                             "Please drop files below root project directory"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_ABOUT_VERSION               "Version: %s - %s"
+    IDS_ABOUTWARN                   "Warning: This computer program is protected by copyright law and international treaties. Unauthorized reproduction or distribution of this program, or any portion of it, may result in severe civil and criminal penalties, and will be prosecuted to the maximum extent possible under the law."
+END
+
+STRINGTABLE 
+BEGIN
+    ID_VIEW_STANDARD_TOOLBAR        "Show or hide the standard toolbar\nToggle Standard ToolBar"
+    ID_ASSETS_SAVE                  "Save the active document\nSave"
+    ID_ASSETS_SAVE_AS               "Save the active document with a new name\nSave As"
+    ID_FILTER                       "Filter out the reference objects.\nFilter"
+    ID_FILTER_CLEAR                 "Resets the current filter\nReset Filter"
+    ID_EXPORT_RESULTS               "Save the filter results as a CSV file\nSave Results"
+    ID_SELECT_RESOURCE              "Synchronizes the resource tree to this resource\nSynchronize"
+    ID_TREE_FINDONDISK              "Locate this file on disk\nFind On Disk"
+    ID_LIST_FINDONDISK              "Locate this file on disk\nFind On Disk"
+    ID_LIST_SYNCHRONIZE             "Synchronizes the resource tree to this resource\nSynchronize"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_LIST_OPEN                    "Opens the file in its associated viewer\nOpen"
+    ID_TREE_OPEN                    "Opens the file in its associated viewer\nOpen"
+    ID_FILTER_BY_FILE               "Run a script to filter out the reference objects.\nRun Filter Script"
+    ID_LIST_EXPORT                  "Export to the list to a CSV file\nExport"
+    ID_MOVE_RESULTS                 "Moves the results of a filter to a folder on disk\nMove Results to Folder"
+END
+
+STRINGTABLE 
+BEGIN
+    32801                           "Execute Asset Move"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_APP_TITLE               "AssetView"
+    AFX_IDS_IDLEMESSAGE             "Ready"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_NEW                     "Create a new document\nNew"
+    ID_FILE_OPEN                    "Open an existing document\nOpen"
+    ID_FILE_CLOSE                   "Close the active document\nClose"
+    ID_FILE_SAVE                    "Save the active document\nSave"
+    ID_FILE_SAVE_AS                 "Save the active document with a new name\nSave As"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_MRU_FILE1               "Open this document"
+    ID_FILE_MRU_FILE2               "Open this document"
+    ID_FILE_MRU_FILE3               "Open this document"
+    ID_FILE_MRU_FILE4               "Open this document"
+    ID_FILE_MRU_FILE5               "Open this document"
+    ID_FILE_MRU_FILE6               "Open this document"
+    ID_FILE_MRU_FILE7               "Open this document"
+    ID_FILE_MRU_FILE8               "Open this document"
+    ID_FILE_MRU_FILE9               "Open this document"
+    ID_FILE_MRU_FILE10              "Open this document"
+    ID_FILE_MRU_FILE11              "Open this document"
+    ID_FILE_MRU_FILE12              "Open this document"
+    ID_FILE_MRU_FILE13              "Open this document"
+    ID_FILE_MRU_FILE14              "Open this document"
+    ID_FILE_MRU_FILE15              "Open this document"
+    ID_FILE_MRU_FILE16              "Open this document"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_EDIT_CLEAR                   "Erase the selection\nErase"
+    ID_EDIT_CLEAR_ALL               "Erase everything\nErase All"
+    ID_EDIT_COPY                    "Copy the selection and put it on the Clipboard\nCopy"
+    ID_EDIT_CUT                     "Cut the selection and put it on the Clipboard\nCut"
+    ID_EDIT_FIND                    "Find the specified text\nFind"
+    ID_EDIT_PASTE                   "Insert Clipboard contents\nPaste"
+    ID_EDIT_REPEAT                  "Repeat the last action\nRepeat"
+    ID_EDIT_REPLACE                 "Replace specific text with different text\nReplace"
+    ID_EDIT_SELECT_ALL              "Select the entire document\nSelect All"
+    ID_EDIT_UNDO                    "Undo the last action\nUndo"
+    ID_EDIT_REDO                    "Redo the previously undone action\nRedo"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_WINDOW_SPLIT                 "Split the active window into panes\nSplit"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_APP_ABOUT                    "Display program information, version number and copyright\nAbout"
+    ID_APP_EXIT                     "Quit the application; prompts to save documents\nExit"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_NEXT_PANE                    "Switch to the next window pane\nNext Pane"
+    ID_PREV_PANE                    "Switch back to the previous window pane\nPrevious Pane"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_INDICATOR_EXT                "EXT"
+    ID_INDICATOR_CAPS               "CAP"
+    ID_INDICATOR_NUM                "NUM"
+    ID_INDICATOR_SCRL               "SCRL"
+    ID_INDICATOR_OVR                "OVR"
+    ID_INDICATOR_REC                "REC"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_VIEW_TOOLBAR                 "Show or hide the toolbar\nToggle ToolBar"
+    ID_VIEW_STATUS_BAR              "Show or hide the status bar\nToggle StatusBar"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCSIZE                  "Change the window size"
+    AFX_IDS_SCMOVE                  "Change the window position"
+    AFX_IDS_SCMINIMIZE              "Reduce the window to an icon"
+    AFX_IDS_SCMAXIMIZE              "Enlarge the window to full size"
+    AFX_IDS_SCNEXTWINDOW            "Switch to the next document window"
+    AFX_IDS_SCPREVWINDOW            "Switch to the previous document window"
+    AFX_IDS_SCCLOSE                 "Close the active window and prompts to save the documents"
+END
+
+STRINGTABLE 
+BEGIN
+    AFX_IDS_SCRESTORE               "Restore the window to normal size"
+    AFX_IDS_SCTASKLIST              "Activate Task List"
+END
+

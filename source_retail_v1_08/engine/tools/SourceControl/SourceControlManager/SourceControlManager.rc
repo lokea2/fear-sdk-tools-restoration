@@ -1,0 +1,40 @@
+// SourceControlManager.rc
+#include <windows.h>
+#include "resource.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+// The registration of the COM class
+IDR_REGISTRY REGISTRY "SourceControlManager.rgs"
+
+// The type library that MIDL makes of MPFSourceControl.idl
+1 TYPELIB "MPFSourceControl.tlb"
+
+1 VERSIONINFO
+ FILEVERSION 1,8,282,0
+ PRODUCTVERSION 1,8,282,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+	BLOCK "StringFileInfo"
+	BEGIN
+		BLOCK "040904e4"
+		BEGIN
+			VALUE "CompanyName", "Monolith Productions, Inc."
+			VALUE "FileDescription", "Source Control Manager"
+			VALUE "FileVersion", "1.08.282.0"
+			VALUE "LegalCopyright", "Copyright © 2005 Monolith Productions, Inc."
+			VALUE "ProductName", "Source Control Manager"
+			VALUE "ProductVersion", "1.08.282.0"
+			VALUE "Monolith Build Version", "0.0.282.0"
+			VALUE "Monolith Build String", "Build 282"
+		END
+	END
+	BLOCK "VarFileInfo"
+	BEGIN
+		VALUE "Translation", 0x409, 0x4e4
+	END
+END

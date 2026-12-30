@@ -1,0 +1,19 @@
+#!/bin/bash
+# cc.sh SRC.cpp [OUTDIR] [extra cl flags]: compile one ModelPacker source with VC++ 2003 (13.10.3077).
+# Flags from the Jupiter Model_Packer.vcproj (WIN32 NDEBUG _CONSOLE WINVER=0x500 BDEFS_WINDOWS_H LTA2LTB_D3D _AFXDLL),
+# release /O2 /GX /MD, PCH only for ltaModel/manifold/model_save (see below); /Op- and /GS are guesses taken from the sister packers (change with extra flags / FL=).
+R=/run/media/ihor/D2F6A69312345677/claude-decomp-runs; V=$R/vc71; D=$R/modelpacker
+f=$(realpath "$1"); O=$(realpath -m "${2:-$D/obj}"); shift; [ $# -gt 0 ] && shift; mkdir -p "$O"
+wz(){ echo "Z:$(echo "$1" | sed 's#/#\\#g')"; }
+export WINEPREFIX=$V/prefix WINEDEBUG=-all
+J=/run/media/ihor/D2F6A69312345677/LithTechSC/Jupiter_Ent/Jupiter_Ent; S=/home/ihor/fear-work/fearsdk/Source/engine/sdk/inc
+INC="$(wz $V/vc71/include);$(wz $V/atlmfc71/include);$(wz $V/mfc71inc/api);$(wz $D/src);$(wz $V/decals/shared/engine);$(wz $V/decals/compat);$(wz $V/decals/sdkinc2);$(wz $V/decals/stdlith);$(wz $J/Libs/stdlith/sys/win);$(wz $V/decals/preproc);$(wz $J/Engine/libs/ltamgr);$(wz $V/decals/shared/packer);$(wz $S)"
+FL="${FL:-/O2 /GX /MD /Op- /GS /DWIN32 /DNDEBUG /D_CONSOLE /DWINVER=0x500 /DBDEFS_WINDOWS_H /DLTA2LTB_D3D /D_AFXDLL}"
+# These sources were built with a precompiled header in retail (inline std::string members such as c_str()
+# then become msvcp71 import calls): create the PCH through the file's first #include, then use it.
+PCH=""; case "$(basename $f .cpp)" in ltaModel|manifold|lta2ltb_d3d)
+  H=$(grep -m1 -oE '^#include "[^"]+"' "$f" | cut -d'"' -f2); P="$O/pch-$(basename $f .cpp).pch"
+  ( cd "$(dirname $f)"; env -u DISPLAY -u WAYLAND_DISPLAY INCLUDE="$INC" WINEPATH="$(wz $V/vc71/bin)" wine cl.exe /nologo /c $FL "$@" /Yc"$H" /Fp"$(wz $P)" /Fo"$(wz $O/fear2-$(basename $f .cpp).obj)" "$(basename $f)" >/dev/null 2>&1 )
+  PCH="/Yu$H /Fp$(wz $P)";;
+esac
+cd "$(dirname $f)"; env -u DISPLAY -u WAYLAND_DISPLAY INCLUDE="$INC" WINEPATH="$(wz $V/vc71/bin)" wine cl.exe /nologo /c $FL $PCH "$@" /Fo"$(wz $O/fear2-$(basename $f .cpp).obj)" "$(basename $f)" 2>&1 | grep -v "^$(basename $f)$" | head -${ERRS:-15}

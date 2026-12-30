@@ -1,0 +1,17 @@
+/nologo
+/OUT:Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr.lib
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltabitfile.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltacompressedfile.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltaconverter.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltafile.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltafilebuffer.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltaloadonlyalloc.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltanode.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltanodebuilder.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltanodeiterator.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltanodewriter.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltanodreader.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltareader.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltautil.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\ltawriter.obj
+Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\ltamgr\lzsswindow.obj

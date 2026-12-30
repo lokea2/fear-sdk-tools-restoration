@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<VisualStudioProject
+	ProjectType="Visual C++"
+	Version="7.10"
+	Name="VertexFormatMgr"
+	ProjectGUID="{76EA7DFA-B6D1-5EDC-8FAC-66C9A7B26473}">
+	<Platforms>
+		<Platform
+			Name="Win32"/>
+	</Platforms>
+	<Configurations>
+		<Configuration
+			Name="Release|Win32"
+			OutputDirectory="..\..\..\built\$(ConfigurationName)"
+			IntermediateDirectory="$(OutDir)\$(ProjectName)"
+			ConfigurationType="4"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="0">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="2"
+				InlineFunctionExpansion="1"
+				AdditionalIncludeDirectories="..\..\tools\PreProcessor;..\..\tools\PreProcessor\Packer_PC;..\..\tools\PreProcessor\Packer_PC\NvTriStrip;..\..\tools\PreProcessor\Win;..\..\tools\shared\engine;..\..\tools\shared\world;..\..\tools\shared\packer;..\..\tools\shared\sectorvis;..\..\tools\shared\streaming;..\..\tools\DEdit\draw;..\ltamgr;..\MaterialMgr;.;..\..\..\libs\MFCStub;..\..\..\libs\stdlith;..\..\sdk\inc;..\..\..\libs\platform;..\..\tools\DEdit\Lightmap;..\..\..\libs\havok"
+				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;BDEFS_WINDOWS_H;WINVER=0x0501;_WIN32_WINNT=0x0502"
+				StringPooling="TRUE"
+				ExceptionHandling="TRUE"
+				RuntimeLibrary="2"
+				BufferSecurityCheck="FALSE"
+				EnableFunctionLevelLinking="TRUE"
+				ImproveFloatingPointConsistency="FALSE"
+				UsePrecompiledHeader="0"
+				AssemblerListingLocation="$(IntDir)/"
+				ObjectFile="$(IntDir)/"
+				ProgramDataBaseFileName="$(IntDir)/"
+				WarningLevel="3"
+				SuppressStartupBanner="TRUE"
+				CompileAs="0"/>
+			<Tool
+				Name="VCLibrarianTool"
+				OutputFile="$(OutDir)/VertexFormatMgr.lib"/>
+		</Configuration>
+	</Configurations>
+	<References>
+	</References>
+	<Files>
+		<Filter
+			Name="Source Files"
+			Filter="">
+				<File
+					RelativePath="VertexFormatMgr.cpp">
+				</File>
+		</Filter>
+		<Filter
+			Name="Header Files"
+			Filter="">
+				<File
+					RelativePath="VertexFormatMgr.h">
+				</File>
+		</Filter>
+	</Files>
+	<Globals>
+	</Globals>
+</VisualStudioProject>
