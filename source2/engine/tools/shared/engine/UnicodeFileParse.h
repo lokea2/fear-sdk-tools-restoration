@@ -83,6 +83,10 @@ private:
 	{
 		bool operator==(const wchar_t* wszName) const	{ return LTStrIEquals(m_wszName, wszName); }
 
+		// Our names: getters, as in the parser of 1.08
+		const wchar_t*	GetName() const		{ return m_wszName; }
+		const wchar_t*	GetValue() const	{ return m_wszValue; }
+
 		const wchar_t*	m_wszName;
 		const wchar_t*	m_wszValue;
 	};
@@ -100,7 +104,7 @@ private:
 			TKeyList::const_iterator itKey = std::find(m_Keys.begin(), m_Keys.end(), wszName);
 			if(itKey == m_Keys.end())
 				return false;
-			sValue = itKey->m_wszValue;
+			sValue = itKey->GetValue();
 			return true;
 		}
 

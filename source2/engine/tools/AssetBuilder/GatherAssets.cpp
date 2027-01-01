@@ -61,15 +61,16 @@ static bool AddAsset(const CProjectDirInfo& ProjectDir, const char* pszFilename,
 
 	bool bIgnore = (IsInList(pszFilename + nExtension, pszExtensions) == false);
 	char szPlatform[128];
-	uint32 nPos = 0;
 	if(!bIgnore)
 	{
+		uint32 nPos = 0;
 		while(GetNextListElement(pszPlatforms, nPos, szPlatform, sizeof(szPlatform)))
 		{
 			if(LTStrEmpty(szPlatform))
 				continue;
 
-			if(bFullRebuild || IsOutOfDate(ProjectDir, pszFilename, nTime, szPlatform))
+			// Restoration note: the exe keeps a place for bIgnore, so it was tested again in the loop (the form of this test is our reading)
+			if(!bIgnore && (bFullRebuild || IsOutOfDate(ProjectDir, pszFilename, nTime, szPlatform)))
 			{
 				if(!FileList.AddFile(pszFilename, szPlatform))
 					return false;
