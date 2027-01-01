@@ -660,7 +660,8 @@ void CAssetListView::OnListExport()
 
 	char szFilter[] = "CSV (Comma Delimited) (*.csv)|*.csv|All Files (*.*)|*.*||";
 	CFileDialog Dialog(FALSE, "csv", NULL, OFN_EXPLORER | OFN_ENABLESIZING | OFN_OVERWRITEPROMPT | OFN_HIDEREADONLY, szFilter, this);
-	switch(Dialog.DoModal())
+	INT_PTR nResult = Dialog.DoModal();
+	switch(nResult)
 	{
 	case IDOK:
 		break;
