@@ -65,7 +65,8 @@ bool CGDBEditMgr::UpdateAttributeBuild_Schema(CGDBEditAttrib* pAttrib, int nOldB
 		}
 		int idxToModify = pTemplate->FindAttribute(pTemplateAttrib);
 		pTemplateAttrib->m_nBuild = nNewBuild;
-		if (!theApp.m_GDBEditMgr.GetSourceControl().CheckOutForEdit(pSchemaToFix))
+		bool bCheckedOut = theApp.m_GDBEditMgr.GetSourceControl().CheckOutForEdit(pSchemaToFix);
+		if (!bCheckedOut)
 		{
 			CString sText;
 			sText.Format(L"Failed to check the schema '%s' for edit.  Deletion of this attribute has been aborted.", pSchemaToFix->GetName());
