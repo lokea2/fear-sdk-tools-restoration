@@ -50,6 +50,24 @@ Build logs are available for [1.08](../../build-relink.log), [AssetBuilder](../.
 
 The additional graphical tools were checked for successful builds and embedded resources. The previous local AssetBuilder build used Wine's `wrc`. The current build uses Microsoft's `rc.exe`. Relinking with `wrc` reproduced the previous `.rsrc` section byte for byte. Differences in other sections remain unaccounted for.
 
+## Purpose
+
+This is an unofficial, non-commercial project for research, education, and the preservation of game development history. It is not affiliated with or endorsed by Monolith Productions, TimeGate Studios, Havok, or any other rights holder. All trademarks and original works belong to their owners.
+
 ## Third-party materials
 
-This working copy includes third-party SDK headers, sources, libraries, and resources. Review their provenance and redistribution terms before publishing the tree. See the [Havok provenance notes](source_retail_v1_08/libs/havok/_notes/PROVENANCE.md) and the [Scintilla license](source_retail_v1_08/libs/scintilla/License.txt) for component-specific details.
+The repository contains material that we did not write and do not own. The license in [LICENSE](LICENSE) covers only our own contributions. It does not grant any rights to the third-party parts, and stating our purpose does not replace a permission from their owners. Check the terms of each part before you reuse or redistribute it.
+
+| Component | Origin | Notice |
+| --- | --- | --- |
+| [`s3tc.lib`](source_retail_v1_08/libs/dtxmgr/s3tc.lib) and the `s3tc.h` headers | S3 texture compression library, Copyright (c) 1997-8 S3 Inc., all rights reserved | **Proprietary binary.** We have no license to redistribute it. It is here only because the original tools were linked with it. |
+| [`PJNSMTP.cpp`](source_retail_v1_08/engine/tools/shared/AssertWin32DLL/PJNSMTP.cpp) and [`PJNSMTP.h`](source_retail_v1_08/engine/tools/shared/AssertWin32DLL/PJNSMTP.h) | CPJNSMTPConnection, Copyright (c) 1998 - 2005 PJ Naughter, [naughter.com](http://www.naughter.com) | **This is not an official release.** It is our reconstruction of version 2.47 as used in `AssertWin32DLL.dll`. The author's terms allow source distribution only of versions released by the author. Do not redistribute this copy; get the library from the author's site. |
+| [`libs/havok`](source_retail_v1_08/libs/havok/) | Reconstructed Havok code based on [halo2-decompiled](https://github.com/kirklandsig/halo2-decompiled) | GPL-3.0, see [LICENSE-halo2-decompiled](source_retail_v1_08/libs/havok/_notes/LICENSE-halo2-decompiled) and the [provenance notes](source_retail_v1_08/libs/havok/_notes/PROVENANCE.md). The original Havok SDK belongs to its owner. |
+| [`libs/scintilla`](source_retail_v1_08/libs/scintilla/) | Scintilla | See its [license](source_retail_v1_08/libs/scintilla/License.txt). |
+| F.E.A.R. SDK and LithTech headers, sources, and resources | Monolith Productions and its licensors | Included or reconstructed for study and preservation. |
+
+This list may be incomplete. If you notice a missing attribution, please tell us.
+
+## Rights holders
+
+If you own the rights to anything in this repository and object to its presence or to the way it is credited, please [open an issue](https://github.com/lokea2/fear-sdk-tools-restoration/issues). We will correct the notice or remove the material.
