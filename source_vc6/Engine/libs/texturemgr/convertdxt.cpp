@@ -102,7 +102,7 @@ static bool DecompressDXT(	uint32 nWidth, uint32 nHeight, const CTexPixelFormat&
 	{
 		for(uint32 nBlockX = 0; nBlockX < nBlocksX; nBlockX++)
 		{
-			const uint8* pSrcPos8 = pSrc + (nBlockX * nBytesPerBlock) + (nBlockY * nBlocksX * nBytesPerBlock);
+			const uint8* pSrcPos8 = SrcFormat.GetBlock(pSrc, nBlockX, nBlockY * nBlocksX, nBytesPerBlock);
 			pSrcPos8 += nAlphaExtra;
 			const uint16 nColor0 = *(const uint16*)pSrcPos8;
 			const uint16 nColor1 = *(const uint16*)(pSrcPos8 + 2);

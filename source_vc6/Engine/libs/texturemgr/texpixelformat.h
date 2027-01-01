@@ -53,6 +53,11 @@ public:
 	uint32	CalcPitch(uint32 nWidth) const;
 	uint32	CalcImageSize(uint32 nWidth, uint32 nHeight) const;
 
+	//the address of a 4x4 block of a compressed format. The name is ours; that an inlined member with four
+	//parameters stands here follows from the order in which VC6 numbers the symbols of DecompressDXT.
+	const uint8*	GetBlock(const uint8* pData, uint32 nBlockX, uint32 nFirstBlock, uint32 nBytesPerBlock) const
+														{ return pData + (nBlockX * nBytesPerBlock) + (nFirstBlock * nBytesPerBlock); }
+
 	uint32	GetMask(uint32 nChannel) const						{ return m_nMask[nChannel]; }
 	uint32	GetBitsPerPixel() const								{ return m_nBytesPerPixel * 8; }
 	uint32	GetShift(uint32 nChannel) const						{ return m_nShift[nChannel]; }

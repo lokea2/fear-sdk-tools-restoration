@@ -6,7 +6,7 @@ Monolith Productions shipped the F.E.A.R. SDK with its level editor, model edito
 
 - **24 programs** restored: graphical editors, asset packers, command-line utilities, and support DLLs.
 - **About 4 MB of machine code** compared with the originals instruction by instruction, including calls, strings, tables, and resources.
-- **8 functions** are known to differ still, by registers, stack positions, or instruction order.
+- **7 functions** are known to differ still, by registers, stack positions, or instruction order.
 - **Real output compared**, not only code: packed worlds, animation trees, game databases, and saved records.
 - **Original file layout**: the paths come from the names that the programs themselves contain.
 
@@ -72,7 +72,7 @@ Sources: [`source_vc6`](source_vc6/)
 | Tool | What it does | Known differences |
 | --- | --- | --- |
 | **lipcompiler** | Compiles lip-sync files | Exact code; linked with a DLL version of the stream library |
-| **NormalMapAdder** | Combines two DDS normal maps | `DecompressDXT` (4 bytes) |
+| **NormalMapAdder** | Combines two DDS normal maps | Exact code; the linker placed a few parts in another order |
 
 ## How it was verified
 
