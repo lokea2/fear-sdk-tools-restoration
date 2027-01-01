@@ -1,54 +1,120 @@
 # F.E.A.R. SDK Tools Restoration
 
-An unofficial C++ restoration of the 32-bit Windows tools used with the F.E.A.R. SDK. The project rebuilds editors, asset packers, and command-line utilities from four source trees. Verification ranges from successful builds to byte-for-byte comparisons of tool output.
+Source code for the tools behind F.E.A.R., restored from the released programs.
 
-## Source trees
+Monolith Productions shipped the F.E.A.R. SDK with its level editor, model editor, database editor, and asset packers as compiled programs only. This project recovers their C++ source function by function, with one strict goal: **the restored code, built with the original compiler, should produce the same machine code as the original program.**
 
-| Tree | Toolchain | Tools |
+- **24 programs** restored: graphical editors, asset packers, command-line utilities, and support DLLs.
+- **About 4 MB of machine code** compared with the originals instruction by instruction, including calls, strings, tables, and resources.
+- **11 functions** are known to differ still, by registers, stack positions, or instruction order. A final review of all tools is in progress.
+- **Real output compared**, not only code: packed worlds, animation trees, game databases, and saved records.
+- **Original file layout**: the paths come from the names that the programs themselves contain.
+
+The authors' mistakes are kept on purpose. This is a record of the tools as they were; fixes and improvements belong in forks.
+
+## What you can do with it
+
+- **Learn** how a commercial game engine of 2005 turned editor data into game files: BSP and sector visibility, navigation meshes, physics shapes, vertex compression, resource streaming, and animation decision trees.
+- **Understand the file formats** from the code that writes them, instead of guessing from hex dumps.
+- **Build on the tools**: fix old bugs, lift limits, or port a packer in your own fork.
+- **Study matching decompilation** of Visual C++ 7.1 and MFC programs on a large example.
+
+## Restored tools
+
+"Exact" means that every function written by the tool's authors compiles to the original instructions. Otherwise the table names the functions that still differ.
+
+### F.E.A.R. SDK 1.08, Visual C++ .NET 2003
+
+Sources: [`source_retail_v1_08`](source_retail_v1_08/)
+
+| Tool | What it does | Known differences |
 | --- | --- | --- |
-| [`source_retail_v1_08`](source_retail_v1_08/) | Visual C++ .NET 2003 | WorldEdit, ModelEdit, StringEdit, ArchiveEdit, FXEdit, and GDBEdit. Includes winpacker, WorldPacker, ModelPacker, MaterialLibraryPacker, FxPacker, StringEditPacker, AnimTreePacker, AssertWin32DLL, and two Monolith source-control modules. |
-| [`source2`](source2/) | Visual C++ .NET 2003 | AssetBuilder, from an older source branch that uses F.E.A.R. SDK 1.06 headers. |
-| [`source_2007`](source_2007/) | Visual C++ .NET 2003 | AssetView, WinLTC, LTC, WaveConv, and WaveEdit from the June 2007 TimeGate toolset. |
-| [`source_vc6`](source_vc6/) | Visual C++ 6.0 SP5 | lipcompiler and NormalMapAdder, two older command-line tools shipped with the SDK. |
+| **WorldEdit** | Level editor (DEdit) | `EnsureUndoRoom`, `CMoArray::Remove` |
+| **ModelEdit** | Model and animation editor | Exact |
+| **GDBEdit** | Game database editor and packer | `SaveDependenciesThread`; more under review |
+| **FXEdit** | Visual effects editor | `CEffectPropertyCtrls::Create`, `CFxPropDlg::DoDataExchange` |
+| **StringEdit** | Editor for localized strings | Exact |
+| **ArchiveEdit** | Editor for game archives | `Progress_ExtractFiles` |
+| **winpacker** | Packing application that runs the packer DLLs | Exact |
+| **WorldPacker** | Compiles levels: rendering, physics (Havok), navigation, streaming | Exact |
+| **ModelPacker** | Compiles models | Exact |
+| **MaterialLibraryPacker** | Packs material libraries | Exact |
+| **FxPacker** | Packs visual effects | Exact |
+| **StringEditPacker** | Packs string databases | Exact |
+| **AnimTreePacker** | Builds animation trees from the animation database | `ReducePatterns` |
+| **AssertWin32DLL** | Assert and crash dialogs, crash logs, and mail reports | `getHeader` in the mail library |
+| **Monolith.SourceControlManager** | Selects the source control module for the editors | Exact |
+| **Monolith.NoneEmulation** | Stand-in module for work without a source control server | Exact |
 
-The trees in this working copy already contain the source dependencies and resources used for the verified builds. The [1.08 dependency manifest](../headers.tsv), [AssetBuilder manifest](../source2.tsv), and [2007 tools manifest](../source2007.tsv) record where the shared and SDK files came from.
+### AssetBuilder, Visual C++ .NET 2003
 
-## Build with Wine
+Sources: [`source2`](source2/). This program was built from an older branch with the headers of SDK 1.06.
 
-Run these commands from the workspace root with Bash, Python 3, Wine, and the Microsoft toolchains installed.
+| Tool | What it does | Known differences |
+| --- | --- | --- |
+| **AssetBuilder** | Finds outdated assets and runs the packers for them | `GDBAssetPacker::PackFile` |
 
-```bash
-./build-release.sh -j 4
-./build-release.sh source2 -j 4
-./build-release.sh source2007 -j 4
-./build-vc6.sh
-```
+### June 2007 toolset (TimeGate Studios), Visual C++ .NET 2003
 
-To build a single project from the 1.08 solution, pass its project name, for example `./build-release.sh AnimTreePacker -j 4`.
+Sources: [`source_2007`](source_2007/)
 
-The wrappers use the local [dependency directory](../../dependencies/) and refer to installed compiler binaries. For a different installation, use `VC71`, `VC2003LIB`, and `WINEPREFIX_VC` for the Visual C++ .NET 2003 builds. The VC6 wrapper accepts `VC6` and creates a temporary Wine prefix by default. Set `FEAR_VC6_WINEPREFIX` to use an existing prefix.
+| Tool | What it does | Known differences |
+| --- | --- | --- |
+| **AssetView** | Asset browser | `OnListExport` |
+| **WinLTC**, **LTC** | Compress and expand LTA files, with a window and from the command line | Exact |
+| **WaveEdit** | WAV file editor | Exact |
+| **WaveConv** | Compresses and decompresses WAV files from the command line | Exact |
 
-The native project files are [Packers.sln](source_retail_v1_08/engine/tools/Packers.sln), [AssetBuilder.sln](source2/engine/tools/AssetBuilder/AssetBuilder.sln), [Tools2007.sln](source_2007/Engine/tools/Tools2007.sln), and [ToolsVC6.dsw](source_vc6/Engine/tools/ToolsVC6.dsw).
+### Older command-line tools, Visual C++ 6.0 SP5
 
-### Build output
+Sources: [`source_vc6`](source_vc6/)
 
-Each tree writes to its own `built/Release/` directory. The [1.08 solution](source_retail_v1_08/built/Release/) produced 16 executables and DLLs plus 14 static libraries. The [AssetBuilder](source2/built/Release/), [2007 tools](source_2007/built/Release/), and [VC6](source_vc6/built/Release/) builds produced eight more 32-bit executables.
+| Tool | What it does | Known differences |
+| --- | --- | --- |
+| **lipcompiler** | Compiles lip-sync files | Exact code; linked with a DLL version of the stream library |
+| **NormalMapAdder** | Combines two DDS normal maps | `DecompressDXT` (4 bytes) |
 
-The [runtime directory](../../dependencies/runtime/) contains x86 MFC, Visual C++ runtime, and DirectX helper DLLs for systems that need them. Use the runtime DLLs from that directory. The DLLs generated in `built/compat/dll/` and `built/d3dx9/dll/` are used to create import libraries during compilation.
+## How it was verified
 
-Build logs are available for [1.08](../../build-relink.log), [AssetBuilder](../../build-source2.log), the [2007 tools](../../build-source2007.log), and the [VC6 tools](../../build-source-vc6.log).
+**Code.** A comparison starts at the entry point of each program and follows every call, pointer, string, and table through the original and the rebuilt file side by side. It therefore finds wrong call targets and wrong strings, not only different instructions. Imports, exports, and resources are compared as well.
 
-## Verification
+A final whole-program review of all tools is in progress. It still turns up small corrections, for example a wrong menu handler or a missing file in a project, and these are published here as they are verified.
+
+**Output.** The restored programs were run beside the originals:
 
 | Tool | Result |
 | --- | --- |
-| AnimTreePacker | Packed the local `FEAR_anim` database under Wine. All 17 generated animation trees matched the reference files byte for byte. |
-| WorldEdit | The rebuilt resource section matched the previous local build byte for byte. |
-| LTC | Compressed a sample LTA file and restored the original bytes. The compressed output also matched the previous local build. |
-| WaveConv | Processed a PCM WAV file and preserved its bytes. |
-| lipcompiler and NormalMapAdder | Compiled a sample lip-sync file and combined a pair of DDS normal maps. Both outputs matched the previous local builds byte for byte. |
+| WorldPacker | 220 of 222 test worlds were byte-identical. One of the other two also changes between runs of the original packer. |
+| GDBEdit | The packed F.E.A.R. database and the validation log were byte-identical. Windows, dialogs, value editors, and saved records matched. |
+| AnimTreePacker | All 17 animation trees of the F.E.A.R. database were byte-identical. |
+| WinLTC, LTC | Same files, output, and exit codes in 10 and 17 test runs. The buttons of the WinLTC window were not tried. |
+| NormalMapAdder, lipcompiler | Same files, messages, and exit codes in 63 and 17 test runs. |
+| Source control modules | A test program got the same answers, file attributes, and dialog states from both versions. |
 
-The additional graphical tools were checked for successful builds and embedded resources. The previous local AssetBuilder build used Wine's `wrc`. The current build uses Microsoft's `rc.exe`. Relinking with `wrc` reproduced the previous `.rsrc` section byte for byte. Differences in other sections remain unaccounted for.
+**Sources.** Several tools have predecessors in the LithTech Jupiter engine, and the SDK contains some headers and sources. Where the original program matched them, they were the starting point. Everything else was recovered from the programs.
+
+**Names.** File, class, and function names come from assert messages, runtime class records, and related builds where these exist. Many other names, above all local variables and some members, are ours. Comments mark part of them.
+
+## Building
+
+Only the original compilers reproduce the original code. Newer versions of Visual Studio do not accept these sources without changes.
+
+| Solution | Compiler |
+| --- | --- |
+| [Packers.sln](source_retail_v1_08/engine/tools/Packers.sln): all 1.08 tools and their libraries | Visual C++ .NET 2003 (13.10.3077) |
+| [AssetBuilder.sln](source2/engine/tools/AssetBuilder/AssetBuilder.sln) | Visual C++ .NET 2003 |
+| [Tools2007.sln](source_2007/Engine/tools/Tools2007.sln) | Visual C++ .NET 2003 |
+| [ToolsVC6.dsw](source_vc6/Engine/tools/ToolsVC6.dsw) | Visual C++ 6.0 SP5 |
+
+1. Install the compiler. The 1.08 tools also need `d3dx9.lib` from the DirectX SDK of August 2005, and AssertWin32DLL needs `imagehlp.lib` and `dbghelp.lib` from the Platform SDK.
+2. Open the solution and build the **Release** configuration, the only one there is.
+3. Find the results in `built/Release/` of the same source tree.
+
+Our own builds run on Linux under Wine with the same compilers and project files. Those scripts are not part of this repository yet. The files that are already in [`source_retail_v1_08/built`](source_retail_v1_08/built/) come from an earlier build and can be older than the sources.
+
+## Contributing
+
+Reports about wrong behavior compared with the original tools are especially useful, as are better names with evidence and ideas for the functions that still differ. Please do not submit code from leaked sources or debug symbols.
 
 ## Purpose
 
@@ -64,6 +130,7 @@ The repository contains material that we did not write and do not own. The licen
 | [`PJNSMTP.cpp`](source_retail_v1_08/engine/tools/shared/AssertWin32DLL/PJNSMTP.cpp) and [`PJNSMTP.h`](source_retail_v1_08/engine/tools/shared/AssertWin32DLL/PJNSMTP.h) | CPJNSMTPConnection, Copyright (c) 1998 - 2005 PJ Naughter, [naughter.com](http://www.naughter.com) | **This is not an official release.** It is our reconstruction of version 2.47 as used in `AssertWin32DLL.dll`. The author's terms allow source distribution only of versions released by the author. Do not redistribute this copy; get the library from the author's site. |
 | [`libs/havok`](source_retail_v1_08/libs/havok/) | Reconstructed Havok code based on [halo2-decompiled](https://github.com/kirklandsig/halo2-decompiled) | GPL-3.0, see [LICENSE-halo2-decompiled](source_retail_v1_08/libs/havok/_notes/LICENSE-halo2-decompiled) and the [provenance notes](source_retail_v1_08/libs/havok/_notes/PROVENANCE.md). The original Havok SDK belongs to its owner. |
 | [`libs/scintilla`](source_retail_v1_08/libs/scintilla/) | Scintilla | See its [license](source_retail_v1_08/libs/scintilla/License.txt). |
+| Microsoft headers in [`source_retail_v1_08/built`](source_retail_v1_08/built/) | Platform SDK and Visual C++, Microsoft Corporation | Left over from a build. They stay under the terms of Microsoft. |
 | F.E.A.R. SDK and LithTech headers, sources, and resources | Monolith Productions and its licensors | Included or reconstructed for study and preservation. |
 
 This list may be incomplete. If you notice a missing attribution, please tell us.
