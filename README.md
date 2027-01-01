@@ -6,7 +6,7 @@ Monolith Productions shipped the F.E.A.R. SDK with its level editor, model edito
 
 - **24 programs** restored: graphical editors, asset packers, command-line utilities, and support DLLs.
 - **About 4 MB of machine code** compared with the originals instruction by instruction, including calls, strings, tables, and resources.
-- **12 functions** are known to differ still, by registers, stack positions, or instruction order. A final review of all tools is in progress.
+- **13 functions** are known to differ still, by registers, stack positions, or instruction order.
 - **Real output compared**, not only code: packed worlds, animation trees, game databases, and saved records.
 - **Original file layout**: the paths come from the names that the programs themselves contain.
 
@@ -60,7 +60,7 @@ Sources: [`source_2007`](source_2007/)
 
 | Tool | What it does | Known differences |
 | --- | --- | --- |
-| **AssetView** | Asset browser | `OnListExport` |
+| **AssetView** | Asset browser | `OnListExport`, `CAssetTreeView::PopulateList` |
 | **WinLTC**, **LTC** | Compress and expand LTA files, with a window and from the command line | Exact |
 | **WaveEdit** | WAV file editor | Exact |
 | **WaveConv** | Compresses and decompresses WAV files from the command line | Exact |
