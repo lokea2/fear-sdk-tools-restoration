@@ -12,6 +12,7 @@
 #include "ArchiveTreeFolder.h"
 #include "ArchiveFormat.h"
 #include "StringTable.h"
+#include "memblockallocator.h"	// its place here is our guess: Progress_ExtractFiles shows that a few more names stood in front of it
 
 // folder and extension of the file with the checksums
 extern const char* g_pszCRCFolder;
