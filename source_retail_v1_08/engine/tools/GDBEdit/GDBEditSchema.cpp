@@ -91,7 +91,7 @@ bool CGDBEditSchema::ResolveParent()
 {
 	if (!m_sParent.empty())
 	{
-		m_pParent = theApp.m_GDBEditMgr.FindSchema(m_sParent.c_str());
+		m_pParent = theApp.m_GDBEditMgr.FindSchemaByName(m_sParent.c_str());
 		if (!m_pParent)
 			return false;
 		if (m_pTemplateRecord)
@@ -209,7 +209,7 @@ CGDBEditSchema* CGDBEditSchema::CreateFromFile(const wchar_t* szFileName, CGDBEd
 	std::wstring sParent;
 	File.ReadString(L"Schema", L"Parent", sParent);
 
-	CGDBEditSchema* pOther = theApp.m_GDBEditMgr.FindSchema(sName.c_str());
+	CGDBEditSchema* pOther = theApp.m_GDBEditMgr.FindSchemaByName(sName.c_str());
 	if (pOther && pOther != pSchema)
 	{
 		CString sText;

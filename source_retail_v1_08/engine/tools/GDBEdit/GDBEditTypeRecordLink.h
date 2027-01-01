@@ -4,7 +4,7 @@
 
 #include "GDBEditType.h"
 #include "GDBEditTypeRecordLinkData.h"
-#include "GDBEditNoCaseString.h"
+#include "ltstrutils.h"
 
 class CGDBEditTypeRecordLink : public CGDBEditType
 {
@@ -41,7 +41,16 @@ private:
 	void RemoveKeptValue(const wchar_t* szValue);
 	void AddKeptValue(const wchar_t* szValue);
 
-	typedef std::vector<CGDBEditNoCaseString> TKeptValues;
+	// A string that is compared without regard to case. (The program has three such classes, for effects, enums and record links; their names are ours.)
+	struct SKeptValue : public std::wstring
+	{
+		SKeptValue() {}
+		SKeptValue(const wchar_t* sz) { std::wstring::operator=(sz); }
+
+		bool operator==(const wchar_t* sz) const { return LTStrIEquals(c_str(), sz); }
+	};
+
+	typedef std::vector<SKeptValue> TKeptValues;
 	TKeptValues m_aKeptValues;	// values without a record that the user did not want to change
 };
 

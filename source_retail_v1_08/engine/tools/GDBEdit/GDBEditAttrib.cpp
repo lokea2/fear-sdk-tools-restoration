@@ -307,7 +307,7 @@ bool CGDBEditAttrib::SetValue(uint32 nValue, const wchar_t* szValue)
 		SetInherited(false, false);
 	m_Values.m_aValues[nValue] = szValue;
 	if (m_pParentRecord)
-		m_pParentRecord->OnValueChanged(this, nValue);
+		m_pParentRecord->OnAttributeChange(this, nValue);
 	theApp.m_GDBEditMgr.MarkAttributeAsModified(this);
 	CGDBEditRecord* pRecord = GetOwnerRecord();
 	if (pRecord)

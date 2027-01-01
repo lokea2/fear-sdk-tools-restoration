@@ -20,7 +20,6 @@ public:
 		UINT nInsertAfterID, int nWidth);
 
 	virtual bool CreateControls() = 0;
-	virtual bool Update(CStringEditDoc* pDoc) = 0;
 
 protected:
 	DECLARE_MESSAGE_MAP()

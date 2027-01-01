@@ -216,7 +216,7 @@ void CGDBEditTypeRecordLink::RemoveKeptValue(const wchar_t* szValue)
 void CGDBEditTypeRecordLink::AddKeptValue(const wchar_t* szValue)
 {
 	if (!IsKeptValue(szValue))
-		m_aKeptValues.push_back(CGDBEditNoCaseString(szValue));
+		m_aKeptValues.push_back(SKeptValue(szValue));
 }
 
 int CGDBEditTypeRecordLink::OnRecordNotify(uint32 nMsg, void* pData)

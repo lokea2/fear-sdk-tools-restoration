@@ -58,7 +58,7 @@ bool CGDBEditSchemaAttribDataEffect::ReadEffectFile(CString sFileName)
 	{
 		uint32 nName = 0;
 		::ReadFile(hFile, &nName, sizeof(nName), &nRead, NULL);
-		s_aEffects.push_back(CGDBEditNoCaseString(MPA2W(pStringTable + nName)));
+		s_aEffects.push_back(SEffectName(MPA2W(pStringTable + nName)));
 	}
 	delete[] pStringTable;
 	::CloseHandle(hFile);
@@ -95,7 +95,7 @@ void CGDBEditSchemaAttribDataEffect::ReadEffectFiles(CString sDirectory)
 void CGDBEditSchemaAttribDataEffect::LoadEffects()
 {
 	s_aEffects.resize(0);
-	s_aEffects.push_back(CGDBEditNoCaseString(EFFECT_NONE));
+	s_aEffects.push_back(SEffectName(EFFECT_NONE));
 	const wchar_t* szRuntimeDir = theApp.m_sRuntimeDirSlash;
 	std::wstring sDirectory(szRuntimeDir);
 	sDirectory += L"ClientFX\\";

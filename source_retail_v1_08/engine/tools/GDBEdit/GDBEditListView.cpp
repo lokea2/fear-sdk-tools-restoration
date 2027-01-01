@@ -148,7 +148,7 @@ void CGDBEditListView::OnSize(UINT nType,int cx,int cy)
 }
 BOOL CGDBEditListView::OnEraseBkgnd(CDC* pDC)
 {
-    return TRUE;
+    return CView::OnEraseBkgnd(pDC);
 }
 void CGDBEditListView::OnVScroll(UINT nCode,UINT nPos,CScrollBar* pScrollBar)
 {

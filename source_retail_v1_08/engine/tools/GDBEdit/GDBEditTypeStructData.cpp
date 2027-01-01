@@ -314,10 +314,9 @@ bool CGDBEditStructFile::LoadStruct(const wchar_t* szFileName)
 
 bool CGDBEditStructFile::UndoCheckOut()
 {
-	if (!CGDBEditSourceControlFile::UndoCheckOut())
-		return false;
+	bool bResult = CGDBEditSourceControlFile::UndoCheckOut();
 	Reload();
-	return true;
+	return bResult;
 }
 
 bool CGDBEditStructFile::LoadStruct(const SGDBEditSchemaAttribParams& Params)
@@ -351,9 +350,10 @@ bool CGDBEditStructFile::LoadStruct(const SGDBEditSchemaAttribParams& Params)
 
 bool CGDBEditStructFile::Refresh()
 {
-	bool bResult = CGDBEditSourceControlFile::Refresh();
+	if (!CGDBEditSourceControlFile::Refresh())
+		return false;
 	Reload();
-	return bResult;
+	return true;
 }
 
 bool CGDBEditStructFile::GetName(std::wstring& sName)

@@ -72,7 +72,7 @@ CGDBEditCategory* CGDBEditCategory::CreateFromFile(const wchar_t* szFileName, CG
 	std::wstring sHelp;
 	File.ReadString(L"Category", L"Help", sHelp);
 	theApp.UnescapeText(sHelp);
-	CGDBEditSchema* pSchema = theApp.m_GDBEditMgr.FindSchema(sSchema.c_str());
+	CGDBEditSchema* pSchema = theApp.m_GDBEditMgr.FindSchemaByName(sSchema.c_str());
 	if (!pSchema && sSchema[0])
 	{
 		CString sText;

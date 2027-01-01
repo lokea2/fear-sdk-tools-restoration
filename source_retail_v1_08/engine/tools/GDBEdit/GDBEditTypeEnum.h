@@ -3,7 +3,7 @@
 #define __GDBEDITTYPEENUM_H__
 
 #include "GDBEditType.h"
-#include "GDBEditNoCaseString.h"
+#include "ltstrutils.h"
 
 #define TYPENAME_ENUM	L"Enum"
 
@@ -19,7 +19,16 @@ public:
 	virtual CGDBEditSchemaAttribData*	Clone() const;
 	static CGDBEditSchemaAttribData*	Create(const SGDBEditSchemaAttribParams& Params);
 
-	typedef std::vector<CGDBEditNoCaseString> TValues;
+	// A string that is compared without regard to case. (The program has three such classes, for effects, enums and record links; their names are ours.)
+	struct SEnumValue : public std::wstring
+	{
+		SEnumValue() {}
+		SEnumValue(const wchar_t* sz) { std::wstring::operator=(sz); }
+
+		bool operator==(const wchar_t* sz) const { return LTStrIEquals(c_str(), sz); }
+	};
+
+	typedef std::vector<SEnumValue> TValues;
 	typedef std::vector<CGDBEditSchemaAttribDataEnum*> TDefinitions;
 	static TDefinitions GetDefinitions() { return s_aDefinitions; }
 	TValues m_aValues;

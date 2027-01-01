@@ -111,7 +111,7 @@ bool CPropertiesGeneralPage::LoadSingleFile()
 	}
 	else
 	{
-		int nRatio = (int)((nSize - nPackedSize) * 100 / nSize);
+		int nRatio = (int)((int64)((nSize - nPackedSize) * 100) / (int64)nSize);
 		sSize.Format(_T("%d%%"), nRatio);
 		m_RatioStatic.SetWindowText(sSize);
 	}

@@ -14,9 +14,6 @@
 #include "ltstrutils.h"
 #include "sys/win/mpstrconv.h"
 
-// All enum definitions (our name)
-CGDBEditSchemaAttribDataEnum::TDefinitions CGDBEditSchemaAttribDataEnum::s_aDefinitions;
-
 CGDBEditSchemaAttribDataEnum::CGDBEditSchemaAttribDataEnum(const SGDBEditSchemaAttribParams& Params)
 	: CGDBEditSchemaAttribData(Params)
 {
@@ -147,6 +144,9 @@ bool CGDBEditSchemaAttribDataEnum::LoadEnumFile(const wchar_t* szFileName)
 }
 
 static SGDBEditAttribDataRegister s_RegisterAttribData(TYPENAME_ENUM, CGDBEditSchemaAttribDataEnum::Create);
+
+// All enum definitions (our name)
+CGDBEditSchemaAttribDataEnum::TDefinitions CGDBEditSchemaAttribDataEnum::s_aDefinitions;
 
 CGDBEditSchemaAttribData* CGDBEditSchemaAttribDataEnum::Clone() const
 {

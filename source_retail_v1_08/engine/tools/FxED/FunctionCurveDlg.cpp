@@ -30,7 +30,7 @@ BEGIN_MESSAGE_MAP(CFunctionCurveDlg, CDialog)
 	ON_BN_CLICKED(IDC_CURVE_YMIN, OnValueMin)
 	ON_BN_CLICKED(IDC_CURVE_YMAX, OnValueMax)
 	ON_BN_CLICKED(IDC_CURVE_BESTFIT, OnBestFit)
-	ON_COMMAND(ID_CURVE_BEST_FIT, OnBestFit)
+	ON_COMMAND(ID_CURVE_BEST_FIT, OnMenuBestFit)
 	ON_CBN_SELCHANGE(IDC_CURVE_AXIS, OnAxisChanged)
 END_MESSAGE_MAP()
 
@@ -62,6 +62,11 @@ CFunctionCurveDlg::~CFunctionCurveDlg()
 {
 	DestroyCurveDC();
 	delete m_pEditProp;
+}
+
+void CFunctionCurveDlg::DoDataExchange(CDataExchange* pDX)
+{
+	CDialog::DoDataExchange(pDX);
 }
 
 BOOL CFunctionCurveDlg::PreTranslateMessage(MSG* pMsg)
@@ -456,6 +461,11 @@ void CFunctionCurveDlg::OnBestFit()
 	}
 	RefreshRange();
 	InvalidateRect(&m_rcCurve, FALSE);
+}
+
+void CFunctionCurveDlg::OnMenuBestFit()
+{
+	OnBestFit();
 }
 
 float CFunctionCurveDlg::PointToTime(const CPoint& pt) const

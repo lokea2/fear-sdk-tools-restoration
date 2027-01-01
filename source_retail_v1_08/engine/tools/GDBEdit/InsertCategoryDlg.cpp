@@ -8,7 +8,7 @@
 
 IMPLEMENT_DYNAMIC(CInsertCategoryDlg,CDialog)
 BEGIN_MESSAGE_MAP(CInsertCategoryDlg,CDialog)
-    ON_LBN_SELCHANGE(1036,OnSchemaSelected)
+    ON_LBN_SELCHANGE(1036,OnSchemaSelChange)
     ON_WM_SIZE()
     ON_WM_SIZING()
     ON_WM_DESTROY()
@@ -142,8 +142,17 @@ void CInsertCategoryDlg::SaveWindowPosition()
 }
 void CInsertCategoryDlg::OnDestroy()
 {
-    SaveWindowPosition();
     CDialog::OnDestroy();
+    SaveWindowPosition();
+    if(m_pSplitter)
+    {
+        delete m_pSplitter;
+        m_pSplitter=NULL;
+    }
+}
+void CInsertCategoryDlg::OnSchemaSelChange()
+{
+    OnSchemaSelected();
 }
 void CInsertCategoryDlg::OnSchemaDoubleClick()
 {
@@ -163,6 +172,8 @@ void CInsertCategoryDlg::OnSize(UINT nType,int cx,int cy)
 void CInsertCategoryDlg::OnSizing(UINT nSide,LPRECT pRect)
 {
     CDialog::OnSizing(nSide,pRect);
+    pRect->right=max(pRect->left+300,pRect->right);
+    pRect->bottom=max(pRect->top+200,pRect->bottom);
 }
 bool CInsertCategoryDlg::PopulateSchemas()
 {

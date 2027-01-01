@@ -113,7 +113,7 @@ int CGDBEditRecordCompare::OnRecordNotify(uint32 nMsg, CGDBEditAttrib* pAttrib, 
 int CGDBEditRecordCompare::OnAttributeChange(CGDBEditAttrib* pAttrib, uint32 nValue)
 {
 	if (m_nLocked > 0 || g_UndoMgr.IsRestoring())
-		return CGDBEditRecord::OnValueChanged(pAttrib, nValue);
+		return CGDBEditRecord::OnAttributeChange(pAttrib, nValue);
 	++m_nChanging;
 	int idxAttrib = FindAttribute(pAttrib);
 	if (idxAttrib != -1)
@@ -129,5 +129,5 @@ int CGDBEditRecordCompare::OnAttributeChange(CGDBEditAttrib* pAttrib, uint32 nVa
 		}
 	}
 	--m_nChanging;
-	return CGDBEditRecord::OnValueChanged(pAttrib, nValue);
+	return CGDBEditRecord::OnAttributeChange(pAttrib, nValue);
 }

@@ -1796,9 +1796,9 @@ void CArchiveListView::OnBeginDrag(NMHDR* pNMHDR, LRESULT* pResult)
 	CPoint ptScreen;
 	GetCursorPos(&ptScreen);
 	POINT ptDrag = pListView->ptAction;
-	m_ptDragScreen.x = ptScreen.x;
-	m_ptDragScreen.y = ptScreen.y;
-	m_ptDrag = ptDrag;
+	m_DropSource.m_ptDragScreen.x = ptScreen.x;
+	m_DropSource.m_ptDragScreen.y = ptScreen.y;
+	m_DropSource.m_ptDrag = ptDrag;
 
 	CDataTransfer::Get().DoDragDrop(pDoc, Files, Folders, pDoc->GetActiveFolder(), NULL, GetSafeHwnd(), &pListView->ptAction);
 }

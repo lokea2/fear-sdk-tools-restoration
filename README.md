@@ -6,7 +6,7 @@ Monolith Productions shipped the F.E.A.R. SDK with its level editor, model edito
 
 - **24 programs** restored: graphical editors, asset packers, command-line utilities, and support DLLs.
 - **About 4 MB of machine code** compared with the originals instruction by instruction, including calls, strings, tables, and resources.
-- **11 functions** are known to differ still, by registers, stack positions, or instruction order. A final review of all tools is in progress.
+- **12 functions** are known to differ still, by registers, stack positions, or instruction order. A final review of all tools is in progress.
 - **Real output compared**, not only code: packed worlds, animation trees, game databases, and saved records.
 - **Original file layout**: the paths come from the names that the programs themselves contain.
 
@@ -31,7 +31,7 @@ Sources: [`source_retail_v1_08`](source_retail_v1_08/)
 | --- | --- | --- |
 | **WorldEdit** | Level editor (DEdit) | `EnsureUndoRoom`, `CMoArray::Remove` |
 | **ModelEdit** | Model and animation editor | Exact |
-| **GDBEdit** | Game database editor and packer | `SaveDependenciesThread`; more under review |
+| **GDBEdit** | Game database editor and packer | `SaveDependenciesThread`, `UpdateAttributeBuild_Schema` |
 | **FXEdit** | Visual effects editor | `CEffectPropertyCtrls::Create`, `CFxPropDlg::DoDataExchange` |
 | **StringEdit** | Editor for localized strings | Exact |
 | **ArchiveEdit** | Editor for game archives | `Progress_ExtractFiles` |

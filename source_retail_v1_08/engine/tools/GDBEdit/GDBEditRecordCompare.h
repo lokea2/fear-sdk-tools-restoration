@@ -16,11 +16,10 @@ public:
 	static CGDBEditRecordCompare*	Create(CGDBEditSchema* pSchema, CGDBEditCategory* pParent, const TRecordList& RecordList);
 
 	virtual HRECORDCREATOR	SaveToPacked(IDatabaseCreatorMgr* pDatabaseMgr, HCATEGORYCREATOR hCategory) { return NULL; }
-	virtual int				OnValueChanged(CGDBEditAttrib* pAttrib, uint32 nValue) { return OnAttributeChange(pAttrib, nValue); }
+	virtual int				OnAttributeChange(CGDBEditAttrib* pAttrib, uint32 nValue);
 	virtual void			Term();
 	virtual BOOL			IsCompare() { return TRUE; }
 
-	int		OnAttributeChange(CGDBEditAttrib* pAttrib, uint32 nValue);
 	void	UpdateValues();
 	static int	OnRecordNotify(uint32 nMsg, CGDBEditAttrib* pAttrib, void* pUser);
 

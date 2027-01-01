@@ -993,20 +993,6 @@ int CGDBEditTreeView::OnDatabaseNotify(uint32 nMessage,void* pData,void* pUser)
             }
         }
         break;
-    case GDBEDIT_NOTIFY_RECORD_RENAMED:
-        if(!pTree->m_bLoading)
-        {
-            CGDBEditRecord* pRecord=static_cast<CGDBEditMgr::SRenameRecord*>(pData)->m_pRecord;
-            HTREEITEM hItem=pTree->FindItem(pRecord);
-            if(hItem)
-            {
-                pTree->GetTreeCtrl().SetItemText(hItem,pRecord->GetName());
-                HTREEITEM hParent=pTree->GetTreeCtrl().GetParentItem(hItem);
-                if(hParent)
-                    pTree->SortChildren(hParent);
-            }
-        }
-        break;
     case GDBEDIT_NOTIFY_CATEGORY_RENAMED:
         if(!pTree->m_bLoading)
         {
@@ -1015,6 +1001,20 @@ int CGDBEditTreeView::OnDatabaseNotify(uint32 nMessage,void* pData,void* pUser)
             if(hItem)
             {
                 pTree->GetTreeCtrl().SetItemText(hItem,pCategory->GetName());
+                HTREEITEM hParent=pTree->GetTreeCtrl().GetParentItem(hItem);
+                if(hParent)
+                    pTree->SortChildren(hParent);
+            }
+        }
+        break;
+    case GDBEDIT_NOTIFY_RECORD_RENAMED:
+        if(!pTree->m_bLoading)
+        {
+            CGDBEditRecord* pRecord=static_cast<CGDBEditMgr::SRenameRecord*>(pData)->m_pRecord;
+            HTREEITEM hItem=pTree->FindItem(pRecord);
+            if(hItem)
+            {
+                pTree->GetTreeCtrl().SetItemText(hItem,pRecord->GetName());
                 HTREEITEM hParent=pTree->GetTreeCtrl().GetParentItem(hItem);
                 if(hParent)
                     pTree->SortChildren(hParent);

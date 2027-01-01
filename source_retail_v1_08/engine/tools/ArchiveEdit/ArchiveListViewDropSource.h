@@ -21,6 +21,11 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 	CArchiveListView*	m_pView;
+
+public:
+	// where the drag began; the list sets and reads them
+	CPoint	m_ptDragScreen;
+	CPoint	m_ptDrag;
 };
 
 #endif

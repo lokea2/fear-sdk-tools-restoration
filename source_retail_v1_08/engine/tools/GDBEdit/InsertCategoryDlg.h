@@ -27,7 +27,8 @@ protected:
     void RestoreWindowPosition();
     void SaveWindowPosition();
     void RepositionControls(int cx,int cy);
-    afx_msg void OnSchemaSelected();
+    void OnSchemaSelected();
+    afx_msg void OnSchemaSelChange();	// our name
     afx_msg void OnSchemaDoubleClick();
     afx_msg void OnVirtual();
     afx_msg void OnSystem();

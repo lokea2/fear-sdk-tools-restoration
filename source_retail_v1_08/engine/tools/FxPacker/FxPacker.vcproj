@@ -86,6 +86,12 @@
 					RelativePath="..\FxED\Key.cpp">
 				</File>
 				<File
+					RelativePath="..\FxED\MFCUtil.cpp">
+				</File>
+				<File
+					RelativePath="..\FxED\MultiSelTreeCtrl.cpp">
+				</File>
+				<File
 					RelativePath="..\FxED\Phase.cpp">
 				</File>
 				<File

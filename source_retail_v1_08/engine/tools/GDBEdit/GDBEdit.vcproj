@@ -2427,9 +2427,6 @@
 					RelativePath="GDBEditMgr.h">
 				</File>
 				<File
-					RelativePath="GDBEditNoCaseString.h">
-				</File>
-				<File
 					RelativePath="GDBEditRecord.h">
 				</File>
 				<File

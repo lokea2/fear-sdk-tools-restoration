@@ -19,6 +19,7 @@ public:
 	enum { IDD = IDD_FUNCTIONCURVE };
 
 protected:
+	virtual void DoDataExchange(CDataExchange* pDX);
 	virtual BOOL OnInitDialog();
 	virtual void OnOK();
 	afx_msg void OnRButtonUp(UINT nFlags, CPoint point);
@@ -37,6 +38,7 @@ protected:
 	afx_msg void OnValueMin();
 	afx_msg void OnValueMax();
 	afx_msg void OnBestFit();
+	afx_msg void OnMenuBestFit();	// our name
 	afx_msg void OnAxisChanged();
 	DECLARE_MESSAGE_MAP()
 

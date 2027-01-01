@@ -208,9 +208,9 @@ public:
 			m_sText = szText;
 		}
 
+		uint32			m_nType;
 		std::wstring	m_sName;
 		std::wstring	m_sText;
-		uint32			m_nType;
 	};
 
 	CGDBEditMgr();
@@ -237,6 +237,23 @@ public:
 	CGDBEditCategory*	FindCategory(const wchar_t* szPath, CGDBEditCategory* pParent);
 	CGDBEditCategory*	FindCategoryByFile(const wchar_t* szFileName);
 	CGDBEditSchema*		FindSchema(const wchar_t* szName);
+
+	// The same search once more, inline and with a functor: categories and schemas use this one. (Both names are ours.)
+	struct SSchemaName
+	{
+		SSchemaName(const wchar_t* szName) { m_sName = szName; }
+		bool operator()(const CGDBEditSchema* pSchema) const { return LTStrIEquals(m_sName.c_str(), pSchema->GetName()); }
+
+		std::wstring	m_sName;
+	};
+
+	CGDBEditSchema*		FindSchemaByName(const wchar_t* szName)
+	{
+		std::vector<CGDBEditSchema*>::iterator it = std::find_if(m_aSchemas.begin(), m_aSchemas.end(), SSchemaName(szName));
+		if (it == m_aSchemas.end())
+			return NULL;
+		return *it;
+	}
 	bool				IsUniqueRecordNameInCategory(CGDBEditCategory* pCategory, const wchar_t* szName, CGDBEditRecord* pIgnore);
 	bool				IsUniqueRecordName(CGDBEditCategory* pParent, const wchar_t* szName, CGDBEditRecord* pIgnore);
 	bool				IsUniqueCategoryName(CGDBEditCategory* pParent, const wchar_t* szName);

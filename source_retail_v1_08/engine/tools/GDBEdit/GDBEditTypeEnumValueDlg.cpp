@@ -91,10 +91,14 @@ void CGDBEditTypeEnumValueDlg::OnSelChange()
 
 void CGDBEditTypeEnumValueDlg::OnDropDown()
 {
-	((CGDBEditListViewList*)GetParent())->m_bDropDownOpen = true;
+	CGDBEditListViewList* pList = (CGDBEditListViewList*)GetParent();
+	if (pList)
+		pList->m_bDropDownOpen = true;
 }
 
 void CGDBEditTypeEnumValueDlg::OnCloseUp()
 {
-	((CGDBEditListViewList*)GetParent())->m_bDropDownOpen = false;
+	CGDBEditListViewList* pList = (CGDBEditListViewList*)GetParent();
+	if (pList)
+		pList->m_bDropDownOpen = false;
 }

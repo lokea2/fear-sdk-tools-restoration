@@ -37,7 +37,7 @@ public:
 	virtual bool			LoadFromFile();
 	virtual bool			SaveToFile(const wchar_t* szPath, bool bForce);
 	virtual HRECORDCREATOR	SaveToPacked(IDatabaseCreatorMgr* pDatabaseMgr, HCATEGORYCREATOR hCategory);
-	virtual int				OnValueChanged(CGDBEditAttrib* pAttrib, uint32 nValue);
+	virtual int				OnAttributeChange(CGDBEditAttrib* pAttrib, uint32 nValue);
 	virtual void			NotifyChildren(uint32 nMsg, CGDBEditAttrib* pAttrib, uint32 n1, uint32 n2);
 	virtual void			OnParentNotify(uint32 nMsg, CGDBEditRecord* pParent, CGDBEditAttrib* pAttrib, uint32 n1, uint32 n2);
 	virtual void			Term();

@@ -67,8 +67,7 @@ int CGDBEditTypeColorView::DrawItem_Expanded(SDrawItem* pDraw, CGDBEditListViewL
 }
 
 
-// (The pen is never created in the original: SelectObject fails and the pen of the device context is used. The name is ours.)
-static HPEN s_hBorderPen = NULL;
+static CPen s_BorderPen(PS_SOLID, 1, RGB(0, 0, 0));	// (our name)
 
 int CGDBEditTypeColorView::DrawValue(SDrawItem* pDraw, CGDBEditListViewList* pList, int nItem, CRect rc)
 {
@@ -88,7 +87,7 @@ int CGDBEditTypeColorView::DrawValue(SDrawItem* pDraw, CGDBEditListViewList* pLi
 		Bitmap.LoadBitmap(153);
 		CBrush Brush(&Bitmap);
 		HGDIOBJ hBrush = ::SelectObject(pDraw->hDC, Brush.GetSafeHandle());
-		HGDIOBJ hPen = ::SelectObject(pDraw->hDC, s_hBorderPen);
+		HGDIOBJ hPen = ::SelectObject(pDraw->hDC, s_BorderPen);
 		::SetBrushOrgEx(pDraw->hDC, rcColor.left + 1, rcColor.top + 1, NULL);
 		::Rectangle(pDraw->hDC, rcColor.left, rcColor.top, rcColor.right, rcColor.bottom);
 		::SelectObject(pDraw->hDC, hPen);
@@ -109,7 +108,7 @@ int CGDBEditTypeColorView::DrawValue(SDrawItem* pDraw, CGDBEditListViewList* pLi
 	{
 		CBrush Brush(Color.GetColorRef());
 		HGDIOBJ hBrush = ::SelectObject(pDraw->hDC, Brush.GetSafeHandle());
-		HGDIOBJ hPen = ::SelectObject(pDraw->hDC, s_hBorderPen);
+		HGDIOBJ hPen = ::SelectObject(pDraw->hDC, s_BorderPen);
 		::Rectangle(pDraw->hDC, rcColor.left, rcColor.top, rcColor.right, rcColor.bottom);
 		::SelectObject(pDraw->hDC, hPen);
 		::SelectObject(pDraw->hDC, hBrush);

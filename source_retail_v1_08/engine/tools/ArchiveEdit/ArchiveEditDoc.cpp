@@ -707,7 +707,7 @@ bool CArchiveEditDoc::MakeUniqueFile(CString& sFile)
 	if(LTSubStrEquals(sName, szCopy, 5))
 	{
 		sName.Delete(0, 5);
-		if(sName[0] == _T('('))
+		if(sName.GetAt(0) == _T('('))
 		{
 			int nEnd = sName.Find(_T(')'));
 			if(nEnd != -1)
@@ -961,7 +961,7 @@ void CArchiveEditDoc::SetFolder(LPCTSTR pszFolder)
 {
 	CString sFolder(pszFolder);
 	sFolder.Replace(_T('/'), _T('\\'));
-	if(sFolder.IsEmpty() || sFolder[sFolder.GetLength() - 1] != _T('\\'))
+	if(sFolder.IsEmpty() || sFolder.GetAt(sFolder.GetLength() - 1) != _T('\\'))
 		sFolder += _T("\\");
 	if(LTStrIEquals(m_sFolder, sFolder))
 		return;

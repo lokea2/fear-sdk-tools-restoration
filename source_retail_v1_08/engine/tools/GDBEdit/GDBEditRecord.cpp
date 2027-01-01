@@ -236,7 +236,7 @@ HRECORDCREATOR CGDBEditRecord::SaveToPacked(IDatabaseCreatorMgr* pDatabaseMgr, H
 	return pDatabaseMgr->CreateRecord(hCategory, MPW2A(m_sName.c_str()));
 }
 
-int CGDBEditRecord::OnValueChanged(CGDBEditAttrib* pAttrib, uint32 nValue)
+int CGDBEditRecord::OnAttributeChange(CGDBEditAttrib* pAttrib, uint32 nValue)
 {
 	Notify(0, pAttrib);
 	return 0;

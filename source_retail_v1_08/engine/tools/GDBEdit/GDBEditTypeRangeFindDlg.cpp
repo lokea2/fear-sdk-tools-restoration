@@ -51,8 +51,8 @@ void CGDBEditTypeRangeFindDlg::EnableControls(bool bEnable)
 {
 	m_FindLow.EnableWindow(bEnable);
 	m_FindHigh.EnableWindow(bEnable);
-	m_ReplaceHigh.EnableWindow(bEnable);
 	m_ReplaceLow.EnableWindow(bEnable);
+	m_ReplaceHigh.EnableWindow(bEnable);
 }
 
 BOOL CGDBEditTypeRangeFindDlg::OnInitDialog()

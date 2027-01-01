@@ -229,8 +229,6 @@ protected:
 	DWORD			m_Unused[2];
 
 	CArchiveListViewDropSource	m_DropSource;
-	CPoint			m_ptDragScreen;
-	CPoint			m_ptDrag;
 	CComPtr<IDropTargetHelper>	m_pDropTargetHelper;
 	CPoint			m_ptDragOffset;		// of the mouse in the picture that is dragged
 };

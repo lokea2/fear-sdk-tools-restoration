@@ -4,14 +4,22 @@
 
 #include "GDBEditType.h"
 #include "ltstrutils.h"
-#include "GDBEditNoCaseString.h"
 
 #define TYPENAME_EFFECT	L"Effect"
 
 class CGDBEditSchemaAttribDataEffect : public CGDBEditSchemaAttribData
 {
 public:
-	typedef std::vector<CGDBEditNoCaseString>	TEffects;
+	// A string that is compared without regard to case. (The program has three such classes, for effects, enums and record links; their names are ours.)
+	struct SEffectName : public std::wstring
+	{
+		SEffectName() {}
+		SEffectName(const wchar_t* sz) { std::wstring::operator=(sz); }
+
+		bool operator==(const wchar_t* sz) const { return LTStrIEquals(c_str(), sz); }
+	};
+
+	typedef std::vector<SEffectName>	TEffects;
 
 	CGDBEditSchemaAttribDataEffect() {}
 	CGDBEditSchemaAttribDataEffect(const SGDBEditSchemaAttribParams& Params);
