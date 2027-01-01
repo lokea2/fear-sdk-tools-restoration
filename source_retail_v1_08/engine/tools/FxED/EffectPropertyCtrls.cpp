@@ -295,44 +295,56 @@ bool CEffectPropertyCtrls::Create(const CEffectPropertyDesc* pDesc, const CRect&
 		{
 			int nLeft = rcValue.left;
 			CSize szLabel = GetTextSize(pParent, "X:", pFont);
-			int nEditWidth = (rcValue.right - (szLabel.cx * 3 + 15) - rcValue.left) / 4;
+			int nSpacing = 5;
+			int nEditWidth = (rcValue.right - (szLabel.cx * 3 + nSpacing * 3) - rcValue.left) / 4;
 
-			m_pCtrls[nNumCtrls++] = CreateLabel(pParent, "X:", CRect(nLeft, rcCtrl.top, nLeft + szLabel.cx, rcCtrl.bottom), pFont, true);
+			CRect rcLabel;
+			rcLabel.left = nLeft;
+			rcLabel.top = rcCtrl.top;
+			rcLabel.right = nLeft + szLabel.cx;
+			rcLabel.bottom = rcCtrl.bottom;
 			nLeft += szLabel.cx;
-
-			CRect rcEdit;
+			m_pCtrls[nNumCtrls++] = CreateLabel(pParent, "X:", rcLabel, pFont, true);
 
 			CNotifyEdit* pEditX = new CNotifyEdit;
-			rcEdit = CRect(nLeft, rcCtrl.top, nLeft + nEditWidth, rcCtrl.bottom);
-			nLeft += nEditWidth + 5;
+			CRect rcEdit(nLeft, rcCtrl.top, nLeft + nEditWidth, rcCtrl.bottom);
 			pEditX->Create(WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP, rcEdit, pParent, nBaseID + nNumCtrls);
 			pEditX->SetFont(pFont);
+			nLeft += nEditWidth + nSpacing;
 			pEditX->m_Callback.m_pfnChanged = pfnChanged;
 			pEditX->m_Callback.m_pUserData = pUserData;
 			AddToolTip(pDesc, pEditX, pToolTip);
 			m_pCtrls[nNumCtrls++] = pEditX;
 
-			m_pCtrls[nNumCtrls++] = CreateLabel(pParent, "Y:", CRect(nLeft, rcCtrl.top, nLeft + szLabel.cx, rcCtrl.bottom), pFont, true);
+			rcLabel.left = nLeft;
+			rcLabel.top = rcCtrl.top;
+			rcLabel.right = nLeft + szLabel.cx;
+			rcLabel.bottom = rcCtrl.bottom;
 			nLeft += szLabel.cx;
+			m_pCtrls[nNumCtrls++] = CreateLabel(pParent, "Y:", rcLabel, pFont, true);
 
 			CNotifyEdit* pEditY = new CNotifyEdit;
 			rcEdit = CRect(nLeft, rcCtrl.top, nLeft + nEditWidth, rcCtrl.bottom);
-			nLeft += nEditWidth + 5;
 			pEditY->Create(WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP, rcEdit, pParent, nBaseID + nNumCtrls);
 			pEditY->SetFont(pFont);
+			nLeft += nEditWidth + nSpacing;
 			pEditY->m_Callback.m_pfnChanged = pfnChanged;
 			pEditY->m_Callback.m_pUserData = pUserData;
 			AddToolTip(pDesc, pEditY, pToolTip);
 			m_pCtrls[nNumCtrls++] = pEditY;
 
-			m_pCtrls[nNumCtrls++] = CreateLabel(pParent, "Z:", CRect(nLeft, rcCtrl.top, nLeft + szLabel.cx, rcCtrl.bottom), pFont, true);
+			rcLabel.left = nLeft;
+			rcLabel.top = rcCtrl.top;
+			rcLabel.right = nLeft + szLabel.cx;
+			rcLabel.bottom = rcCtrl.bottom;
 			nLeft += szLabel.cx;
+			m_pCtrls[nNumCtrls++] = CreateLabel(pParent, "Z:", rcLabel, pFont, true);
 
 			CNotifyEdit* pEditZ = new CNotifyEdit;
 			rcEdit = CRect(nLeft, rcCtrl.top, nLeft + nEditWidth, rcCtrl.bottom);
-			nLeft += nEditWidth + 5;
 			pEditZ->Create(WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP, rcEdit, pParent, nBaseID + nNumCtrls);
 			pEditZ->SetFont(pFont);
+			nLeft += nEditWidth + nSpacing;
 			pEditZ->m_Callback.m_pfnChanged = pfnChanged;
 			pEditZ->m_Callback.m_pUserData = pUserData;
 			AddToolTip(pDesc, pEditZ, pToolTip);
@@ -375,16 +387,17 @@ bool CEffectPropertyCtrls::Create(const CEffectPropertyDesc* pDesc, const CRect&
 		case CEffectPropertyDesc::ePropType_Color :
 		{
 			CSize szLabel = GetTextSize(pParent, "Alpha:", pFont);
+			int nWidth = rcValue.Width();
+			uint32 nCtrlWidth = (uint32)(nWidth - szLabel.cx - 60) / 2;
 			int nLeft = rcValue.left;
-			uint32 nCtrlWidth = (uint32)(rcValue.right - rcValue.left - szLabel.cx - 60) / 2;
 
 			CColorButton* pButton = new CColorButton;
 			pButton->Create("", WS_CHILD | WS_VISIBLE | WS_TABSTOP, CRect(nLeft, rcValue.top, nLeft + nCtrlWidth, rcValue.bottom), pParent, nBaseID + nNumCtrls);
+			nLeft += nCtrlWidth + 10;
 			pButton->m_Callback.m_pfnChanged = pfnChanged;
 			pButton->m_Callback.m_pUserData = pUserData;
 			AddToolTip(pDesc, pButton, pToolTip);
 			m_pCtrls[nNumCtrls++] = pButton;
-			nLeft += nCtrlWidth + 10;
 
 			m_pCtrls[nNumCtrls++] = CreateLabel(pParent, "Alpha:", CRect(nLeft, rcValue.top, nLeft + szLabel.cx, rcValue.bottom), pFont, true);
 			nLeft += szLabel.cx + 10;
