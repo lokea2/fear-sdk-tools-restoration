@@ -293,7 +293,7 @@ static void InsertCommas(char* pszNumber, int nSize)
 	}
 }
 
-static bool WriteLog(const char* pszLog, const char* pszAppPath, const void* pVersionInfo, const char* pszException,
+static bool WriteLog(const char* pszLog, const char* pszAppPath, void* pVersionInfo, const char* pszException,
 	const char* pszStackTrace, const char* pszComment)
 {
 	FILE* pFile = fopen(pszLog, "wt");
@@ -501,7 +501,7 @@ LONG WriteDump(EXCEPTION_POINTERS* pException, char* pszPath, unsigned int nSize
 }
 
 // Sends the report by mail. Server, domain and addresses are in dump.cfg; without a server nothing is sent.
-static bool SendReport(const char* pszConfig, const char* pszEmail, const void* pVersionInfo, const char* pszAppPath,
+static bool SendReport(const char* pszConfig, const char* pszEmail, void* pVersionInfo, const char* pszAppPath,
 	const char* pszLog, const char* pszDump)
 {
 	static char szServer[64];
@@ -538,8 +538,8 @@ static bool SendReport(const char* pszConfig, const char* pszEmail, const void* 
 		static char* pszProduct = NULL;
 		if (pVersionInfo)
 		{
-			if (!VerQueryValue((void*)pVersionInfo, "\\StringFileInfo\\040904b0\\ProductName", (void**)&pszProduct, &nLen))
-				VerQueryValue((void*)pVersionInfo, "\\StringFileInfo\\040904e4\\ProductName", (void**)&pszProduct, &nLen);
+			if (!VerQueryValue(pVersionInfo, "\\StringFileInfo\\040904b0\\ProductName", (void**)&pszProduct, &nLen))
+				VerQueryValue(pVersionInfo, "\\StringFileInfo\\040904e4\\ProductName", (void**)&pszProduct, &nLen);
 		}
 		if (!pszProduct)
 			pszProduct = PathFindFileName(pszAppPath);

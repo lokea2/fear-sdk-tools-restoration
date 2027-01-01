@@ -64,7 +64,7 @@ bool CCOMModule::RegisterTypeLibrary(bool bRegister)
 		if (FAILED(hResult))
 			return false;
 
-		hResult = RegisterTypeLib(pTypeLib, sFileName.c_str(), NULL);
+		hResult = RegisterTypeLib(pTypeLib, (OLECHAR*)sFileName.c_str(), NULL);
 		if (FAILED(hResult))
 			return false;
 	}

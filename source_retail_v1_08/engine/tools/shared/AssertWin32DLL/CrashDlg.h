@@ -10,7 +10,7 @@ class CCrashDlg
 public:
 	CCrashDlg(HWND hParent);
 
-	HWND	Create(const char* pszException, const char* pszStackTrace, const char* pszAppPath, const void* pVersionInfo,
+	HWND	Create(const char* pszException, const char* pszStackTrace, const char* pszAppPath, void* pVersionInfo,
 				DWORD dwDumpFlags, char* pszComment, unsigned int nCommentSize, int nCmdShow);
 
 private:
@@ -33,7 +33,7 @@ private:
 	const char*		m_pszAppPath;
 	char*			m_pszComment;
 	unsigned int	m_nCommentSize;
-	const void*		m_pVersionInfo;
+	void*		m_pVersionInfo;
 public:
 	DWORD			m_dwDumpFlags;		// MINIDUMP_TYPE
 	int				m_nResult;			// -1 while the window is open

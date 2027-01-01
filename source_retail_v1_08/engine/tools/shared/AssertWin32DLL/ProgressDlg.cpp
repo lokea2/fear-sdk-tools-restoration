@@ -127,7 +127,7 @@ INT_PTR CALLBACK CProgressDlg::DialogProc(HWND hDlg, UINT nMsg, WPARAM wParam, L
 	return FALSE;
 }
 
-HWND CProgressDlg::Create(const char* pszAppPath, const char* pszDumpPath, const void* pVersionInfo, int nCmdShow)
+HWND CProgressDlg::Create(const char* pszAppPath, const char* pszDumpPath, void* pVersionInfo, int nCmdShow)
 {
 	m_pszAppPath = pszAppPath;
 	m_pVersionInfo = pVersionInfo;

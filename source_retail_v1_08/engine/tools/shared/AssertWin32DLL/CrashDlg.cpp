@@ -264,7 +264,7 @@ INT_PTR CALLBACK CCrashDlg::DialogProc(HWND hDlg, UINT nMsg, WPARAM wParam, LPAR
 	return FALSE;
 }
 
-HWND CCrashDlg::Create(const char* pszException, const char* pszStackTrace, const char* pszAppPath, const void* pVersionInfo,
+HWND CCrashDlg::Create(const char* pszException, const char* pszStackTrace, const char* pszAppPath, void* pVersionInfo,
 	DWORD dwDumpFlags, char* pszComment, unsigned int nCommentSize, int nCmdShow)
 {
 	m_pszException = pszException;

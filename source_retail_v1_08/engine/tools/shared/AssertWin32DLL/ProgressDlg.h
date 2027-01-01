@@ -10,7 +10,7 @@ public:
 	CProgressDlg(HWND hParent);
 	~CProgressDlg();
 
-	HWND	Create(const char* pszAppPath, const char* pszDumpPath, const void* pVersionInfo, int nCmdShow);
+	HWND	Create(const char* pszAppPath, const char* pszDumpPath, void* pVersionInfo, int nCmdShow);
 	void	EnableButtons(BOOL bEnable);
 
 private:
@@ -27,7 +27,7 @@ private:
 	HICON			m_hIcon;
 	const char*		m_pszDumpPath;
 	const char*		m_pszAppPath;
-	const void*		m_pVersionInfo;
+	void*		m_pVersionInfo;
 public:
 	int				m_nResult;			// -1 while the window is open
 };

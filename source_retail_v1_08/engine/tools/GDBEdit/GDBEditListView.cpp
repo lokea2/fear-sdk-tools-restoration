@@ -184,46 +184,48 @@ BOOL CGDBEditListView::PreTranslateMessage(MSG* pMsg)
 }
 // Comparisons use the attribute order when the third sort state is selected.
 // Compares two attributes: the low word is the column, the high word is the order
+// dwSort: column in the low word, order in the high word (0 up, 1 down, 2 unsorted).
+// The exe masks the order after the shift, which HIWORD of the headers of Visual Studio .NET 2003 does not do; the spelling is ours.
 static int CompareAttributes(const SListViewRef& A,const SListViewRef& B,uint32 n1,uint32 dwSort)
 {
-    if(HIWORD(dwSort) == 2)
+    if(LOWORD(dwSort >> 16) == 2)
         return A.m_nIndex-B.m_nIndex;
     switch(LOWORD(dwSort))
     {
     case COLUMN_NAME:
-        if(HIWORD(dwSort))
+        if(LOWORD(dwSort >> 16))
             return LTStrICmp(B.m_pView->GetParentType()->GetName(),A.m_pView->GetParentType()->GetName());
         return LTStrICmp(A.m_pView->GetParentType()->GetName(),B.m_pView->GetParentType()->GetName());
     case COLUMN_TYPE:
-        if(HIWORD(dwSort))
+        if(LOWORD(dwSort >> 16))
             return LTStrICmp(B.m_pView->GetTypeText(),A.m_pView->GetTypeText());
         return LTStrICmp(A.m_pView->GetTypeText(),B.m_pView->GetTypeText());
     case COLUMN_BUILD:
-        if(HIWORD(dwSort))
+        if(LOWORD(dwSort >> 16))
             return B.m_pView->GetParentType()->m_nBuild-A.m_pView->GetParentType()->m_nBuild;
         return A.m_pView->GetParentType()->m_nBuild-B.m_pView->GetParentType()->m_nBuild;
     case COLUMN_LOCKUSER:
-        if(HIWORD(dwSort))
+        if(LOWORD(dwSort >> 16))
             return LTStrICmp(B.m_pView->GetParentType()->GetLockUser(),A.m_pView->GetParentType()->GetLockUser());
         return LTStrICmp(A.m_pView->GetParentType()->GetLockUser(),B.m_pView->GetParentType()->GetLockUser());
     case COLUMN_LOCKED:
-        if(HIWORD(dwSort))
+        if(LOWORD(dwSort >> 16))
             return B.m_pView->GetParentType()->IsLocked()-A.m_pView->GetParentType()->IsLocked();
         return A.m_pView->GetParentType()->IsLocked()-B.m_pView->GetParentType()->IsLocked();
     case COLUMN_INHERITED:
-        if(HIWORD(dwSort))
+        if(LOWORD(dwSort >> 16))
             return B.m_pView->GetParentType()->IsInherited()-A.m_pView->m_pParentType->IsInherited();
         return A.m_pView->GetParentType()->IsInherited()-B.m_pView->m_pParentType->IsInherited();
     case COLUMN_OVERRIDE:
-        if(HIWORD(dwSort))
+        if(LOWORD(dwSort >> 16))
             return B.m_pView->GetParentType()->IsOverride()-A.m_pView->m_pParentType->IsOverride();
         return A.m_pView->GetParentType()->IsOverride()-B.m_pView->GetParentType()->IsOverride();
     case COLUMN_TODO:
-        if(HIWORD(dwSort))
+        if(LOWORD(dwSort >> 16))
             return B.m_pView->GetParentType()->IsTodo()-A.m_pView->GetParentType()->IsTodo();
         return A.m_pView->GetParentType()->IsTodo()-B.m_pView->GetParentType()->IsTodo();
     case COLUMN_PLACEHOLDER:
-        if(HIWORD(dwSort))
+        if(LOWORD(dwSort >> 16))
             return B.m_pView->GetParentType()->IsPlaceHolder()-A.m_pView->GetParentType()->IsPlaceHolder();
         return A.m_pView->GetParentType()->IsPlaceHolder()-B.m_pView->GetParentType()->IsPlaceHolder();
     }
