@@ -1,8 +1,0 @@
-/nologo
-/OUT:Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\MaterialMgr.lib
-Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\MaterialMgr\includeresolver.obj
-Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\MaterialMgr\materialfile.obj
-Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\MaterialMgr\materialinfo.obj
-Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\MaterialMgr\materialinfomgr.obj
-Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\MaterialMgr\materialinstanceparam.obj
-Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\MaterialMgr\WorldPacker_pch.obj

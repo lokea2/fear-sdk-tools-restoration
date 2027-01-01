@@ -1,3 +1,0 @@
-LIBRARY d3dx9_27.dll
-EXPORTS
-  D3DXLoadSurfaceFromMemory

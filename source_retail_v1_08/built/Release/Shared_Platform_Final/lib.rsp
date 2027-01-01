@@ -1,7 +1,0 @@
-/nologo
-/OUT:Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\Shared_Platform_Final.lib
-Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\Shared_Platform_Final\win32_ltfileread.obj
-Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\Shared_Platform_Final\win32_ltfilebuffer.obj
-Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\Shared_Platform_Final\win32_ltfileoperations.obj
-Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\Shared_Platform_Final\win32_ltprofileutils.obj
-Z:\home\ihor\fear-work\fear-sdk-tools-complete\proj\fear\source_retail_v1_08\built\Release\Shared_Platform_Final\ltfileoperations.obj

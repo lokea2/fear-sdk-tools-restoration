@@ -110,7 +110,7 @@ Only the original compilers reproduce the original code. Newer versions of Visua
 2. Open the solution and build the **Release** configuration, the only one there is.
 3. Find the results in `built/Release/` of the same source tree.
 
-Our own builds run on Linux under Wine with the same compilers and project files. Those scripts are not part of this repository yet. The files that are already in [`source_retail_v1_08/built`](source_retail_v1_08/built/) come from an earlier build and can be older than the sources.
+Our own builds run on Linux under Wine with the same compilers and project files. Those scripts are not part of this repository yet.
 
 ## Contributing
 
@@ -130,7 +130,6 @@ The repository contains material that we did not write and do not own. The licen
 | [`PJNSMTP.cpp`](source_retail_v1_08/engine/tools/shared/AssertWin32DLL/PJNSMTP.cpp) and [`PJNSMTP.h`](source_retail_v1_08/engine/tools/shared/AssertWin32DLL/PJNSMTP.h) | CPJNSMTPConnection, Copyright (c) 1998 - 2005 PJ Naughter, [naughter.com](http://www.naughter.com) | **This is not an official release.** It is our reconstruction of version 2.47 as used in `AssertWin32DLL.dll`. The author's terms allow source distribution only of versions released by the author. Do not redistribute this copy; get the library from the author's site. |
 | [`libs/havok`](source_retail_v1_08/libs/havok/) | Reconstructed Havok code based on [halo2-decompiled](https://github.com/kirklandsig/halo2-decompiled) | GPL-3.0, see [LICENSE-halo2-decompiled](source_retail_v1_08/libs/havok/_notes/LICENSE-halo2-decompiled) and the [provenance notes](source_retail_v1_08/libs/havok/_notes/PROVENANCE.md). The original Havok SDK belongs to its owner. |
 | [`libs/scintilla`](source_retail_v1_08/libs/scintilla/) | Scintilla | See its [license](source_retail_v1_08/libs/scintilla/License.txt). |
-| Microsoft headers in [`source_retail_v1_08/built`](source_retail_v1_08/built/) | Platform SDK and Visual C++, Microsoft Corporation | Left over from a build. They stay under the terms of Microsoft. |
 | F.E.A.R. SDK and LithTech headers, sources, and resources | Monolith Productions and its licensors | Included or reconstructed for study and preservation. |
 
 This list may be incomplete. If you notice a missing attribution, please tell us.
