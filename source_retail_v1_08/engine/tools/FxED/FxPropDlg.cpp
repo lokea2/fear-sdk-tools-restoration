@@ -324,9 +324,10 @@ void CFxPropDlg::DoDataExchange(CDataExchange* pDX)
 
 		int nMiddle = rcProps.left + rcProps.Width() / 3;
 		int nTop = rcProps.top;
+		int nBottom = nTop + PROP_ROW_HEIGHT;
 		uint32 nCtrlID = PROP_FIRST_CTRL_ID;
 
-		for (uint32 nRow = 0; nRow < m_PropertySet.GetNumProps(); nRow++, nTop += PROP_ROW_HEIGHT)
+		for (uint32 nRow = 0; nRow < m_PropertySet.GetNumProps(); nRow++)
 		{
 			CEffectProperty* pProp = m_PropertySet.GetProperty(nRow);
 
@@ -337,6 +338,8 @@ void CFxPropDlg::DoDataExchange(CDataExchange* pDX)
 			if (!pProp)
 			{
 				m_lstRows.push_back(Row);
+				nTop += PROP_ROW_HEIGHT;
+				nBottom += PROP_ROW_HEIGHT;
 				continue;
 			}
 
@@ -346,7 +349,7 @@ void CFxPropDlg::DoDataExchange(CDataExchange* pDX)
 
 				if (Row.m_pInherit)
 				{
-					CRect rcInherit(rcProps.left, nTop, rcProps.right, nTop + PROP_ROW_HEIGHT - 5);
+					CRect rcInherit(rcProps.left, nTop, rcProps.right, nBottom - 5);
 					rcInherit.right = rcInherit.left + PROP_INHERIT_WIDTH;
 					Row.m_pInherit->Create("", WS_CHILD | WS_VISIBLE | BS_AUTOCHECKBOX, rcInherit, this, PROP_FIRST_INHERIT_ID + nRow);
 					m_ToolTip.AddTool(Row.m_pInherit, "Check box that indicates whether or not the property gets its value from this key or the parent prefab.");
@@ -357,9 +360,9 @@ void CFxPropDlg::DoDataExchange(CDataExchange* pDX)
 
 			if (Row.m_pCtrls)
 			{
-				int nBottom = rcProps.top + (nRow + 1) * PROP_ROW_HEIGHT - 5;
-				CRect rcName(rcProps.left + PROP_INHERIT_WIDTH, nTop, nMiddle, nBottom);
-				CRect rcValue(nMiddle + 10, nTop, rcProps.right, nBottom);
+				CRect rcName, rcValue;
+				rcName = CRect(rcProps.left + PROP_INHERIT_WIDTH, nTop, nMiddle, nBottom - 5);
+				rcValue = CRect(nMiddle + 10, nTop, rcProps.right, nBottom - 5);
 				uint32 nNumCtrls = 0;
 
 				if (pProp->GetDesc()->m_bFunctionCurve)
@@ -374,6 +377,8 @@ void CFxPropDlg::DoDataExchange(CDataExchange* pDX)
 
 			EnableRow(nRow);
 			ShowRow(nRow);
+			nTop += PROP_ROW_HEIGHT;
+			nBottom += PROP_ROW_HEIGHT;
 		}
 
 		m_bScroll = m_PropertySet.GetNumProps() >= GetNumVisibleRows();
