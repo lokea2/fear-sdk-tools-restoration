@@ -56,11 +56,11 @@ public:
 	uint32	GetMask(uint32 nChannel) const						{ return m_nMask[nChannel]; }
 	uint32	GetBitsPerPixel() const								{ return m_nBytesPerPixel * 8; }
 	uint32	GetShift(uint32 nChannel) const						{ return m_nShift[nChannel]; }
-	uint32	GetMaxValue(uint32 nChannel) const					{ assert(nChannel < NUM_TEXCHANNELS); return m_nMask[nChannel] >> m_nShift[nChannel]; }
+	uint32	GetMaxValue(ETexChannel nChannel) const					{ return m_nMask[nChannel] >> m_nShift[nChannel]; }
 	uint32	GetValue(uint32 nChannel, uint32 nColor) const		{ return (m_nMask[nChannel] & nColor) >> m_nShift[nChannel]; }
 
 	//converts one channel, or the whole color, from the provided format to this format
-	uint32	ConvertChannel(uint32 nChannel, CTexPixelFormat SrcFormat, uint32 nColor) const;
+	uint32	ConvertChannel(ETexChannel nChannel, CTexPixelFormat SrcFormat, uint32 nColor) const;
 	uint32	ConvertColor(CTexPixelFormat SrcFormat, uint32 nColor) const;
 
 	ETexPixelType	m_eType;
@@ -74,13 +74,8 @@ private:
 	void	Init(uint32 nBytesPerPixel, uint32 nRedMask, uint32 nGreenMask, uint32 nBlueMask, uint32 nAlphaMask);
 };
 
-//Restoration note: that statements without release code stand in GetMaxValue and ConvertChannel follows from the inline
-//decisions in DecompressDXT; that they are these asserts, and how they are distributed, is our reading.
-inline uint32 CTexPixelFormat::ConvertChannel(uint32 nChannel, CTexPixelFormat SrcFormat, uint32 nColor) const
+inline uint32 CTexPixelFormat::ConvertChannel(ETexChannel nChannel, CTexPixelFormat SrcFormat, uint32 nColor) const
 {
-	assert(nChannel < NUM_TEXCHANNELS);
-	assert(!SrcFormat.IsCompressed());
-
 	if(SrcFormat.m_nMask[nChannel] == 0)
 		return 0;
 
