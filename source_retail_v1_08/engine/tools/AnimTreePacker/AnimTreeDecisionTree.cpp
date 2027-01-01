@@ -360,12 +360,13 @@ void CAnimTreeDecisionTree::ReplaceMergedPatterns(std::vector<ANIM_PATTERN*>& ls
 void CAnimTreeDecisionTree::ReducePatterns(DT_CONTEXT& DTContext, std::vector<ANIM_PATTERN*>& lstPatterns)
 {
 	std::vector<ANIM_PATTERN*> lstDiscarded;
+	ANIM_PATTERN* pPattern;
 
 	ReplaceMergedPatterns(lstPatterns);
 
 	while (lstPatterns.size() > 1)
 	{
-		ANIM_PATTERN* pPattern = lstPatterns.front();
+		pPattern = lstPatterns.front();
 		lstPatterns.erase(lstPatterns.begin());
 
 		std::vector<ANIM_PATTERN*>::iterator itPattern;
@@ -394,7 +395,10 @@ void CAnimTreeDecisionTree::ReducePatterns(DT_CONTEXT& DTContext, std::vector<AN
 	}
 
 	if (!lstDiscarded.empty())
-		g_pErrorLog->AmbiguousMatches(lstPatterns.front(), lstDiscarded);
+	{
+		pPattern = lstPatterns.front();
+		g_pErrorLog->AmbiguousMatches(pPattern, lstDiscarded);
+	}
 }
 
 bool CAnimTreeDecisionTree::MergePatterns(DT_CONTEXT& DTContext, ANIM_PATTERN* pAnimPatternA, ANIM_PATTERN* pAnimPatternB)

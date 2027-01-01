@@ -6,7 +6,7 @@ Monolith Productions shipped the F.E.A.R. SDK with its level editor, model edito
 
 - **24 programs** restored: graphical editors, asset packers, command-line utilities, and support DLLs.
 - **About 4 MB of machine code** compared with the originals instruction by instruction, including calls, strings, tables, and resources.
-- **12 functions** are known to differ still, by registers, stack positions, or instruction order.
+- **11 functions** are known to differ still, by registers, stack positions, or instruction order.
 - **Real output compared**, not only code: packed worlds, animation trees, game databases, and saved records.
 - **Original file layout**: the paths come from the names that the programs themselves contain.
 
@@ -41,7 +41,7 @@ Sources: [`source_retail_v1_08`](source_retail_v1_08/)
 | **MaterialLibraryPacker** | Packs material libraries | Exact |
 | **FxPacker** | Packs visual effects | Exact |
 | **StringEditPacker** | Packs string databases | Exact |
-| **AnimTreePacker** | Builds animation trees from the animation database | `ReducePatterns` |
+| **AnimTreePacker** | Builds animation trees from the animation database | Exact |
 | **AssertWin32DLL** | Assert and crash dialogs, crash logs, and mail reports | `getHeader` in the mail library |
 | **Monolith.SourceControlManager** | Selects the source control module for the editors | Exact |
 | **Monolith.NoneEmulation** | Stand-in module for work without a source control server | Exact |
