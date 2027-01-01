@@ -21,7 +21,7 @@ void CMPFrameFormView::DoDataExchange(CDataExchange* pDX)
 BEGIN_MESSAGE_MAP(CMPFrameFormView, CFormView)
 	ON_WM_DESTROY()
 	ON_WM_SIZE()
-	ON_WM_ERASEBKGND()
+	ON_WM_SIZING()
 	ON_WM_CREATE()
 	ON_MESSAGE(WM_INITDIALOG, OnHandleInitDialog)
 	ON_WM_NCPAINT()
@@ -87,9 +87,9 @@ void CMPFrameFormView::OnSize(UINT nType, int cx, int cy)
 		m_pContainer->SetRect(CRect(0, 0, cx, cy));
 }
 
-BOOL CMPFrameFormView::OnEraseBkgnd(CDC* pDC)
+void CMPFrameFormView::OnSizing(UINT nSide, LPRECT pRect)
 {
-	return (BOOL)Default();
+	CFormView::OnSizing(nSide, pRect);
 }
 
 void CMPFrameFormView::OnNcPaint()
