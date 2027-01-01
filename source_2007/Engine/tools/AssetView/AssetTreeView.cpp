@@ -6,6 +6,7 @@
 #include "AssetView.h"
 #include "AssetTreeView.h"
 #include "MPFrameMgr.h"
+#include "SimpleSplitter.h"	// one more header stood here (PopulateList shows it in the exe); which one is our guess
 
 //the columns of the lists with resources
 enum
