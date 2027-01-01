@@ -6,7 +6,7 @@ Monolith Productions shipped the F.E.A.R. SDK with its level editor, model edito
 
 - **24 programs** restored: graphical editors, asset packers, command-line utilities, and support DLLs.
 - **About 4 MB of machine code** compared with the originals instruction by instruction, including calls, strings, tables, and resources.
-- **13 functions** are known to differ still, by registers, stack positions, or instruction order.
+- **12 functions** are known to differ still, by registers, stack positions, or instruction order.
 - **Real output compared**, not only code: packed worlds, animation trees, game databases, and saved records.
 - **Original file layout**: the paths come from the names that the programs themselves contain.
 
@@ -52,7 +52,7 @@ Sources: [`source2`](source2/). This program was built from an older branch with
 
 | Tool | What it does | Known differences |
 | --- | --- | --- |
-| **AssetBuilder** | Finds outdated assets and runs the packers for them | `GDBAssetPacker::PackFile` |
+| **AssetBuilder** | Finds outdated assets and runs the packers for them | Exact |
 
 ### June 2007 toolset (TimeGate Studios), Visual C++ .NET 2003
 

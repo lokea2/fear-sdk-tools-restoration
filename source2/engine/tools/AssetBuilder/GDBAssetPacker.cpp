@@ -141,7 +141,8 @@ bool CGDBAssetPacker::PackFile(const char* pszFilename, const char* pszPlatform,
 		return false;
 
 	CUnicodeFileParse_ReadOnly Parser;
-	if(!Parser.Import(pszFilename))
+	bool bParsed = Parser.Import(pszFilename);
+	if(!bParsed)
 	{
 		pInterface->LogError("Failed to open or parse source file!");
 		return false;
@@ -153,7 +154,8 @@ bool CGDBAssetPacker::PackFile(const char* pszFilename, const char* pszPlatform,
 	_splitpath(pszFilename, szDrive, szDir, NULL, NULL);
 
 	std::string sOutput;
-	if(Parser.ReadString("General", "Build", sOutput))
+	bool bBuild = Parser.ReadString("General", "Build", sOutput);
+	if(bBuild)
 	{
 		std::string sPath(szDrive);
 		sPath += szDir;
