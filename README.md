@@ -56,7 +56,7 @@ This is an unofficial, non-commercial project for research, education, and the p
 
 ## Third-party materials
 
-The repository contains material that we did not write and do not own. The license in [LICENSE](LICENSE) covers only our own contributions. It does not grant any rights to the third-party parts, and stating our purpose does not replace a permission from their owners. Check the terms of each part before you reuse or redistribute it.
+The repository contains material that we did not write and do not own. The license of this project (see [License](#license)) covers only our own contributions. It does not grant any rights to the third-party parts, and stating our purpose does not replace a permission from their owners. Check the terms of each part before you reuse or redistribute it.
 
 | Component | Origin | Notice |
 | --- | --- | --- |
@@ -71,3 +71,11 @@ This list may be incomplete. If you notice a missing attribution, please tell us
 ## Rights holders
 
 If you own the rights to anything in this repository and object to its presence or to the way it is credited, please [open an issue](https://github.com/lokea2/fear-sdk-tools-restoration/issues). We will correct the notice or remove the material.
+
+## License
+
+Copyright (C) 2026 lokea2 and contributors.
+
+Our own contributions are licensed under the [GNU General Public License v3.0](LICENSE), the license of the reconstructed Havok code that WorldPacker is built with. Versions of this repository published before this change were offered under the MIT License.
+
+The GPL does not apply to the proprietary and separately licensed parts listed under [Third-party materials](#third-party-materials). Those stay under the terms of their owners.
