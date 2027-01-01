@@ -6,7 +6,7 @@ Monolith Productions shipped the F.E.A.R. SDK with its level editor, model edito
 
 - **24 programs** restored: graphical editors, asset packers, command-line utilities, and support DLLs.
 - **About 4 MB of machine code** compared with the originals instruction by instruction, including calls, strings, tables, and resources.
-- **4 functions** are known to differ still, by registers, stack positions, or instruction order.
+- **3 functions** are known to differ still, by 4, 8, and 10 bytes of instruction order or registers. Their text is believed to be right: the order depends on header files of the authors that are not known.
 - **Real output compared**, not only code: packed worlds, animation trees, game databases, and saved records.
 - **Original file layout**: the paths come from the names that the programs themselves contain.
 
@@ -29,7 +29,7 @@ Sources: [`source_retail_v1_08`](source_retail_v1_08/)
 
 | Tool | What it does | Known differences |
 | --- | --- | --- |
-| **WorldEdit** | Level editor (DEdit) | `EnsureUndoRoom`, `CMoArray::Remove` |
+| **WorldEdit** | Level editor (DEdit) | `CMoArray::Remove` |
 | **ModelEdit** | Model and animation editor | Exact |
 | **GDBEdit** | Game database editor and packer | `SaveDependenciesThread` |
 | **FXEdit** | Visual effects editor | Exact |
@@ -106,7 +106,7 @@ Only the original compilers reproduce the original code. Newer versions of Visua
 | [Tools2007.sln](source_2007/Engine/tools/Tools2007.sln) | Visual C++ .NET 2003 |
 | [ToolsVC6.dsw](source_vc6/Engine/tools/ToolsVC6.dsw) | Visual C++ 6.0 SP5 |
 
-1. Install the compiler. The 1.08 tools also need `d3dx9.lib` from the DirectX SDK of August 2005, and AssertWin32DLL needs `imagehlp.lib` and `dbghelp.lib` from the Platform SDK.
+1. Install the compiler. The 1.08 tools also need `d3dx9.lib` from the DirectX SDK of August 2005, and AssertWin32DLL needs `imagehlp.lib` and `dbghelp.lib` from the Platform SDK. Scintilla is exact with the Platform SDK that came with Visual Studio .NET 2003; the other 1.08 tools were measured with newer Windows headers (WDK 7600).
 2. Open the solution and build the **Release** configuration, the only one there is.
 3. Find the results in `built/Release/` of the same source tree.
 
