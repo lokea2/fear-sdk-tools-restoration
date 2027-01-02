@@ -1,5 +1,5 @@
-#include "StdAfx.h"
 #include "MPMenu.h"
+#include <afxcmn.h>
 #include <algorithm>
 
 class CMPMenuItem

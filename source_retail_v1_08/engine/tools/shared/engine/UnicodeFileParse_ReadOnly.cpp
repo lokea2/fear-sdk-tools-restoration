@@ -1,4 +1,6 @@
-#include "stdafx.h"
+#include <afxwin.h>
+#include "ltbasedefs.h"
+#include "ltassert.h"
 #include "UnicodeFileParse.h"
 #include "sys/win/mpstrconv.h"
 

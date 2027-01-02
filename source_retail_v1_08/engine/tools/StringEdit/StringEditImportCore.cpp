@@ -1,5 +1,4 @@
 #include "stdafx.h"
-#include <atlbase.h>
 #include "StringEdit.h"
 #include "StringEditDoc.h"
 #include "SharedSourceControlMgr.h"

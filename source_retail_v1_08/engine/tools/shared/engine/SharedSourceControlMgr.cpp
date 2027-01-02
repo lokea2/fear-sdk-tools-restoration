@@ -4,7 +4,6 @@
 // Shares one source control manager between the parts of a tool. (Member names reconstructed.)
 //------------------------------------------------------------------
 #include "bdefs.h"
-#include <atlbase.h>
 #include "sourcecontrolprovider.h"
 #include "sharedsourcecontrolmgr.h"
 #include "projectdirinfo.h"

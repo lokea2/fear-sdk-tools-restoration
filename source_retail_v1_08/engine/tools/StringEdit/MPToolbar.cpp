@@ -1,4 +1,3 @@
-#include "stdafx.h"
 #include "MPToolbar.h"
 #include <shlwapi.h>
 

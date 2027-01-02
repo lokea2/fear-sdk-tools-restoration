@@ -1,4 +1,6 @@
-#include "stdafx.h"
+#include <afxwin.h>
+#include "ltbasedefs.h"
+#include "ltassert.h"
 #include "UnicodeFileParse.h"
 
 CUnicodeFileIO_UTF16LE::CUnicodeFileIO_UTF16LE(bool bRead, HANDLE hFile, HANDLE hFileMap) :

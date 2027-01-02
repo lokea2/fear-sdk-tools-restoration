@@ -14,6 +14,7 @@
 
 #include <afxwin.h>
 #include <afxext.h>
+#include <afxdisp.h>
 #include <afxcview.h>
 #include <afxcmn.h>
 #include <afxdlgs.h>
